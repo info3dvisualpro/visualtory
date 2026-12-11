@@ -1,0 +1,1362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>Visualtory</title>
+<style>
+:root{--ink:#102a43;--muted:#5b7187;--line:#dce7ef;--green:#075d9d;--paper:#fff;--bg:#f3f7fb;--gold:#b49b6a}
+*{box-sizing:border-box}
+html,body{height:auto;min-height:100%;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+body{font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);margin:0}
+main{max-width:780px;margin:auto;padding:24px 18px 44px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{display:grid;place-items:center;width:46px;height:46px;background:var(--green);border-radius:12px;color:#fff;font-size:24px;font-weight:700;letter-spacing:-1px;flex-shrink:0}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);font-weight:700}
+h1{font-size:26px;line-height:1.1;margin:2px 0;font-weight:700;letter-spacing:-.7px}
+h2{font-size:15px;margin:0 0 12px;letter-spacing:-.15px}
+.panel,.item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:12px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+label{display:block;font-size:12px;font-weight:650;color:var(--ink);margin:0 0 6px}
+input,select,button{font:inherit}
+input,select{min-width:0;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:2px solid #1b9bd5;outline-offset:2px}
+button{min-height:44px;background:var(--green);color:white;border:1px solid var(--green);border-radius:9px;padding:10px 15px;font-weight:650;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.48;cursor:default}
+.secondary{background:white;color:var(--green);border-color:#b6cddd}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 0}
+.actions button{flex:1}
+.metrics{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:12px}
+.metrics span{background:#e8f3fc;padding:5px 10px;border-radius:20px}
+.review-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 10px}
+.review-head h2{margin:0}
+.review-head button{min-height:34px;padding:6px 10px;font-size:12px}
+.item{display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px;align-items:start}
+.item img{width:116px;height:116px;object-fit:contain;background:#f0f2ef;border-radius:9px;cursor:zoom-in;max-width:100%}
+.item input{margin:6px 0}
+.qty{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qty input{margin:0}
+.muted{color:var(--muted)}
+.item-status{font-size:12px;font-weight:650;overflow-wrap:anywhere;min-height:18px}
+.warn{color:#a05a16}
+.ready,.saved{color:var(--green)}
+.remove{margin-top:8px;background:#f5f6f4;color:#7e4037;border:1px solid var(--line);padding:6px 10px;min-height:34px;font-size:12px}
+#status{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;padding:12px;background:#e8f3fc;border-radius:8px;color:var(--green);font-size:13px}
+.empty{text-align:center;border:1px dashed #c2d7e5;border-radius:12px;padding:24px 14px;color:var(--muted);font-size:13px}
+a{color:var(--green);font-weight:650}
+#sheet{display:block;margin-top:14px;text-align:center;padding:12px;background:#e8f3fc;border-radius:9px}
+footer{margin-top:24px;color:var(--muted);font-size:11px;text-align:center;letter-spacing:.5px}
+[hidden]{display:none!important}
+#embeddedSync{margin-top:10px}
+#embeddedSync .cloud{margin:0}
+#embeddedSync .cloud strong{overflow-wrap:anywhere}
+.report-actions{margin:12px 0}
+.report-actions button{width:100%}
+.report-link{display:block;margin-top:12px;padding:14px;border:1px solid #b6cddd;background:white;border-radius:9px;text-align:center}
+.retry{margin:8px 0 0 8px;min-height:34px;font-size:12px;padding:6px 10px}
+.processing{color:#075d9d}
+.cloud{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;font-size:12px;color:var(--muted)}
+.cloud strong{color:var(--green)}
+.cloud.error strong{color:#a05a16}
+.cloud button{font-size:12px;min-height:34px;padding:6px 10px}
+.history{display:flex;gap:8px;align-items:center}
+.history select{flex:1}
+.history button{flex-shrink:0}
+.search{margin:12px 0}
+.preview{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:12px}
+.preview img{max-width:100%;max-height:75vh;object-fit:contain}
+.preview button{background:white;color:var(--green)}
+.preview .phone-note{color:white;text-align:center}
+.summary{font-size:12px;color:var(--muted);margin:10px 0}
+.sync-bar{position:static;margin-top:12px}
+.sync-actions{display:grid;grid-template-columns:1fr;gap:10px}
+.sync-actions button{width:100%}
+.guard-warning{padding:12px 14px;margin:10px 0;border:1px solid #e0bd86;border-radius:9px;background:#fff7e9;color:#795019;font-size:13px;overflow-wrap:anywhere}
+.guard-warning strong{display:block;margin-bottom:4px}
+.guard-warning .actions{margin-top:10px}
+.room-summary{margin:12px 0}
+.room-summary table{border-collapse:collapse;width:100%;font-size:13px;table-layout:auto}
+.room-summary th,.room-summary td{padding:7px 5px;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.room-summary th{font-size:11px;color:var(--muted)}
+.room-summary td:nth-child(2){text-align:center}
+.category-select{margin:6px 0 0}
+.phone-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.phone-actions button{flex:1;min-width:120px}
+.phone-note{font-size:12px;color:var(--muted);margin-top:7px;overflow-wrap:anywhere}
+.phone-single{font-size:12px;min-height:38px;padding:6px 10px;margin:8px 0 0 6px}
+.fullscreen-link{font-size:12px;text-decoration:none;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:white;white-space:nowrap}
+@media(max-width:480px){
+  main{padding:18px 12px 32px}
+  .panel,.item{padding:13px}
+  .fields{grid-template-columns:1fr}
+  .item{grid-template-columns:88px minmax(0,1fr);gap:10px}
+  .item img{width:88px;height:106px}
+  .actions button{padding:10px 9px;font-size:14px}
+  h1{font-size:23px}
+  input,select{font-size:16px}
+  .room-summary table{font-size:12px}
+  .sync-actions button{font-size:13px;padding:8px 5px}
+}
+ .wordmark{font-size:34px;letter-spacing:-1.6px;font-weight:800;color:#082b58;margin:0 0 5px}.wordmark span{color:#039ad0}
+ .setup-message{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin-top:12px}.setup-note{font-size:12px;color:var(--muted)}
+ .workspace-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px;font-size:12px}.workspace-links button{font-size:12px;min-height:34px;padding:6px 10px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <div><h1 class="wordmark">visual<span>tory</span></h1><div class="eyebrow">AI-powered inventory · Community Alpha</div></div>
+  </div>
+
+</header>
+
+<section id="setupPanel" class="panel">
+  <h2>Connect your workspace</h2>
+  <p id="setupStatus" role="status" class="setup-message">Checking your private Google workspace…</p>
+  <form id="setupForm" hidden autocomplete="off">
+    <p class="muted">Create a private Drive workspace, inventory spreadsheet, photo storage, sessions and reports. No folder IDs required.</p>
+    <div class="fields">
+      <div class="full"><label for="setupCompany">Company / workspace name</label><input id="setupCompany" required maxlength="100" placeholder="Your company name"></div>
+      <div class="full"><label for="setupKey">Your Gemini API key</label><input id="setupKey" type="password" autocomplete="new-password" required maxlength="300"><div class="setup-note">Get your own key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. Stored only in this installation's Script Properties.</div></div>
+      <div><label for="setupModel">Gemini model ID</label><input id="setupModel" required maxlength="110" value="gemini-3.5-flash-lite"></div>
+      <div><label for="setupTimezone">Timezone (IANA)</label><input id="setupTimezone" required maxlength="100" placeholder="Asia/Makassar"></div>
+      <div class="full setup-note"><label style="display:flex;align-items:flex-start;gap:8px"><input id="setupConsent" type="checkbox" required style="width:18px;min-height:18px;margin-top:2px">I understand that inventory images are sent to Gemini for analysis, API usage may incur charges, and the free tier may use submitted content to improve Google products.</label></div>
+    </div>
+    <button id="setupSubmit" type="submit" style="width:100%;margin-top:12px">Initialize my workspace</button>
+  </form>
+  <button id="setupRetry" type="button" class="secondary" hidden>Retry connection</button>
+</section>
+<div id="appContent" hidden>
+<div class="workspace-links"><strong id="workspaceName"></strong><a id="reportsFolderLink" target="_blank" rel="noopener">Open Reports folder</a></div>
+<section class="panel" id="cloudPanel">
+  <h2>Cloud sessions <button id="loadHistory" class="secondary" type="button" style="min-height:32px;font-size:12px;padding:4px 8px;float:right">Load history</button></h2>
+  <div class="history">
+    <select id="history" aria-label="Session history"><option value="">Choose Load history to view previous sessions</option></select>
+    <button id="openSession" class="secondary">Open</button>
+  </div>
+  <div class="cloud" id="cloud">
+    <strong id="cloudStatus" role="status">Connecting to Drive...</strong>
+    <button id="retryDraft" class="secondary" hidden>Retry sync</button>
+  </div>
+  <progress id="recoveryProgress" max="1" value="0" hidden aria-label="Loading session photos" style="width:100%;accent-color:#075d9d;margin-top:8px"></progress>
+  <div class="summary" id="sessionInfo">Drafts stay in your Google Drive.</div>
+</section>
+
+<section class="panel">
+  <h2>01 / Inspection details</h2>
+  <div class="fields">
+    <div class="full"><label for="property">Property</label><input id="property" placeholder="Villa name" maxlength="100"></div>
+    <div><label for="room">Room / Area</label><input id="room" placeholder="Living room" maxlength="100"></div>
+    <div><label for="date">Inventory date</label><input type="date" id="date" min="1900-01-01" max="2100-12-31" required></div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>02 / Capture items</h2>
+  <div class="muted" style="font-size:13px">You can photograph one item or several different visible items. AI analyzes automatically and splits multiple objects into separate entries.</div>
+  <div class="actions">
+    <button id="capture">Take photo</button>
+    <button class="secondary" id="pick">Upload photos</button>
+  </div>
+  <input hidden type="file" id="camera" accept="image/*" capture="environment">
+  <input hidden type="file" id="files" accept="image/*" multiple>
+  <div class="metrics">
+    <span id="count">0 entries</span>
+    <span id="savedCount">0 saved</span>
+    <span id="queueCount">0 pending</span>
+  </div>
+  <div class="phone-actions">
+    <button class="secondary" id="saveAllPhone" disabled>Save all photos</button>
+    <button class="secondary" id="downloadZip" disabled>Download ZIP</button>
+  </div>
+  <div class="phone-note" id="phoneStatus" role="status" aria-live="polite">Back up uncropped photos to your phone. Choose Save Image(s) in the share menu, if offered.</div>
+</section>
+
+<div class="review-head">
+  <h2>03 / Review inventory</h2>
+  <button class="secondary" id="newSession">New session</button>
+</div>
+
+<div id="newSessionWarning" class="guard-warning" hidden role="region" aria-labelledby="newSessionWarningTitle">
+  <strong id="newSessionWarningTitle">Start a new session?</strong>
+  <div id="newSessionWarningText"></div>
+  <div class="actions">
+    <button type="button" id="cancelNewSession" class="secondary">Continue current session</button>
+    <button type="button" id="confirmNewSession">Start new session</button>
+  </div>
+</div>
+<div id="exportWarning" class="guard-warning" hidden role="status" aria-live="polite">
+  <strong>Export in progress</strong>
+  Keep this page open. Do not refresh, close this tab or start another session until export finishes.
+</div>
+<div class="sync-bar">
+  <div class="sync-actions">
+    <button id="report" type="button" disabled>Finalize Inventory &amp; Create PDF</button>
+  </div>
+</div>
+
+<div id="actionHint" class="muted" style="font-size:12px;margin:8px 0" aria-live="polite"></div>
+<div id="status" role="status" aria-live="polite" hidden></div>
+<a id="sheet" hidden target="_blank" rel="noopener">Open inventory spreadsheet</a>
+<div class="report-actions"><a id="reportLink" class="report-link" hidden target="_blank" rel="noopener">Open / download PDF report</a></div>
+
+<section class="panel room-summary">
+  <h2>Room summary</h2>
+  <div class="muted" style="font-size:12px" id="roomSummaryCaption">Current inspection · draft and saved entries</div>
+  <div id="roomSummary"></div>
+</section>
+
+<div class="search"><input type="search" id="search" placeholder="Search description or category..." aria-label="Search inventory"></div>
+<div class="summary" id="summary"></div>
+<div id="empty" class="empty" style="margin-top:12px">Your item photos and AI results will appear here.</div>
+<div id="results" style="margin-top:12px"></div>
+</div>
+<footer>Visualtory · V2.0.0-alpha.1 · Developed by Visual Pro</footer>
+</main>
+
+<div id="preview" class="preview" hidden role="dialog" aria-label="Item photo preview">
+  <img id="previewImage" alt="Item photo">
+  <button id="savePreviewPhone">Save to phone</button>
+  <div class="phone-note" id="previewPhoneStatus" role="status" aria-live="polite"></div>
+  <button id="closePreview">Close photo</button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const EXPECTED_VERSION = '2.0.0-alpha.1';
+const CATEGORIES = ['Furniture', 'Electronics', 'Decor', 'Linen', 'Kitchenware', 'Other', 'Uncategorized'];
+
+function categoryOf(value) {
+  return CATEGORIES.find(c => c.toLowerCase() === String(value || '').trim().toLowerCase()) || 'Uncategorized';
+}
+
+function summarizeRoom(entries) {
+  const rows = CATEGORIES.map(category => ({
+    category,
+    entries: 0,
+    units: { unit: 0, pcs: 0, pair: 0, set: 0 },
+    unknown: 0
+  }));
+  entries.forEach(i => {
+    const r = rows.find(x => x.category === categoryOf(i.category));
+    r.entries++;
+    if (Number.isInteger(i.quantity) && i.quantity > 0 && i.quantity <= 10000 && Object.prototype.hasOwnProperty.call(r.units, i.unit)) {
+      r.units[i.unit] += i.quantity;
+    } else {
+      r.unknown++;
+    }
+  });
+  return rows.filter(r => r.entries);
+}
+
+function renderRoomSummary() {
+  const root = $('roomSummary');
+  root.replaceChildren();
+  const pending = items.filter(i => i.state === 'queued' || i.state === 'processing').length;
+  const entries = items.filter(i => i.saved || i.state === 'ready' || i.state === 'failed');
+  $('roomSummaryCaption').textContent = ($('room').value.trim() || 'Current room') + ' · ' + entries.length + ' entries · ' + pending + ' awaiting AI · draft and saved';
+  if (!entries.length) {
+    root.textContent = 'No analyzed entries yet.';
+    return;
+  }
+  const table = document.createElement('table');
+  const head = document.createElement('thead');
+  const hr = document.createElement('tr');
+  const body = document.createElement('tbody');
+  ['Category', 'Entries', 'Quantity by unit'].forEach(s => {
+    const th = document.createElement('th');
+    th.scope = 'col';
+    th.textContent = s;
+    hr.append(th);
+  });
+  head.append(hr);
+  table.append(head, body);
+  summarizeRoom(entries).forEach(r => {
+    const tr = document.createElement('tr');
+    const q = Object.keys(r.units).filter(u => r.units[u]).map(u => r.units[u] + ' ' + u);
+    if (r.unknown) q.push(r.unknown + ' unconfirmed');
+    [r.category, String(r.entries), q.join(' / ') || '-'].forEach(s => {
+      const td = document.createElement('td');
+      td.textContent = s;
+      tr.append(td);
+    });
+    body.append(tr);
+  });
+  root.append(table);
+}
+
+let items = [], adding = false, processing = false, busy = false, ready = false, locked = false;
+let sessionId = '', rev = 0, dirty = 0, synced = 0, syncTask = null, syncTimer = null, syncError = '', conflict = false, reportInfo = null, sheetUrl = '', history = [];
+let acknowledged = new Map();
+let uploadedSources = new Set();
+let recoveryProgress = null;
+let exportingInventory = false;
+let unloadGuardActive = false;
+
+let workspaceTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+const today = () => new Intl.DateTimeFormat('en-CA', {
+  timeZone: workspaceTimezone,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit'
+}).formatToParts(new Date())
+  .filter(p => ['year', 'month', 'day'].includes(p.type))
+  .reduce((o, p) => (o[p.type] = p.value, o), {});
+
+function todayDate() {
+  const p = today();
+  return [p.year, p.month, p.day].join('-');
+}
+$('date').value = todayDate();
+const uuid = () => crypto.randomUUID();
+
+function rpc(name, ...args) {
+  return new Promise((resolve, reject) => {
+    if (typeof google === 'undefined' || !google.script || !google.script.run) {
+      reject(new Error('Open through your private Apps Script web app.'));
+      return;
+    }
+    google.script.run
+      .withSuccessHandler(resolve)
+      .withFailureHandler(e => reject(new Error(e.message || String(e))))[name](...args);
+  });
+}
+
+function status(s) {
+  $('status').textContent = s;
+  $('status').hidden = !s;
+  touchLayout();
+}
+
+function unfinishedSession() {
+  return items.length > 0 && (items.some(i => !i.saved) || !reportInfo || !reportInfo.url);
+}
+
+function requiresUnloadWarning() {
+  return exportingInventory || sharingPhone || adding || processing || busy && ready ||
+    !!syncTask || dirty !== synced || unfinishedSession();
+}
+
+function warnBeforeUnload(e) {
+  e.preventDefault();
+  e.returnValue = true;
+}
+
+function updateNavigationGuard() {
+  const active = !!requiresUnloadWarning();
+  if (active !== unloadGuardActive) {
+    unloadGuardActive = active;
+    if (active) window.addEventListener('beforeunload', warnBeforeUnload);
+    else window.removeEventListener('beforeunload', warnBeforeUnload);
+  }
+  const exporting = exportingInventory || sharingPhone;
+  $('exportWarning').hidden = !exporting;
+  
+}
+
+function cloudStatus() {
+  const progress = $('recoveryProgress');
+  progress.hidden = !recoveryProgress;
+  if (recoveryProgress) { progress.max = Math.max(1, recoveryProgress.total); progress.value = recoveryProgress.done; }
+  const text = recoveryProgress
+    ? 'Loading session photos: ' + recoveryProgress.done + ' / ' + recoveryProgress.total
+    : conflict
+    ? 'Session conflict — reopen to recover saved version'
+    : syncError
+      ? 'Not synced — ' + syncError
+      : !ready
+        ? 'Connecting to Drive...'
+        : syncTask || dirty !== synced
+          ? 'Saving draft to Drive...'
+          : rev === 0
+            ? 'New session · auto-save starts with your first input'
+            : 'Draft saved to Drive';
+  $('cloudStatus').textContent = text;
+  $('cloud').classList.toggle('error', !!syncError || conflict);
+  $('retryDraft').hidden = !syncError && !conflict;
+  $('retryDraft').textContent = conflict ? 'Reopen session' : 'Retry sync';
+  updateNavigationGuard();
+}
+
+function load(url) {
+  return new Promise((ok, no) => {
+    const im = new Image();
+    im.onload = () => ok(im);
+    im.onerror = () => no(new Error('Cannot read photo'));
+    im.src = url;
+  });
+}
+
+function jpeg(im, max, box) {
+  let x = 0, y = 0, w = im.naturalWidth, h = im.naturalHeight;
+  if (Array.isArray(box) && box.length === 4 && box.every(v => Number.isFinite(v) && v >= 0 && v <= 1000) && box[2] > box[0] && box[3] > box[1]) {
+    x = w * box[1] / 1000;
+    y = h * box[0] / 1000;
+    w = w * (box[3] - box[1]) / 1000;
+    h = h * (box[2] - box[0]) / 1000;
+  }
+  const scale = Math.min(1, max / Math.max(w, h));
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w * scale));
+  c.height = Math.max(1, Math.round(h * scale));
+  c.getContext('2d').drawImage(im, x, y, w, h, 0, 0, c.width, c.height);
+  return { data: c.toDataURL('image/jpeg', .85), w: c.width, h: c.height };
+}
+
+function setCrop(item, crop) {
+  const scale = Math.min(1, 160 / crop.w, 100 / crop.h);
+  item.photo = crop.data;
+  item.width = Math.max(1, Math.round(crop.w * scale));
+  item.height = Math.max(1, Math.round(crop.h * scale));
+  item.cropVersion = uuid();
+}
+
+function pendingCount() {
+  return items.filter(x => x.state === 'queued' || x.state === 'processing').length;
+}
+
+function invalidateReport() {
+  reportInfo = null;
+  showLinks();
+}
+
+function showLinks() {
+  $('sheet').hidden = !sheetUrl;
+  if (sheetUrl) $('sheet').href = sheetUrl;
+  $('reportLink').hidden = !reportInfo;
+  if (reportInfo) {
+    $('reportLink').href = reportInfo.url;
+    $('reportLink').textContent = 'Open PDF · ' + reportInfo.count + ' entries';
+  } else {
+    $('reportLink').removeAttribute('href');
+  }
+}
+
+function updateHistory(entry) {
+  if (entry) {
+    history = history.filter(x => x.id !== entry.id);
+    history.unshift(entry);
+  }
+  history.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  const h = $('history');
+  h.replaceChildren();
+  const placeholder = document.createElement('option');
+  placeholder.value = '';
+  placeholder.textContent = 'Choose a session';
+  h.append(placeholder);
+  history.forEach(x => {
+    const o = document.createElement('option');
+    o.value = x.id;
+    o.textContent = (x.property || 'Untitled') + ' / ' + (x.room || 'No room') + ' · ' + x.date + ' · ' + x.saved + '/' + x.count + ' saved';
+    h.append(o);
+  });
+  h.value = sessionId;
+}
+
+function applySummary(s) {
+  rev = s.rev;
+  locked = !!s.locked;
+  sheetUrl = s.sheetUrl || '';
+  reportInfo = s.report || null;
+  updateHistory(s);
+  showLinks();
+}
+
+function snapshot() {
+  const sentInThisBatch = new Set();
+  return {
+    property: $('property').value.trim(),
+    room: $('room').value.trim(),
+    date: $('date').value || todayDate(),
+    items: items.map(i => {
+      const a = acknowledged.get(i.id);
+      const srcId = i.sourcePhotoId || i.id;
+      const o = {
+        id: i.id,
+        sourcePhotoId: srcId,
+        description: i.description,
+        category: categoryOf(i.category),
+        quantity: i.quantity,
+        unit: i.unit,
+        state: i.state,
+        review: i.review,
+        reason: i.reason,
+        width: i.width || 160,
+        height: i.height || 100,
+        cropVersion: i.cropVersion || null
+      };
+      if (!a && !uploadedSources.has(srcId) && !sentInThisBatch.has(srcId)) {
+        o.original = i.original;
+        sentInThisBatch.add(srcId);
+      }
+      if (i.cropVersion && (!a || a.cropVersion !== i.cropVersion)) {
+        o.photo = i.photo;
+      }
+      return o;
+    })
+  };
+}
+
+function markDirty(delay = 350) {
+  dirty++;
+  cloudStatus();
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => flushDraft().catch(() => {}), delay);
+}
+
+async function flushDraft() {
+  clearTimeout(syncTimer);
+  if (conflict) throw new Error('Session conflict. Reopen the session.');
+  if (syncTask) {
+    await syncTask;
+    if (dirty !== synced) return flushDraft();
+    return;
+  }
+  if (dirty === synced) {
+    syncError = '';
+    cloudStatus();
+    renderControls();
+    return;
+  }
+  syncError = '';
+  syncTask = (async () => {
+    while (dirty !== synced) {
+      const target = dirty, data = snapshot(), id = sessionId;
+      try {
+        const s = await rpc('saveDraftSession', id, rev, data);
+        if (id !== sessionId) throw new Error('Session changed during sync.');
+        data.items.forEach(i => {
+          acknowledged.set(i.id, { cropVersion: i.cropVersion });
+          if (i.sourcePhotoId) uploadedSources.add(i.sourcePhotoId);
+        });
+        synced = target;
+        applySummary(s);
+      } catch (e) {
+        syncError = e.message;
+        conflict = e.message.includes('SESSION_CONFLICT');
+        throw e;
+      }
+    }
+  })();
+  cloudStatus();
+  try {
+    await syncTask;
+  } finally {
+    syncTask = null;
+    cloudStatus();
+    renderControls();
+  }
+}
+
+function renderControls() {
+  const blocked = !ready || conflict || busy;
+  $('count').textContent = items.length + ' entries';
+  $('savedCount').textContent = items.filter(x => x.saved).length + ' saved';
+  $('queueCount').textContent = pendingCount() + ' pending';
+  $('empty').hidden = !!items.length;
+  ['capture', 'pick'].forEach(id => $(id).disabled = blocked || adding || items.length >= 50 || !!syncError);
+  ['property', 'room', 'date'].forEach(id => $(id).disabled = blocked || locked || items.some(x => x.saved));
+  $('newSession').disabled = blocked || adding || processing || sharingPhone;
+  $('confirmNewSession').disabled = $('newSession').disabled;
+  if ($('newSession').disabled) $('newSessionWarning').hidden = true;
+  $('history').disabled = busy || adding || processing || sharingPhone || !ready;
+  $('openSession').disabled = busy || adding || processing || sharingPhone || !ready;
+  $('loadHistory').disabled = busy || adding || processing || sharingPhone || !ready;
+  $('report').disabled = blocked || adding || processing || sharingPhone || pendingCount() > 0 || !items.length || !!syncError;
+
+  const unsaved = items.filter(x => !x.saved).length;
+  $('report').textContent = exportingInventory ? 'Exporting…' : busy ? 'Working…' : !items.length || unsaved ? 'Finalize Inventory & Create PDF' : reportInfo && reportInfo.url ? 'Show PDF Report Link' : 'Create PDF Report';
+  $('actionHint').textContent = !ready
+    ? 'Connecting to Drive…'
+    : conflict
+      ? 'Reopen session to reconcile saved items.'
+      : syncError
+        ? 'Retry cloud sync before saving.'
+        : busy
+          ? 'Working…'
+          : adding || processing || pendingCount()
+            ? 'Wait for all photo analysis to finish.'
+            : !items.length
+              ? 'Capture an item first.'
+              : unsaved
+                ? unsaved + ' entries to finalize. Review descriptions, quantities and categories. Finalize saves to the spreadsheet and creates your PDF.'
+                : 'All entries saved. Create or reopen the PDF report.';
+
+  $('summary').textContent = items.length + ' entries · ' + items.filter(x => !x.saved && (x.review || x.state === 'failed')).length + ' need review · ' + items.filter(x => x.saved).length + ' committed';
+  $('sessionInfo').textContent = sessionId ? 'Session ' + sessionId.slice(0, 8) + ' · max 50 entries · cloud draft' : 'Drafts stay in your Google Drive.';
+  cloudStatus();
+  renderRoomSummary();
+  renderPhoneControls();
+}
+
+function previewPhoto(src) {
+  $('previewImage').src = src;
+  $('previewPhoneStatus').textContent = '';
+  $('preview').hidden = false;
+}
+$('closePreview').onclick = () => {
+  $('preview').hidden = true;
+  $('previewImage').removeAttribute('src');
+};
+
+function postHeight() { /* No external iframe communication in private Alpha. */ }
+
+function touchLayout() {
+  setTimeout(postHeight, 0);
+  setTimeout(postHeight, 250);
+  setTimeout(postHeight, 800);
+}
+window.addEventListener('load', touchLayout);
+window.addEventListener('resize', touchLayout);
+if (window.ResizeObserver) {
+  new ResizeObserver(() => postHeight()).observe(document.body);
+}
+
+function splitAnalysisIntoItems(source, analysis) {
+  const groups = Array.isArray(analysis && analysis.items) ? analysis.items : [];
+  if (!groups.length) throw new Error('No inventory items detected.');
+  const srcId = source.sourcePhotoId || source.id;
+  return load(source.original).then(im => groups.map((r, index) => {
+    const crop = jpeg(im, 600, r.box);
+    const clone = {
+      ...source,
+      id: index === 0 ? source.id : uuid(),
+      sourcePhotoId: srcId,
+      description: r.description || '',
+      category: categoryOf(r.category),
+      quantity: r.quantity || 0,
+      unit: r.unit || 'unit',
+      review: !!r.review,
+      reason: r.reason || '',
+      state: 'ready',
+      saved: false
+    };
+    setCrop(clone, crop);
+    return clone;
+  }));
+}
+
+function photoGroup(item) {
+  const source = item.sourcePhotoId || item.id;
+  return items.filter(x => (x.sourcePhotoId || x.id) === source || (!!item.original && x.original === item.original));
+}
+async function rescanPhoto(item) {
+  if (busy || processing || adding || conflict || syncError || !ready) return;
+  const group = photoGroup(item);
+  if (!group.length || group.some(x => x.saved || x.state==='queued' || x.state==='processing')) { status('Cannot rescan a photo with committed or pending entries.'); return; }
+  busy = true; render();
+  try {
+    await flushDraft();
+    status('Rescanning original photo. Existing entries are retained until AI succeeds…');
+    const result = await rpc('analyzeSceneV165',item.original);
+    if (!result || result.version !== EXPECTED_VERSION) throw new Error('Backend version mismatch.');
+    const replacement = await splitAnalysisIntoItems(item,result);
+    if (replacement.length < group.length) throw new Error('Rescan found fewer groups; previous entries retained.');
+    if (items.length-group.length+replacement.length > 50) throw new Error('Session limit of 50 entries. Previous entries retained.');
+    const oldSet=new Set(group), first=items.findIndex(x=>oldSet.has(x));
+    items=items.filter(x=>!oldSet.has(x)); items.splice(first,0,...replacement);
+    invalidateReport();markDirty(0); await flushDraft();
+    status('Rescan complete: '+replacement.length+' groups. Review descriptions and quantities again.');
+  } catch(e) { status('Rescan: '+e.message); }
+  finally {busy=false;render();}
+}
+function render() {
+  const active = document.activeElement;
+  const focusKey = active && active.dataset && active.dataset.focusKey;
+  let selection = null;
+  try {
+    if (focusKey && active.selectionStart !== null) selection = [active.selectionStart, active.selectionEnd];
+  } catch (e) {}
+
+  renderControls();
+  showLinks();
+  const root = $('results');
+  root.replaceChildren();
+  let restore = null;
+  const search = $('search').value.trim().toLowerCase();
+
+  items.forEach((item, i) => {
+    if (search && !(item.description + ' ' + categoryOf(item.category)).toLowerCase().includes(search)) return;
+    const card = document.createElement('div');
+    card.className = 'item';
+
+    const img = document.createElement('img');
+    img.src = item.photo;
+    img.alt = 'Inventory item ' + (i + 1);
+    img.onclick = () => previewPhoto(item.original || item.photo);
+
+    const col = document.createElement('div');
+    const caption = document.createElement('div');
+    const state = item.saved
+      ? 'Saved'
+      : item.state === 'processing'
+        ? 'Analyzing automatically...'
+        : item.state === 'queued'
+          ? 'Queued for AI'
+          : item.state === 'failed'
+            ? item.reason || 'Analysis failed'
+            : item.reason || 'Ready for review';
+    caption.className = 'item-status ' + (item.saved ? 'saved' : item.state === 'processing' ? 'processing' : item.state === 'failed' || item.review ? 'warn' : 'ready');
+    caption.textContent = (i + 1) + '. ' + state;
+
+    const desc = document.createElement('input');
+    desc.placeholder = 'Item description';
+    desc.maxLength = 500;
+    desc.setAttribute('aria-label', 'Item description ' + (i + 1));
+    desc.value = item.description;
+    desc.oninput = () => { item.description = desc.value; invalidateReport(); markDirty(); };
+
+    const qty = document.createElement('input');
+    qty.type = 'number';
+    qty.min = '1';
+    qty.max = '10000';
+    qty.value = item.quantity || '';
+    qty.placeholder = 'Qty';
+    qty.setAttribute('aria-label', 'Quantity ' + (i + 1));
+    qty.oninput = () => { item.quantity = Number(qty.value); invalidateReport(); markDirty(); renderRoomSummary(); };
+
+    const unit = document.createElement('select');
+    unit.setAttribute('aria-label', 'Unit ' + (i + 1));
+    ['unit', 'pcs', 'pair', 'set'].forEach(u => {
+      const o = document.createElement('option');
+      o.value = u;
+      o.textContent = u;
+      unit.append(o);
+    });
+    unit.value = item.unit;
+    unit.onchange = () => { item.unit = unit.value; invalidateReport(); markDirty(0); renderRoomSummary(); };
+
+    const q = document.createElement('div');
+    q.className = 'qty';
+    q.append(qty, unit);
+
+    const category = document.createElement('select');
+    category.className = 'category-select';
+    category.setAttribute('aria-label', 'Category ' + (i + 1));
+    CATEGORIES.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      category.append(opt);
+    });
+    category.value = categoryOf(item.category);
+    category.onchange = () => { item.category = category.value; invalidateReport(); markDirty(0); renderRoomSummary(); };
+
+    const remove = document.createElement('button');
+    remove.className = 'remove';
+    remove.textContent = 'Remove';
+    remove.onclick = () => {
+      if (!confirm('Remove this unsaved item from the session?')) return;
+      items = items.filter(x => x !== item);
+      invalidateReport();
+      markDirty(0);
+      render();
+    };
+
+    const blocked = busy || !ready || conflict || item.saved || item.state === 'processing' || item.state === 'queued';
+    [desc, qty, unit, remove, category].forEach((el, j) => {
+      el.disabled = blocked;
+      el.dataset.focusKey = item.id + '-' + j;
+      if (el.dataset.focusKey === focusKey && !el.disabled) restore = el;
+    });
+
+    col.append(caption, desc, q, category, remove);
+
+    const phone = document.createElement('button');
+    phone.type = 'button';
+    phone.className = 'secondary phone-single';
+    phone.textContent = 'Save to phone';
+    phone.disabled = !item.original;
+    phone.onclick = () => previewPhoto(item.original);
+    col.append(phone);
+
+    if (item.state === 'failed' && !item.saved) {
+      const retry = document.createElement('button');
+      retry.className = 'secondary retry';
+      retry.textContent = 'Retry AI';
+      retry.disabled = busy || processing || adding || conflict || !!syncError || photoGroup(item).some(x=>x.saved);
+      retry.onclick = () => { item.state = 'queued'; item.reason = ''; markDirty(0); render(); processQueue(); };
+      col.append(retry);
+    }
+
+    if (item.state === 'ready' && !item.saved) {
+      const rescan = document.createElement('button');
+      rescan.className = 'secondary retry';
+      rescan.textContent = 'Rescan photo';
+      const group = photoGroup(item);
+      rescan.disabled = busy || processing || adding || conflict || !!syncError || group.some(x => x.saved || x.state==='queued' || x.state==='processing');
+      if (group.some(x => x.saved)) rescan.title='Photo already contains saved entries; rescan is disabled to prevent duplicates.';
+      rescan.onclick = () => rescanPhoto(item);
+      col.append(rescan);
+    }
+
+    card.append(img, col);
+    root.append(card);
+  });
+
+  if (restore) {
+    try {
+      restore.focus({ preventScroll: true });
+      if (selection) restore.setSelectionRange(...selection);
+    } catch (e) {}
+  }
+  touchLayout();
+}
+
+async function add(files) {
+  if (!files.length || busy || adding || conflict || syncError || !ready) return;
+  adding = true;
+  invalidateReport();
+  render();
+  let errors = [];
+  try {
+    for (const f of files) {
+      if (items.length >= 50) {
+        errors.push('Maximum 50 inventory entries per session. Start a new session for more.');
+        break;
+      }
+      const url = URL.createObjectURL(f);
+      try {
+        const im = await load(url);
+        const photo = jpeg(im, 1400).data;
+        const newId = uuid();
+        items.unshift({
+          id: newId,
+          sourcePhotoId: newId,
+          original: photo,
+          photo: photo,
+          description: '',
+          category: 'Uncategorized',
+          quantity: 0,
+          unit: 'unit',
+          state: 'queued',
+          review: false,
+          reason: '',
+          saved: false
+        });
+        markDirty(0);
+        render();
+        await flushDraft();
+        processQueue();
+      } catch (e) {
+        errors.push(e.message);
+        if (syncError || conflict) break;
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+  } finally {
+    adding = false;
+    render();
+    if (errors.length) status(errors.join('\n'));
+    processQueue();
+  }
+}
+
+async function processQueue() {
+  if (processing || busy || !ready || conflict || syncError || !items.some(x => x.state === 'queued')) return;
+  processing = true;
+  render();
+  try {
+    let item;
+    while (!syncError && !conflict && (item = items.slice().reverse().find(x => x.state === 'queued' && !x.saved))) {
+      await flushDraft();
+      item.state = 'processing';
+      status('Analyzing automatically · ' + pendingCount() + ' pending');
+      render();
+      try {
+        if (photoGroup(item).some(x=>x.saved)) throw new Error('This source photo already has saved entries. Enter only a missing item manually.');
+        const r = await rpc('analyzeSceneV165', item.original);
+        if (!r || r.version !== EXPECTED_VERSION) {
+          throw new Error('Backend version mismatch. Update Code.gs to V' + EXPECTED_VERSION + ' and redeploy.');
+        }
+        const expanded = await splitAnalysisIntoItems(item, r);
+        const idx = items.findIndex(x => x.id === item.id);
+        if (items.length - 1 + expanded.length > 50) {
+          throw new Error('Session limit: remove unused entries or start a new session and retry this photo.');
+        }
+        if (expanded.length === 1) {
+          expanded[0].reason = (expanded[0].reason ? expanded[0].reason + ' · ' : '') + '1 group detected; tap Rescan photo if more objects exist.';
+        }
+        if (idx >= 0) items.splice(idx, 1, ...expanded);
+      } catch (e) {
+        item.state = 'failed';
+        item.review = true;
+        item.reason = e.message;
+      }
+      markDirty(0);
+      render();
+      await flushDraft();
+    }
+    if (!syncError && !conflict) {
+      const failures = items.filter(x => x.state === 'failed' && !x.saved).length;
+      status(failures ? failures + ' photo(s) need attention. Retry AI or enter details manually.' : 'AI analysis complete. Review items before saving.');
+    }
+  } catch (e) {
+    status('Draft sync paused: ' + e.message);
+  } finally {
+    processing = false;
+    render();
+  }
+}
+
+$('capture').onclick = () => $('camera').click();
+$('pick').onclick = () => $('files').click();
+['camera', 'files'].forEach(id => $(id).onchange = async e => {
+  const files = Array.from(e.target.files);
+  e.target.value = '';
+  await add(files);
+});
+['property', 'room', 'date'].forEach(id => $(id).oninput = () => {
+  invalidateReport();
+  markDirty();
+  renderRoomSummary();
+});
+$('search').oninput = render;
+
+function clearView() {
+  items = [];
+  acknowledged = new Map();
+  uploadedSources = new Set();
+  rev = 0;
+  dirty = 0;
+  synced = 0;
+  locked = false;
+  syncError = '';
+  conflict = false;
+  reportInfo = null;
+  sheetUrl = '';
+  $('newSessionWarning').hidden = true;
+  $('search').value = '';
+  $('property').value = '';
+  $('room').value = '';
+  $('date').value = todayDate();
+  status('');
+}
+
+async function freshSession() {
+  clearTimeout(syncTimer);
+  clearView();
+  sessionId = uuid();
+  // Allocate locally. First edit or capture creates the cloud draft.
+  // No empty session is written on page load or New session.
+  updateHistory();
+  render();
+}
+
+async function restoreSession(id) {
+  const m = await rpc('openDraftSession', id);
+  const recovered = [];
+  const photoCache = new Map();
+  recoveryProgress = { done: 0, total: m.items.length };
+  cloudStatus();
+  touchLayout();
+  try {
+    for (let offset = 0; offset < m.items.length; offset += 3) {
+      const chunk = m.items.slice(offset, offset + 3);
+      const batch = await rpc('getDraftPhotoBatch', id, m.rev, chunk.map(i => i.id), [...photoCache.keys()]);
+      if (!batch || batch.rev !== m.rev || !Array.isArray(batch.entries) || batch.entries.length !== chunk.length || !batch.assets) {
+        throw new Error('Invalid photo recovery response. Reopen session.');
+      }
+      Object.entries(batch.assets).forEach(([ref, data]) => {
+        if (typeof data !== 'string' || !data.startsWith('data:image/jpeg;base64,')) throw new Error('Invalid recovered photo: ' + ref);
+        photoCache.set(ref, data);
+      });
+      for (let j = 0; j < chunk.length; j++) {
+        const item = chunk[j], ref = batch.entries[j];
+        if (ref.id !== item.id || ref.originalRef !== item.originalRef || ref.photoRef !== (item.cropRef || item.originalRef) || !photoCache.has(ref.originalRef) || !photoCache.has(ref.photoRef)) {
+          throw new Error('Photo recovery mismatch. Reopen session.');
+        }
+        recovered.push({
+          ...item,
+          original: photoCache.get(ref.originalRef),
+          photo: photoCache.get(ref.photoRef),
+          sourcePhotoId: item.sourcePhotoId || item.id,
+          category: categoryOf(item.category),
+          state: item.state === 'processing' ? 'queued' : item.state
+        });
+      }
+      recoveryProgress.done = recovered.length;
+      cloudStatus();
+      touchLayout();
+    }
+  } finally {
+    recoveryProgress = null;
+    cloudStatus();
+  }
+  clearTimeout(syncTimer);
+  clearView();
+  sessionId = id;
+  rev = m.rev;
+  locked = !!m.locked;
+  sheetUrl = m.sheetUrl || '';
+  reportInfo = m.report || null;
+  $('property').value = m.property;
+  $('room').value = m.room;
+  $('date').value = m.date;
+  items = recovered;
+  items.forEach(i => {
+    acknowledged.set(i.id, { cropVersion: i.cropVersion || null });
+    if (i.sourcePhotoId) uploadedSources.add(i.sourcePhotoId);
+  });
+  updateHistory({ ...m, count: items.length, saved: items.filter(x => x.saved).length });
+  status('Session recovered · ' + items.length + ' entries.');
+  render();
+}
+
+async function navigate(id, discard = false) {
+  if (busy || adding || processing || sharingPhone) return;
+  busy = true;
+  render();
+  try {
+    if (!discard) await flushDraft();
+    if (id) await restoreSession(id);
+    else await freshSession();
+  } catch (e) {
+    status('Cannot open session: ' + e.message);
+  } finally {
+    busy = false;
+    render();
+    processQueue();
+  }
+}
+
+$('openSession').onclick = () => {
+  const id = $('history').value;
+  if (id && id !== sessionId) navigate(id);
+};
+function requestNewSession() {
+  if (!ready || busy || adding || processing || sharingPhone || conflict) return;
+  const unfinished = unfinishedSession();
+  $('newSessionWarningText').textContent = unfinished
+    ? 'This session has inventory that is not finalized or has no PDF. Starting a new session clears the current screen. Your draft will be saved to Drive first; you can reopen it using Load history in this app. Finalize first if you need a report now.'
+    : 'Start with an empty inventory? Previous sessions and reports already saved to Drive will remain there.';
+  $('newSessionWarning').hidden = false;
+  touchLayout();
+}
+$('newSession').onclick = requestNewSession;
+$('cancelNewSession').onclick = () => { $('newSessionWarning').hidden = true; touchLayout(); };
+$('confirmNewSession').onclick = async () => {
+  if ($('newSessionWarning').hidden || !ready || busy || adding || processing || sharingPhone || conflict) return;
+  $('newSessionWarning').hidden = true;
+  await navigate(''); // navigate flushes the existing draft before resetting; on failure the old session stays.
+};
+$('retryDraft').onclick = async () => {
+  if (conflict) {
+    if (confirm('Reopen the cloud version? Changes that have not synced may be lost.')) {
+      await navigate(sessionId, true);
+    }
+    return;
+  }
+  if (!ready) {
+    await boot();
+    return;
+  }
+  try {
+    await flushDraft();
+    render();
+    processQueue();
+  } catch (e) {
+    status(e.message);
+  }
+};
+
+async function finalizeInventory() {
+  if (!ready || busy || adding || processing || sharingPhone || pendingCount() || conflict || syncError || !items.length) {
+    status($('actionHint').textContent);
+    return;
+  }
+  const pending = items.filter(x => !x.saved);
+  const p = $('property').value.trim(), r = $('room').value.trim(), date = $('date').value;
+  if (!p || !r || !date) {
+    status('Enter property, room and inventory date.');
+    return;
+  }
+  const invalid = pending.find(i => !i.description.trim() || !Number.isInteger(i.quantity) || i.quantity < 1 || i.quantity > 10000);
+  if (invalid) {
+    status('Check entry ' + (items.indexOf(invalid) + 1) + ': enter a description and a quantity from 1 to 10000.');
+    return;
+  }
+  busy = true;
+  exportingInventory = true;
+  render();
+  let stage = 'draft', count = 0;
+  try {
+    for (const i of pending) {
+      if (!i.cropVersion) {
+        setCrop(i, jpeg(await load(i.original), 600));
+        markDirty(0);
+      }
+    }
+    await flushDraft();
+    stage = 'commit';
+    for (const i of pending) {
+      status('Saving ' + (count + 1) + ' / ' + pending.length + ' entries…');
+      const s = await rpc('commitDraftItem', sessionId, rev, i.id);
+      applySummary(s);
+      if (s.error) throw new Error(s.error);
+      i.saved = true;
+      count++;
+      render();
+    }
+    if (items.some(i => !i.saved)) throw new Error('Some entries have not been committed.');
+    stage = 'report';
+    status('Creating PDF report with item photos…');
+    const s = await rpc('createDraftReport', sessionId, rev);
+    applySummary(s);
+    if (!s.report || !s.report.url) throw new Error('No PDF link returned.');
+    status('PDF report saved in Drive / Reports. Tap "Open / download PDF report" above.');
+  } catch (e) {
+    const message = String(e.message || e);
+    if (stage === 'commit') {
+      status('Save interrupted after ' + count + ' / ' + pending.length + ': ' + message + ' · Refreshing session state…');
+      try {
+        await restoreSession(sessionId);
+        status('Save interrupted after '+count+' / '+pending.length+': '+message+' · Session reconciled. Correct the cause and retry.');
+      } catch (re) {
+        conflict = true;
+        syncError = 'Reopen session to verify committed items.';
+        status('Save failed: '+message+' · Recovery failed: '+re.message);
+      }
+    } else {
+      if (message.includes('SESSION_CONFLICT')) {
+        conflict = true;
+        syncError = message;
+      }
+      status((stage === 'report' ? 'Report failed: ' : 'Draft preparation failed: ') + message);
+    }
+  } finally {
+    exportingInventory = false;
+    busy = false;
+    render();
+  }
+}
+
+$('report').onclick = finalizeInventory;
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && ready && !busy && !sharingPhone && !conflict && dirty !== synced) {
+    flushDraft().catch(() => {}); // Best effort only; mobile browsers can suspend requests.
+  }
+});
+window.addEventListener('online', () => {
+  if (ready && !conflict) {
+    flushDraft().then(processQueue).catch(() => {});
+  }
+});
+
+async function boot() {
+  busy = true;
+  render();
+  $('setupRetry').hidden = true;
+  try {
+    const build = await rpc('getWorkspaceStatus');
+    if (!build || build.version !== EXPECTED_VERSION) throw new Error('Backend mismatch: install Code.gs V' + EXPECTED_VERSION + ' and redeploy.');
+    if (!build.configured) {
+      $('setupPanel').hidden = false;
+      $('appContent').hidden = true;
+      $('setupForm').hidden = false;
+      $('setupStatus').textContent = 'First-time setup. Your data remains in your Google account.';
+      $('setupTimezone').value = build.timezone || workspaceTimezone;
+      $('setupModel').value = build.model;
+      return;
+    }
+    workspaceTimezone = build.timezone || workspaceTimezone;
+    $('workspaceName').textContent = build.company;
+    if (/^https:\/\/drive\.google\.com\//.test(build.reportsUrl || '')) $('reportsFolderLink').href = build.reportsUrl;
+    $('setupPanel').hidden = true;
+    $('appContent').hidden = false;
+    history = [];
+    await freshSession();
+    ready = true;
+    updateHistory();
+  } catch (e) {
+    syncError = e.message;
+    if (ready) status('Cloud connection failed: ' + e.message);
+    else {
+      $('setupPanel').hidden = false;
+      $('setupStatus').textContent = 'Connection failed: ' + e.message;
+      $('setupRetry').hidden = false;
+    }
+  } finally {
+    busy = false;
+    render();
+    processQueue();
+  }
+}
+$('setupRetry').onclick = boot;
+$('setupForm').onsubmit = async e => {
+  e.preventDefault();
+  if (busy) return;
+  busy = true;
+  $('setupSubmit').disabled = true;
+  $('setupStatus').textContent = 'Testing Gemini and creating your private workspace. Keep this page open.';
+  let installed = false;
+  const key = $('setupKey').value;
+  try {
+    const result = await rpc('initializeWorkspace', {company:$('setupCompany').value,timezone:$('setupTimezone').value,model:$('setupModel').value,key});
+    if (!result || !result.configured) throw new Error('Setup incomplete. Retry.');
+    installed = true;
+    $('setupKey').value = '';
+  } catch (err) {
+    $('setupStatus').textContent = 'Setup failed: ' + String(err.message || err).split(key).join('[REDACTED]');
+  } finally { busy = false; $('setupSubmit').disabled = false; }
+  if (installed) await boot();
+};
+$('loadHistory').onclick = async () => {
+  if (!ready || busy || adding || processing || sharingPhone) return;
+  busy = true;
+  $('loadHistory').disabled = true;
+  render();
+  try { history = await rpc('listDraftSessions'); updateHistory(); status(history.length + ' sessions found. Choose a session and Open to load its photos.'); }
+  catch(e) { status('Cannot load history: ' + e.message); }
+  finally { busy = false; $('loadHistory').disabled = false; render(); processQueue(); }
+};
+
+// Phone backup
+let sharingPhone = false;
+let nativeShareBlocked = false;
+
+function uniquePhonePhotos(entries) {
+  return [...new Set(entries.map(i => i.original).filter(p => typeof p === 'string' && p.startsWith('data:image/jpeg;base64,')))];
+}
+
+function phoneMessage(message) {
+  $('phoneStatus').textContent = message;
+  if (!$('preview').hidden) $('previewPhoneStatus').textContent = message;
+}
+
+function renderPhoneControls() {
+  const disabled = busy || sharingPhone || !items.some(i => i.original);
+  $('saveAllPhone').disabled = disabled;
+  $('downloadZip').disabled = disabled;
+  $('savePreviewPhone').disabled = busy || sharingPhone;
+}
+
+function jpegBytes(data) {
+  if (!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(data)) throw new Error('Invalid backup JPEG.');
+  const raw = atob(data.split(',')[1]);
+  const bytes = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  return bytes;
+}
+
+function backupName() {
+  const clean = v => String(v || '').replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 32);
+  return ['Visualtory', clean($('property').value), clean($('room').value), clean($('date').value) || todayDate(), String(sessionId || '').slice(0, 8)].filter(Boolean).join('-');
+}
+
+function photoParts(photos) {
+  const prefix = backupName();
+  return photos.map((photo, i) => ({ name: prefix + '-' + String(i + 1).padStart(3, '0') + '.jpg', bytes: jpegBytes(photo) }));
+}
+
+const CRC_TABLE = Uint32Array.from({ length: 256 }, (_, n) => {
+  let c = n;
+  for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  return c >>> 0;
+});
+
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (const b of bytes) c = CRC_TABLE[(c ^ b) & 255] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function zipPhotos(parts) {
+  const chunks = [], central = [];
+  let offset = 0, centralSize = 0;
+  const enc = new TextEncoder();
+  for (const p of parts) {
+    const name = enc.encode(p.name), data = p.bytes, crc = crc32(data);
+    const lh = new Uint8Array(30), l = new DataView(lh.buffer);
+    const ch = new Uint8Array(46), c = new DataView(ch.buffer);
+    l.setUint32(0, 0x04034b50, true); l.setUint16(4, 20, true); l.setUint16(6, 0x800, true); l.setUint16(12, 0x21, true);
+    l.setUint32(14, crc, true); l.setUint32(18, data.length, true); l.setUint32(22, data.length, true); l.setUint16(26, name.length, true);
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x800, true); c.setUint16(14, 0x21, true);
+    c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, offset, true);
+    chunks.push(lh, name, data);
+    central.push(ch, name);
+    offset += lh.length + name.length + data.length;
+    centralSize += ch.length + name.length;
+  }
+  const end = new Uint8Array(22), e = new DataView(end.buffer);
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, parts.length, true); e.setUint16(10, parts.length, true);
+  e.setUint32(12, centralSize, true); e.setUint32(16, offset, true);
+  return new Blob([...chunks, ...central, end], { type: 'application/zip' });
+}
+
+function downloadPhone(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.target = '_self';
+  document.body.append(a);
+  try {
+    a.click();
+  } finally {
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+}
+
+async function savePhone(photos, forceZip = false) {
+  if (busy || sharingPhone || !photos.length) return;
+  sharingPhone = true;
+  renderControls();
+  touchLayout();
+  try {
+    const parts = photoParts(photos);
+    let files = [];
+    if (!forceZip && !nativeShareBlocked && typeof File === 'function' && typeof navigator.share === 'function' && typeof navigator.canShare === 'function') {
+      files = parts.map(p => new File([p.bytes], p.name, { type: 'image/jpeg' }));
+      let can = false;
+      try { can = navigator.canShare({ files }); } catch (e) {}
+      if (can) {
+        try {
+          await navigator.share({ files });
+          phoneMessage('Share menu completed. Check Photos or Files for the destination you selected.');
+          return;
+        } catch (e) {
+          if (e.name === 'AbortError') {
+            phoneMessage('Share canceled. No changes to the cloud draft.');
+            return;
+          }
+          nativeShareBlocked = true;
+          phoneMessage('Share not available in this browser. Tap Save again or use Download ZIP.');
+          return;
+        }
+      }
+    }
+    if (parts.length === 1 && !forceZip) {
+      downloadPhone(new Blob([parts[0].bytes], { type: 'image/jpeg' }), parts[0].name);
+      phoneMessage('JPG download requested. Check Files / Downloads in Safari.');
+    } else {
+      downloadPhone(zipPhotos(parts), backupName() + '-photos.zip');
+      phoneMessage('ZIP download requested (' + parts.length + ' photos). Open Files / Downloads in Safari.');
+    }
+  } catch (e) {
+    phoneMessage('Phone backup failed: ' + String(e.message || e));
+  } finally {
+    sharingPhone = false;
+    renderControls();
+    touchLayout();
+  }
+}
+
+$('saveAllPhone').onclick = () => savePhone(uniquePhonePhotos(items));
+$('downloadZip').onclick = () => savePhone(uniquePhonePhotos(items), true);
+$('savePreviewPhone').onclick = () => {
+  const src = $('previewImage').getAttribute('src');
+  if (src) savePhone([src]);
+};
+
+boot();
+</script>
+</body>
+</html>

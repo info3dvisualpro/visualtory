@@ -1,0 +1,17 @@
+PASS missing owner fails closed before setup and data RPCs
+PASS new workspace status has no key and creates nothing
+PASS unconfigured inventory RPC fails
+PASS invalid timezone blocks setup before network or Drive
+PASS invalid model ID blocks setup
+PASS setup makes exactly five resources and returns no secret
+PASS repeat setup reuses existing resources and does not replace credentials
+PASS foreign signed-in account cannot invoke every public entry point
+PASS blank active account and mismatched effective account fail closed
+PASS Gemini rejection creates no resources and redacts key
+PASS interrupted setup reuses checkpointed resource IDs on retry
+PASS manifest defaults private and execute as accessing user
+PASS no old resource IDs or deployment URL in source
+PASS startup has no session list, photo recovery, or save RPC
+PASS client references existing element IDs
+PASS retains finalization and warning hooks
+16 checks passed. Apps Script services and Gemini were mocked; no live calls were made.
