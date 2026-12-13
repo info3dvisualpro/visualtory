@@ -365,9 +365,7 @@ Click **Finalize Inventory & Create PDF**.
 
 Visualtory will save the reviewed inventory records, store the corresponding photographs, and generate a PDF report.
 
-Keep the application open until the process completes.
-
-Do not refresh, close the browser, or start a new session during finalization.
+Keep the application open until Visualtory confirms that the cloud job was accepted. After completion, the links appear below the review.
 
 ## 16. Access Your Reports
 
@@ -391,14 +389,11 @@ If the current session has unsynchronized changes, allow synchronization to comp
 
 A new session clears the current application screen without deleting previously saved reports.
 
-Visualtory starts with an empty inventory when reopened. Previous session photographs are not automatically loaded.
+When Visualtory detects unfinished work at startup, it offers to recover the session or start a new one. You can also reopen a synchronized unfinished draft from another device using the same owner account.
 
-To recover a previously synchronized draft:
-
-1. Locate the Cloud sessions section.
-2. Select **Load history**.
-3. Choose the desired session.
-4. Select **Open**.
+1. In **Cloud status**, select **Recover Existing Session**.
+2. Choose the inventory from the recovery list.
+3. Select **Recover Selected Session**. Photos load on demand.
 
 ## 18. Run the Application Diagnostic
 
