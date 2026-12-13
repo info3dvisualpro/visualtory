@@ -3,7 +3,7 @@
 **See it. Scan it. Own it.**
 
 AI-Powered Inventory Management  
-Developed by Visual Pro
+Designed & Developed by 3D Visual Pro
 
 ---
 
@@ -15,7 +15,7 @@ Each installation runs independently within your own Google account.
 
 No dedicated server, additional hosting, programming experience, or external database is required.
 
-**Release:** v2.0.0-alpha.1  
+**Release:** v2.0.0-alpha.3
 **Status:** Community Preview  
 **Estimated installation time:** 15–30 minutes  
 **Installation:** One-time setup
@@ -184,9 +184,7 @@ Value: `yourname@gmail.com`
 
 The email address must match the account used to create, deploy, and access the application.
 
-Do not create any additional properties manually during the initial installation.
-
-Visualtory will automatically configure the remaining workspace properties.
+The setup wizard creates the remaining workspace properties.
 
 ## 10. Deploy Visualtory as a Web Application
 
@@ -200,7 +198,7 @@ Configure the deployment as follows:
 
 | Setting | Value |
 |---|---|
-| Description | Visualtory v2.0.0-alpha.1 |
+| Description | Visualtory v2.0.0-alpha.3 |
 | Execute as | User accessing the web app |
 | Who has access | Only myself |
 
@@ -231,6 +229,7 @@ Visualtory requires access to:
 | Google Sheets | Create and maintain inventory records |
 | Google Docs | Generate PDF reports |
 | External requests | Connect to the Gemini API |
+| Apps Script trigger management | Install the owner’s clock trigger for AI retries and reports |
 
 As this is a personally deployed preview application, Google may display an unverified application notice.
 
@@ -422,7 +421,7 @@ Review the reported results for:
 - Structured AI output.
 - PDF generation.
 
-Run this diagnostic only after successfully initializing your workspace.
+Run this diagnostic after initializing your workspace. Confirm that the background worker is installed. If the app requests worker setup, select `installVisualtoryBackgroundWorker` in the editor, click **Run** as the owner, and select **Retry connection** in the web app.
 
 The diagnostic may consume a small amount of Gemini API quota and create a temporary PDF test file.
 
@@ -493,14 +492,20 @@ Always:
 - [ ] Owner email configured.
 - [ ] Private web application deployed.
 - [ ] Google permissions authorized.
-- [ ] Workspace initialized.
+- [ ] Workspace initialized and background worker installed.
 - [ ] Google Drive folders verified.
 - [ ] First inventory photograph analyzed.
 - [ ] Spreadsheet records verified.
 - [ ] First PDF report generated.
 - [ ] Personal application URL bookmarked.
 
-## 23. Support and Feedback
+## 23. Updating an existing personal installation
+
+Validate the candidate in a fresh project first. Before an in-place update, back up your Drive data and finish outstanding exports. Keep the same standalone Apps Script project and Script Properties. Replace the three `src` files together, create a new version for the existing private deployment, and reauthorize the new trigger permission as the owner. Install the worker from the editor if prompted. Reopen existing drafts through cloud recovery or history. Run [live validation](VALIDATION.md) on a copy before relying on this upgrade path.
+
+To roll back, reselect the previous deployed script version and remove the newer clock trigger from **Triggers** after outstanding jobs are settled. Keep the workspace and checkpoint files. The previous version may omit changes recorded only in newer checkpoints, so export or back up those changes before rolling back.
+
+## 24. Support and Feedback
 
 Visualtory is currently available as a Community Preview.
 
@@ -528,4 +533,4 @@ See it. Scan it. Own it.
 
 Your account. Your inventory. Your data.
 
-Developed by Visual Pro.
+Designed & Developed by 3D Visual Pro.
