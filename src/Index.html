@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
-<base target="_top">
 <meta charset="utf-8">
+<base target="_top">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
-<title>Visualtory</title>
+<title>Visualtory Inventory</title>
 <style>
-:root{--ink:#102a43;--muted:#5b7187;--line:#dce7ef;--green:#075d9d;--paper:#fff;--bg:#f3f7fb;--gold:#b49b6a}
+:root{--ink:#20312b;--muted:#63736a;--line:#dce3de;--green:#164f40;--paper:#fff;--bg:#f4f6f4;--gold:#b49b6a}
 *{box-sizing:border-box}
 html,body{height:auto;min-height:100%;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 body{font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);margin:0}
@@ -23,14 +23,14 @@ h2{font-size:15px;margin:0 0 12px;letter-spacing:-.15px}
 label{display:block;font-size:12px;font-weight:650;color:var(--ink);margin:0 0 6px}
 input,select,button{font:inherit}
 input,select{min-width:0;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink)}
-input:focus,select:focus,button:focus-visible{outline:2px solid #1b9bd5;outline-offset:2px}
+input:focus,select:focus,button:focus-visible{outline:2px solid #7ba997;outline-offset:2px}
 button{min-height:44px;background:var(--green);color:white;border:1px solid var(--green);border-radius:9px;padding:10px 15px;font-weight:650;cursor:pointer;touch-action:manipulation}
 button:disabled{opacity:.48;cursor:default}
-.secondary{background:white;color:var(--green);border-color:#b6cddd}
+.secondary{background:white;color:var(--green);border-color:#a8bcb1}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 0}
 .actions button{flex:1}
 .metrics{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:12px}
-.metrics span{background:#e8f3fc;padding:5px 10px;border-radius:20px}
+.metrics span{background:#edf2ee;padding:5px 10px;border-radius:20px}
 .review-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 10px}
 .review-head h2{margin:0}
 .review-head button{min-height:34px;padding:6px 10px;font-size:12px}
@@ -44,20 +44,16 @@ button:disabled{opacity:.48;cursor:default}
 .warn{color:#a05a16}
 .ready,.saved{color:var(--green)}
 .remove{margin-top:8px;background:#f5f6f4;color:#7e4037;border:1px solid var(--line);padding:6px 10px;min-height:34px;font-size:12px}
-#status{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;padding:12px;background:#e8f3fc;border-radius:8px;color:var(--green);font-size:13px}
-.empty{text-align:center;border:1px dashed #c2d7e5;border-radius:12px;padding:24px 14px;color:var(--muted);font-size:13px}
+#status{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;padding:12px;background:#eaf1ed;border-radius:8px;color:var(--green);font-size:13px}
+.empty{text-align:center;border:1px dashed #c7d3ca;border-radius:12px;padding:24px 14px;color:var(--muted);font-size:13px}
 a{color:var(--green);font-weight:650}
-#sheet{display:block;margin-top:14px;text-align:center;padding:12px;background:#e8f3fc;border-radius:9px}
 footer{margin-top:24px;color:var(--muted);font-size:11px;text-align:center;letter-spacing:.5px}
 [hidden]{display:none!important}
-#embeddedSync{margin-top:10px}
-#embeddedSync .cloud{margin:0}
-#embeddedSync .cloud strong{overflow-wrap:anywhere}
 .report-actions{margin:12px 0}
 .report-actions button{width:100%}
-.report-link{display:block;margin-top:12px;padding:14px;border:1px solid #b6cddd;background:white;border-radius:9px;text-align:center}
+.report-link{display:block;margin-top:12px;padding:14px;border:1px solid #a8bcb1;background:white;border-radius:9px;text-align:center}
 .retry{margin:8px 0 0 8px;min-height:34px;font-size:12px;padding:6px 10px}
-.processing{color:#075d9d}
+.processing{color:#164f40}
 .cloud{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;font-size:12px;color:var(--muted)}
 .cloud strong{color:var(--green)}
 .cloud.error strong{color:#a05a16}
@@ -100,20 +96,72 @@ footer{margin-top:24px;color:var(--muted);font-size:11px;text-align:center;lette
   .room-summary table{font-size:12px}
   .sync-actions button{font-size:13px;padding:8px 5px}
 }
- .wordmark{font-size:34px;letter-spacing:-1.6px;font-weight:800;color:#082b58;margin:0 0 5px}.wordmark span{color:#039ad0}
- .setup-message{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin-top:12px}.setup-note{font-size:12px;color:var(--muted)}
- .workspace-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px;font-size:12px}.workspace-links button{font-size:12px;min-height:34px;padding:6px 10px}
+
+/* Visualtory monochrome identity. Keep the existing controls and event wiring. */
+:root{color-scheme:dark;--ink:#f4f4f4;--muted:#a9a9a9;--line:#353535;--green:#d7c5a1;--paper:#141414;--bg:#080808;--gold:#d7c5a1}
+header{padding:12px 0 18px;border-bottom:1px solid #292929}.brand{gap:18px}.visualtory-logo{width:145px;height:auto;display:block;object-fit:contain}.eyebrow{color:#b9b9b9}h1{color:#fff}h2{color:#f5f5f5;letter-spacing:.1px}.panel,.item{box-shadow:none}
+input,select,textarea{background:#080808;color:#f6f6f6;border-color:#3d3d3d}input::placeholder,textarea::placeholder{color:#909090}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #d7c5a1;outline-offset:2px}
+button{background:#e7e1d5;color:#111;border-color:#e7e1d5}.secondary,.fullscreen-link,.report-link{background:#171717;color:#f3f3f3;border-color:#484848}.metrics span,#status{background:#212121;color:#e8e1d2}.item img{background:#272727}.remove{background:#251b1b;color:#f0b9b9;border-color:#513535}.warn,.cloud.error strong{color:#ffc37c}.ready,.saved,.processing,.cloud strong{color:#d7c5a1}.guard-warning{background:#2a2116;border-color:#896c3f;color:#ffda9b}.empty{border-color:#454545}.preview button{background:#e7e1d5;color:#111}#report{background:#e7e1d5;color:#111;min-height:48px}.item input[aria-label^="Item description"]{background:#000;color:#fff;border-color:#4b4b4b;font-weight:500}.room-summary table{color:#eee}.room-summary th{color:#b9b9b9}a{color:#e7d5ad}
+@media(max-width:480px){.visualtory-logo{width:104px}.brand{gap:12px}header{padding:8px 0 14px}.eyebrow{font-size:9px}h1{font-size:20px}}
+.document-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.document-grid .report-link{margin:0;text-decoration:none;overflow-wrap:anywhere;min-height:44px;display:flex;align-items:center;justify-content:center}
+.document-grid [hidden]{display:none!important}
+#volumeLinks{display:grid;gap:8px}
+@media(max-width:480px){.document-grid{grid-template-columns:1fr}}
+/* Responsive layout for narrow viewports. */
+main,.panel,.item,.fields>*,.item>*,.brand,.cloud>*,.history>*,.actions>*{min-width:0}
+.fields,.qty{grid-template-columns:repeat(2,minmax(0,1fr))}
+button,a,select{max-width:100%}button,.report-link{overflow-wrap:anywhere}
+.actions button,.phone-actions button{flex:1 1 140px}
+.cloud,.history,.review-head,header{flex-wrap:wrap}
+.cloud strong{flex:1 1 150px}.history select{flex:1 1 160px}
+.preview{overflow:auto;overscroll-behavior:contain;padding:12px;justify-content:safe center}
+.preview img{min-height:0;flex:0 1 auto;max-height:65vh;max-height:65dvh}
+.preview button{flex-shrink:0;min-height:44px}
+@media (max-width:480px){
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .review-head button,.cloud button,.retry,.remove,.phone-single{min-height:44px}
+  input,select,textarea{font-size:16px}
+  .actions button,.phone-actions button{flex-basis:120px}
+}
+@media (max-width:360px){.item{grid-template-columns:minmax(0,1fr)}.item img{width:100%;height:120px}.qty{grid-template-columns:minmax(0,1fr)}.phone-actions button{min-width:0}}
+@media (pointer:coarse){input,select,textarea{font-size:16px}.review-head button,.cloud button,.retry,.remove,.phone-single{min-height:44px}}
+
+#liveExport progress{height:10px;border:0;border-radius:8px;overflow:hidden;background:#262626} #liveExport progress::-webkit-progress-bar{background:#262626;border-radius:8px} #liveExport progress::-webkit-progress-value{background:#b49b6a;border-radius:8px;transition:width .35s ease} #liveExport progress::-moz-progress-bar{background:#b49b6a} @media(prefers-reduced-motion:reduce){#liveExport progress::-webkit-progress-value{transition:none}}
+/* Compact progress display: native progress bars, no timer or network activity. */
+#liveProcessing{margin:12px 0;padding:12px;border:1px solid #39352d;border-radius:10px;background:#171717;min-width:0}
+#liveProcessing .progress-row + .progress-row{margin-top:12px}
+#liveProcessing .progress-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;color:#eee;font-size:13px}
+#liveProcessing .progress-number{color:#d7c5a1;font-weight:650;font-variant-numeric:tabular-nums}
+#liveProcessing progress{display:block;width:100%;height:8px;margin:6px 0;accent-color:#b49b6a;border:0;border-radius:8px;overflow:hidden;background:#303030}
+#liveProcessing progress::-webkit-progress-bar{background:#303030;border-radius:8px}
+#liveProcessing progress::-webkit-progress-value{background:#b49b6a;border-radius:8px;transition:width .2s ease}
+#liveProcessing progress::-moz-progress-bar{background:#b49b6a;border-radius:8px}
+#liveProcessing progress[data-complete="true"]{accent-color:#81c995}
+#liveProcessing progress[data-complete="true"]::-webkit-progress-value{background:#81c995}
+#liveProcessing progress[data-complete="true"]::-moz-progress-bar{background:#81c995}
+#liveProcessing .progress-detail{font-size:12px;color:#b9b9b9;overflow-wrap:anywhere}
+#uploadNotice{color:#ffda9b;margin-top:8px;font-size:12px;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){#liveProcessing progress::-webkit-progress-value{transition:none}}
+
+.review-card{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--paper)}
+.review-head{cursor:pointer;padding:10px;min-height:52px;overflow-wrap:anywhere;line-height:1.5}
+.review-head img{width:40px;height:40px;object-fit:cover;border-radius:5px;vertical-align:middle;margin:0 8px;display:inline-block}
+.review-head img:not([src]){display:none}.review-label{vertical-align:middle}.review-card>.item{margin:0;border:0;border-top:1px solid var(--line);border-radius:0 0 12px 12px}
+
+#setupStatus{white-space:pre-wrap;overflow-wrap:anywhere}
+.review-thumbnail{display:inline-block;width:40px;height:40px;vertical-align:middle;margin:0 8px;border-radius:5px;background:var(--line)}
+.review-thumbnail img{margin:0;width:100%;height:100%}
 </style>
 </head>
 <body>
 <main>
 <header>
   <div class="brand">
-    <div><h1 class="wordmark">visual<span>tory</span></h1><div class="eyebrow">AI-powered inventory · Community Alpha</div></div>
+    <span class="visualtory-logo" style="font-weight:800;font-size:24px">Visualtory</span>
+    <div><div class="eyebrow">Property inventory</div><h1>Visualtory Inventory</h1></div>
   </div>
-
 </header>
-
 <section id="setupPanel" class="panel">
   <h2>Connect your workspace</h2>
   <p id="setupStatus" role="status" class="setup-message">Checking your private Google workspace…</p>
@@ -131,26 +179,44 @@ footer{margin-top:24px;color:var(--muted);font-size:11px;text-align:center;lette
   <button id="setupRetry" type="button" class="secondary" hidden>Retry connection</button>
 </section>
 <div id="appContent" hidden>
-<div class="workspace-links"><strong id="workspaceName"></strong><a id="reportsFolderLink" target="_blank" rel="noopener">Open Reports folder</a></div>
+<p><a id="reportsFolderLink" hidden target="_blank" rel="noopener noreferrer">Open Reports folder</a></p>
+
+
+<section class="panel" id="startupRecovery" hidden aria-labelledby="startupRecoveryTitle">
+  <h2 id="startupRecoveryTitle">Resume your inventory?</h2>
+  <div id="startupRecoveryDetail" class="phone-note" role="status" aria-live="polite"></div>
+  <div class="actions"><button type="button" id="startupRecover">Recover Session</button><button type="button" class="secondary" id="startupNew">Start New Inventory</button></div>
+  <div class="phone-note">Starting new keeps saved Drive files and accepted cloud jobs. Unsynced work remains recoverable only if a device copy exists. Close other Visualtory tabs before recovering.</div>
+</section>
 <section class="panel" id="cloudPanel">
-  <h2>Cloud sessions <button id="loadHistory" class="secondary" type="button" style="min-height:32px;font-size:12px;padding:4px 8px;float:right">Load history</button></h2>
-  <div class="history">
-    <select id="history" aria-label="Session history"><option value="">Choose Load history to view previous sessions</option></select>
+  <h2>Cloud status</h2>
+  <div class="history" hidden style="display:none!important">
+    <select id="history" aria-label="Session history"><option value="">Loading sessions...</option></select>
     <button id="openSession" class="secondary">Open</button>
   </div>
   <div class="cloud" id="cloud">
     <strong id="cloudStatus" role="status">Connecting to Drive...</strong>
     <button id="retryDraft" class="secondary" hidden>Retry sync</button>
   </div>
-  <progress id="recoveryProgress" max="1" value="0" hidden aria-label="Loading session photos" style="width:100%;accent-color:#075d9d;margin-top:8px"></progress>
+  <progress id="recoveryProgress" max="1" value="0" hidden aria-label="Loading session photos" style="width:100%;accent-color:#d7c5a1;margin-top:8px"></progress>
   <div class="summary" id="sessionInfo">Drafts stay in your Google Drive.</div>
+  <div class="actions"><button type="button" class="secondary" id="cloudRecoveryOpen">Recover Existing Session</button></div>
+  <div id="cloudRecoveryPanel" hidden aria-labelledby="cloudRecoveryTitle">
+    <h3 id="cloudRecoveryTitle">Unfinished cloud inventories</h3>
+    <div class="phone-note">Use the owner Google account. Before moving to another device, sync and close the original tab. Only one device should edit a session. Existing cloud jobs are retained.</div>
+    <div class="actions"><button type="button" class="secondary" id="cloudRecoveryRefresh">Refresh list</button><button type="button" class="secondary" id="cloudRecoveryMore" hidden>Load more</button><button type="button" class="secondary" id="cloudRecoveryClose">Close</button></div>
+    <div class="phone-note" id="cloudRecoveryStatus" role="status" aria-live="polite"></div>
+    <label for="cloudRecoverySelect">Choose inventory</label><select id="cloudRecoverySelect" aria-label="Unfinished cloud inventories"></select>
+    <div class="actions"><button type="button" id="cloudRecoveryResume">Recover Selected Session</button></div>
+  </div>
 </section>
 
 <section class="panel">
   <h2>01 / Inspection details</h2>
   <div class="fields">
     <div class="full"><label for="property">Property</label><input id="property" placeholder="Villa name" maxlength="100"></div>
-    <div><label for="room">Room / Area</label><input id="room" placeholder="Living room" maxlength="100"></div>
+    <input id="room" type="hidden" value="All Areas">
+    <div class="full"><label for="currentArea">Current room / area</label><select id="currentArea"></select><label for="agentName" style="margin-top:12px">Agent name <span aria-hidden="true">*</span></label><input id="agentName" placeholder="Enter your full name" maxlength="100" autocomplete="name" required aria-required="true"><div id="agentHint" style="font-size:12px;color:#aaa;margin-top:6px">Required before capture. Use your own name.</div><div class="actions"><input id="customArea" maxlength="100" placeholder="Custom area name" aria-label="Custom area name"><button class="secondary" id="addArea" type="button">Add Custom Area</button></div><div class="phone-note" id="areaCaptureNote"></div></div>
     <div><label for="date">Inventory date</label><input type="date" id="date" min="1900-01-01" max="2100-12-31" required></div>
   </div>
 </section>
@@ -162,18 +228,42 @@ footer{margin-top:24px;color:var(--muted);font-size:11px;text-align:center;lette
     <button id="capture">Take photo</button>
     <button class="secondary" id="pick">Upload photos</button>
   </div>
+  <div id="areaConfirm" class="guard-warning" hidden role="region" aria-label="Confirm inventory area"><strong id="areaConfirmTitle"></strong><div class="phone-note">New photos will be assigned to this area. After selecting photos, keep this browser open until upload is confirmed.</div><div class="actions"><button type="button" id="areaConfirmGo">Confirm &amp; continue</button><button type="button" class="secondary" id="areaConfirmCancel">Cancel</button></div></div>
   <input hidden type="file" id="camera" accept="image/*" capture="environment">
   <input hidden type="file" id="files" accept="image/*" multiple>
+  <div class="phone-note" id="localStatus" role="status">Checking device backup...</div>
+  <div id="localRecovery" hidden>
+    <div class="phone-note">Device drafts are stored in this browser. Do not use a shared device. Close other Visualtory tabs before recovery.</div>
+    <div class="actions"><select id="localDrafts" aria-label="Device drafts"></select><button class="secondary" id="recoverLocal">Recover device draft</button><button class="secondary" id="deleteLocal">Delete device copy</button></div>
+  </div>
+  <div class="phone-note" id="captureQueueStatus" role="status" aria-live="polite"></div>
   <div class="metrics">
     <span id="count">0 entries</span>
     <span id="savedCount">0 saved</span>
     <span id="queueCount">0 pending</span>
   </div>
-  <div class="phone-actions">
-    <button class="secondary" id="saveAllPhone" disabled>Save all photos</button>
-    <button class="secondary" id="downloadZip" disabled>Download ZIP</button>
-  </div>
-  <div class="phone-note" id="phoneStatus" role="status" aria-live="polite">Back up uncropped photos to your phone. Choose Save Image(s) in the share menu, if offered.</div>
+  <section id="liveProcessing" hidden aria-label="Live processing progress">
+    <div class="progress-row">
+      <div class="progress-heading"><strong id="uploadProgressTitle">Photo upload</strong><span id="uploadProgressPct" class="progress-number"></span></div>
+      <progress id="uploadProgress" max="100" value="0" aria-label="Photos confirmed in Drive"></progress>
+      <div id="uploadProgressDetail" class="progress-detail" role="status" aria-live="polite"></div>
+      <div id="uploadNotice" hidden role="status" aria-live="polite"></div>
+      <button type="button" class="secondary" id="cancelUpload" hidden>Cancel remaining uploads</button>
+    </div>
+    <div class="progress-row">
+      <div class="progress-heading"><strong>AI item recognition</strong><span id="aiProgressPct" class="progress-number"></span></div>
+      <progress id="aiProgress" max="100" value="0" aria-label="Photos with AI results received"></progress>
+      <div id="aiProgressDetail" class="progress-detail" role="status" aria-live="polite"></div>
+    </div>
+    <div class="progress-row">
+      <div class="progress-heading"><strong>Draft synchronization</strong><span id="draftProgressLabel" class="progress-number"></span></div>
+      <progress id="draftProgress" max="100" value="0" aria-label="Draft checkpoint confirmation"></progress>
+      <div id="draftProgressDetail" class="progress-detail" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+  <div id="reloadWarning" class="phone-note" hidden>Refreshing or closing may interrupt unsynced work. Finish upload and sync first. On return, recover an unfinished session or start a new inventory. Accepted cloud jobs continue.</div>
+  <details id="emergencyBackup" hidden><summary>Recovery options</summary><div class="phone-actions"><button class="secondary" id="backupInventory" disabled>Emergency inventory backup</button></div></details>
+  <div class="phone-note" id="phoneStatus" role="status" aria-live="polite"></div>
 </section>
 
 <div class="review-head">
@@ -189,34 +279,81 @@ footer{margin-top:24px;color:var(--muted);font-size:11px;text-align:center;lette
     <button type="button" id="confirmNewSession">Start new session</button>
   </div>
 </div>
-<div id="exportWarning" class="guard-warning" hidden role="status" aria-live="polite">
-  <strong>Export in progress</strong>
-  Keep this page open. Do not refresh, close this tab or start another session until export finishes.
-</div>
+<section class="panel" id="photoMovePanel" hidden><div class="actions"><button type="button" class="secondary" id="photoMoveToggle">Move photos to another area</button></div><div id="photoMoveBody" hidden><p class="phone-note">Select source photos; all their unsaved entries move together. Committed and overflow photos are protected.</p><label for="photoMoveFrom">Source area</label><select id="photoMoveFrom" aria-label="Source area"></select><div class="actions"><button type="button" class="secondary" id="photoMoveAll">Select all eligible photos</button><button type="button" class="secondary" id="photoMoveClear">Clear selection</button></div><div id="photoMoveRows"></div><div class="actions"><button type="button" class="secondary" id="photoMovePrev">Previous photos</button><span id="photoMovePage"></span><button type="button" class="secondary" id="photoMoveNext">More photos</button></div><p id="photoMoveCount" class="phone-note" aria-live="polite"></p><label for="photoMoveTarget">Destination area</label><select id="photoMoveTarget" aria-label="Destination area"></select><div class="actions"><button type="button" id="photoMoveApply">Move selected photos</button><button type="button" class="secondary" id="photoMoveUndo">Undo last photo move</button></div></div></section>
+<div id="movePanel" class="panel" hidden><div id="moveCount" class="phone-note"></div><div class="actions"><select id="moveTarget" aria-label="Destination area"></select><button type="button" id="moveSelected">Move selected entries</button><button type="button" class="secondary" id="clearMove">Clear selection</button></div></div>
+<section id="attentionCenter" class="panel" hidden aria-labelledby="attentionTitle">
+  <h2 id="attentionTitle">Attention Center</h2>
+  <p id="attentionSummary" class="phone-note" aria-live="polite"></p>
+  <div class="actions"><button type="button" class="secondary" id="attentionToggle">Review problematic entries</button></div>
+  <div class="actions"><button type="button" id="resumeAttention">Resume All Stored AI Results</button><button type="button" class="secondary" id="retryAttention">Auto-Fix Eligible AI Issues</button></div>
+  <p id="attentionAction" class="phone-note" aria-live="polite"></p>
+  <section id="issuePanel" hidden aria-labelledby="issueTitle" style="margin-top:14px;border:1px solid #b49b6a;border-radius:12px;padding:12px;min-width:0">
+    <div class="actions"><button type="button" class="secondary" id="issueClose">Back to issues</button><button type="button" class="secondary" id="issuePrev">Previous issue</button><button type="button" class="secondary" id="issueNext">Next issue</button></div>
+    <h2 id="issueTitle" tabindex="-1" style="margin-top:12px"></h2>
+    <p id="issuePhotoStatus" class="phone-note" aria-live="polite"></p>
+    <div id="issueDetail"></div>
+  </section>
+  <div id="attentionList" style="display:grid;gap:8px;margin-top:10px"></div>
+  <div id="issueListPages" class="actions" hidden><button type="button" class="secondary" id="issueListPrev">Previous issues</button><span id="issueListLabel" style="align-self:center"></span><button type="button" class="secondary" id="issueListNext">More issues</button></div>
+  <p class="phone-note">Correct the fields and confirm review, or retry the original photo. Full finalization requires all entries to pass.</p>
+</section>
+<div id="status" role="status" aria-live="polite" hidden></div>
 <section class="panel room-summary">
-  <h2>Room summary</h2>
-  <div class="muted" style="font-size:12px" id="roomSummaryCaption">Current inspection · draft and saved entries</div>
+  <h2>Area summary</h2>
+  <div class="muted" style="font-size:12px" id="roomSummaryCaption">Current inspection - draft and saved entries</div>
   <div id="roomSummary"></div>
 </section>
 
-<div class="search"><input type="search" id="search" placeholder="Search description or category..." aria-label="Search inventory"></div>
+<div class="search"><label for="areaFilter">Review area</label><select id="areaFilter"><option value="">All areas</option></select><input type="search" id="search" placeholder="Search area, description or category..." aria-label="Search inventory" style="margin-top:8px"></div>
 <div class="summary" id="summary"></div>
 <div id="empty" class="empty" style="margin-top:12px">Your item photos and AI results will appear here.</div>
+<div class="actions" id="pageControls" hidden><button class="secondary" id="prevPage">Previous</button><span id="pageLabel" style="align-self:center"></span><button class="secondary" id="nextPage">Next</button></div>
+<div class="actions" id="reviewExpandControls"><button type="button" class="secondary" id="expandReview">Expand all on this page</button><button type="button" class="secondary" id="collapseReview">Collapse all on this page</button></div>
 <div id="results" style="margin-top:12px"></div>
+<div class="actions" id="pageControlsBottom" hidden><button class="secondary" id="prevPageBottom">Previous</button><span id="pageLabelBottom" style="align-self:center"></span><button class="secondary" id="nextPageBottom">Next</button></div>
+<div id="exportWarning" class="guard-warning" hidden role="status" aria-live="polite">
+  <strong>Preparing cloud request</strong>
+  Keep this page open until the server confirms acceptance.
+</div>
+<div id="actionHint" class="muted" style="font-size:12px;margin:8px 0" aria-live="polite"></div>
 <div class="sync-bar">
   <div class="sync-actions">
     <button id="report" type="button" disabled>Finalize Inventory &amp; Create PDF</button>
   </div>
 </div>
 
-<div id="actionHint" class="muted" style="font-size:12px;margin:8px 0" aria-live="polite"></div>
-<div id="status" role="status" aria-live="polite" hidden></div>
-<a id="sheet" hidden target="_blank" rel="noopener">Open inventory spreadsheet</a>
-<div class="report-actions"><a id="reportLink" class="report-link" hidden target="_blank" rel="noopener">Open / download PDF report</a></div>
+<div id="liveExport" class="panel" hidden role="status" aria-live="polite"><div id="exportStage"></div><progress id="exportPercent" max="100" value="0" style="width:100%;accent-color:#b49b6a"></progress><div id="exportProgressText" class="phone-note"></div><div id="exportBreakdown" hidden><div id="exportSheetLabel" class="phone-note"></div><progress id="exportSheetProgress" max="100" value="0" style="width:100%;accent-color:#b49b6a"></progress><div id="exportPdfLabel" class="phone-note"></div><progress id="exportPdfProgress" max="100" value="0" style="width:100%;accent-color:#b49b6a"></progress></div></div>
 
+  <div id="backgroundStatus" class="guard-warning" role="status" aria-live="polite" hidden></div>
+  <a id="projectFolderLink" target="_blank" rel="noopener noreferrer" hidden>Open Project Folder</a>
+  <a id="liveSheetLink" target="_blank" rel="noopener noreferrer" hidden>Open Live Spreadsheet</a>
+  <div id="workElapsed" class="phone-note" role="status"></div>
+  <div id="wakeStatus" class="phone-note" role="status"></div>
+<div id="finalizationStatus" class="phone-note" hidden></div>
+<section class="panel" id="documentPanel" hidden aria-labelledby="completedTitle">
+  <h2 id="completedTitle">Inventory completed</h2>
+  <p class="muted" id="completedSummary" style="font-size:13px;margin:0 0 12px"></p>
+  <div class="document-grid">
+    <a class="report-link" id="reportLink" hidden target="_blank" rel="noopener noreferrer">Open PDF Report</a>
+    <div id="volumeLinks" hidden></div>
+    <a class="report-link" id="docSheet" hidden target="_blank" rel="noopener noreferrer">Open Google Spreadsheet</a>
+    <a class="report-link" id="docPhotos" hidden target="_blank" rel="noopener noreferrer">Open Project Photos</a>
+  </div>
+  <details id="areaExportPanel" style="margin-top:16px">
+    <summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;color:#d7c5a1;font-weight:600">Export reports by area</summary>
+    <label for="areaExportMode">Report type</label>
+    <select id="areaExportMode" style="width:100%;min-height:44px"><option value="individual">Separate PDF per selected area</option><option value="combined">Combined selected areas</option><option value="all">Full property report</option></select>
+    <div id="areaExportChoices" style="display:grid;gap:6px;margin:10px 0"></div>
+    <p class="muted" id="areaExportPreview" style="white-space:pre-line;overflow-wrap:anywhere;font-size:12px"></p>
+    <button type="button" id="areaExportStart" style="width:100%;min-height:44px">Export PDF</button>
+    <p class="muted" id="areaExportStatus" aria-live="polite" style="font-size:12px"></p>
+    <div id="areaExportResults" class="document-grid"></div>
+  </details>
+  <p class="muted" style="font-size:12px;margin:10px 0 0">Google Drive sharing permissions apply to these documents.</p>
+</section>
 
 </div>
-<footer>Visualtory · V2.0.0-alpha.1 · Developed by Visual Pro</footer>
+<footer>Visualtory Inventory - V2.0.0-alpha.3 | Designed &amp; Developed by 3D Visual Pro</footer>
 </main>
 
 <div id="preview" class="preview" hidden role="dialog" aria-label="Item photo preview">
@@ -228,7 +365,34 @@ footer{margin-top:24px;color:var(--muted);font-size:11px;text-align:center;lette
 
 <script>
 const $ = id => document.getElementById(id);
-const EXPECTED_VERSION = '2.0.0-alpha.1';
+const EXPECTED_VERSION = '2.0.0-alpha.3';
+const MAX_SESSION_ITEMS=1000;
+// Bound the unsynced original-photo backlog and AI queue on mobile.
+const MAX_UNSYNCED_SOURCES=3;
+const MAX_PENDING_AI=50;
+let reviewPage=0;
+const PAGE_SIZE=20;
+const reviewOpen=new Map();
+let reviewOpenSession=null;
+const DEFAULT_AREAS=['Living Room','Dining Room','Kitchen',...Array.from({length:10},(_,i)=>'Bedroom '+(i+1)),...Array.from({length:10},(_,i)=>'Bathroom '+(i+1)),'Outdoor','Pool','Parking','Garden','Balcony','Terrace','Laundry','Storage','Staff Area','Entrance','Other'];
+let customAreas=[];
+function normalizeArea(value){return String(value||'').trim().replace(/\s+/g,' ').slice(0,100);}
+function areaOf(i){return normalizeArea(i.area||$('room').value)||'Other';}
+function availableAreas(){return [...new Set([...DEFAULT_AREAS,...customAreas,...items.map(areaOf)])];}
+function currentArea(){return normalizeArea($('currentArea').value)||'Living Room';}
+function fillAreas(){
+  const active=currentArea(),filter=$('areaFilter').value,areas=availableAreas();
+  if(!areas.includes(active))areas.push(active);
+  for(const [id,opts,value] of [['currentArea',areas,active],['areaFilter',['',...areas],filter]]){
+    const select=$(id);if([...select.options].map(o=>o.value).join('\n')!==opts.join('\n')){select.replaceChildren();opts.forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a||'All areas';select.append(o);});}
+    select.value=opts.includes(value)?value:opts[0];
+  }
+  $('areaCaptureNote').textContent='New photos for '+currentArea()+' - '+items.filter(i=>areaOf(i)===currentArea()).length+' entries in this area';
+  if(!$('areaConfirm').hidden)$('areaConfirmTitle').textContent='Confirm area: '+currentArea();
+}
+$('currentArea').onchange=()=>{ $('areaFilter').value=currentArea();reviewPage=0;persistLocal();render();};
+$('areaFilter').onchange=()=>{activeIssueId='';reviewPage=0;render();};
+$('addArea').onclick=()=>{if(busy||adding||!ready||conflict)return;const a=normalizeArea($('customArea').value);if(!a)return;const match=availableAreas().find(x=>x.toLowerCase()===a.toLowerCase());if(!match)customAreas.push(a);fillAreas();$('currentArea').value=match||a;$('areaFilter').value=match||a;$('customArea').value='';reviewPage=0;persistLocal();render();};
 const CATEGORIES = ['Furniture', 'Electronics', 'Decor', 'Linen', 'Kitchenware', 'Other', 'Uncategorized'];
 
 function categoryOf(value) {
@@ -254,51 +418,35 @@ function summarizeRoom(entries) {
   return rows.filter(r => r.entries);
 }
 
-function renderRoomSummary() {
-  const root = $('roomSummary');
-  root.replaceChildren();
-  const pending = items.filter(i => i.state === 'queued' || i.state === 'processing').length;
-  const entries = items.filter(i => i.saved || i.state === 'ready' || i.state === 'failed');
-  $('roomSummaryCaption').textContent = ($('room').value.trim() || 'Current room') + ' · ' + entries.length + ' entries · ' + pending + ' awaiting AI · draft and saved';
-  if (!entries.length) {
-    root.textContent = 'No analyzed entries yet.';
-    return;
-  }
-  const table = document.createElement('table');
-  const head = document.createElement('thead');
-  const hr = document.createElement('tr');
-  const body = document.createElement('tbody');
-  ['Category', 'Entries', 'Quantity by unit'].forEach(s => {
-    const th = document.createElement('th');
-    th.scope = 'col';
-    th.textContent = s;
-    hr.append(th);
-  });
-  head.append(hr);
-  table.append(head, body);
-  summarizeRoom(entries).forEach(r => {
-    const tr = document.createElement('tr');
-    const q = Object.keys(r.units).filter(u => r.units[u]).map(u => r.units[u] + ' ' + u);
-    if (r.unknown) q.push(r.unknown + ' unconfirmed');
-    [r.category, String(r.entries), q.join(' / ') || '-'].forEach(s => {
-      const td = document.createElement('td');
-      td.textContent = s;
-      tr.append(td);
-    });
-    body.append(tr);
-  });
-  root.append(table);
+function renderRoomSummary(){
+  const root=$('roomSummary');root.replaceChildren();const groups=new Map();
+  for(const i of items){const a=areaOf(i);if(!groups.has(a))groups.set(a,[]);groups.get(a).push(i);}
+  $('roomSummaryCaption').textContent=groups.size+' areas - '+items.length+' entries - '+pendingCount()+' awaiting AI';
+  if(!groups.size){root.textContent='No inventory entries yet.';return;}
+  const table=document.createElement('table'),head=document.createElement('tr');['Area','Entries','Saved'].forEach(s=>{const th=document.createElement('th');th.textContent=s;head.append(th);});table.append(head);
+  [...groups].sort((a,b)=>a[0].localeCompare(b[0],'en',{numeric:true})).forEach(([area,es])=>{const tr=document.createElement('tr'),td=document.createElement('td'),btn=document.createElement('button');btn.type='button';btn.className='secondary';btn.style.cssText='min-height:32px;padding:4px 8px;font-size:12px';btn.textContent=area;btn.onclick=()=>{$('areaFilter').value=area;reviewPage=0;render();};td.append(btn);tr.append(td);[es.length,es.filter(i=>i.saved).length].forEach(n=>{const d=document.createElement('td');d.textContent=n;tr.append(d);});table.append(tr);});root.append(table);
 }
 
 let items = [], adding = false, processing = false, busy = false, ready = false, locked = false;
+let workStarted=0, reportStarted=0, reportFinished=0;
 let sessionId = '', rev = 0, dirty = 0, synced = 0, syncTask = null, syncTimer = null, syncError = '', conflict = false, reportInfo = null, sheetUrl = '', history = [];
+let pendingSyncRequest = null; // Immutable in-flight snapshot; retained after uncertain response.
 let acknowledged = new Map();
 let uploadedSources = new Set();
+// Only lightweight metadata for the latest selection; never persist extra image data.
+let uploadSelection=null;
 let recoveryProgress = null;
+let reportParts=[];
+let projectFolderUrl='';
+let documentLinks={spreadsheetUrl:'',photosUrl:''};
 let exportingInventory = false;
+let reportImagePreparing=false,reportImageProgress='';
+let backgroundIntent=null, backgroundJob=null, backgroundPoll=null, backgroundTimer=null, aiTimer=null, workerKick=null;
+let wakeSentinel=null,wakeRequest=null,wakeAttempt=0,lastWorkerKick=0,recoveryRequired=false;
+function backgroundPending(){return !!backgroundIntent||!!(backgroundJob&&backgroundJob.state==='queued');}
 let unloadGuardActive = false;
 
-let workspaceTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+let workspaceTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Etc/UTC';
 const today = () => new Intl.DateTimeFormat('en-CA', {
   timeZone: workspaceTimezone,
   year: 'numeric',
@@ -313,12 +461,19 @@ function todayDate() {
   return [p.year, p.month, p.day].join('-');
 }
 $('date').value = todayDate();
-const uuid = () => crypto.randomUUID();
+function uuid() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  if (typeof crypto === 'undefined' || typeof crypto.getRandomValues !== 'function') throw new Error('Secure browser required. Open Visualtory over HTTPS in a supported browser.');
+  const b=crypto.getRandomValues(new Uint8Array(16));
+  b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;
+  const hex=Array.from(b,v=>v.toString(16).padStart(2,'0')).join('');
+  return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-');
+}
 
 function rpc(name, ...args) {
   return new Promise((resolve, reject) => {
     if (typeof google === 'undefined' || !google.script || !google.script.run) {
-      reject(new Error('Open through your private Apps Script web app.'));
+      reject(new Error('Open through the Apps Script web app or its iframe.'));
       return;
     }
     google.script.run
@@ -327,24 +482,52 @@ function rpc(name, ...args) {
   });
 }
 
+function transientSyncError(e) {
+  const message = String(e && e.message || e);
+  return !/SESSION_CONFLICT|CHECKPOINT_INVALID|PARTIAL_COMMIT/i.test(message) && /BACKGROUND_REGISTRATION_RETRY|networkerror|failed to fetch|network request failed|connection failure|kegagalan sambungan|HTTP\s*(?:0|502|503|504)\b|lock timeout|timed out|penguncian|STATUS_BUSY/i.test(message);
+}
+const syncDelay = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function sendDraftRequest(req) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try { return await rpc('saveDraftSession', req.id, req.rev, req.data, req.token); }
+    catch (e) {
+      if (!transientSyncError(e)) throw e;
+      req.uncertain = true;
+      if (attempt === 2) throw e;
+      status('Connection interrupted - retrying draft sync (' + (attempt + 1) + '/2). Keep this page open.');
+      await syncDelay(1200 * Math.pow(2, attempt) + Math.floor(Math.random() * 300));
+    }
+  }
+}
+
 function status(s) {
   $('status').textContent = s;
   $('status').hidden = !s;
-  touchLayout();
+  $('finalizationStatus').textContent = s;
+  $('finalizationStatus').hidden = !s;
 }
 
+// Keep the existing pointer key for upgrades; an explicit new session suppresses older offers.
+const VT_SCOPE='VT_SCOPE_PLACEHOLDER';
+const ACTIVE_SESSION_KEY='visualtory-active-session-'+VT_SCOPE;
+function activeSessionPointer(){
+  try{const p=JSON.parse(localStorage.getItem(ACTIVE_SESSION_KEY)||'null');return p&&typeof p.id==='string'&&/^[a-f0-9-]{36}$/i.test(p.id)&&Number.isInteger(p.rev)&&p.rev>=0?p:null;}catch(e){return null;}
+}
+function rememberActiveSession(){try{localStorage.setItem(ACTIVE_SESSION_KEY,JSON.stringify({id:sessionId,rev,hasWork:!!(items.length||dirty||rev),skipOlder:true}));}catch(e){}}
+function canStartNewSession(){
+  return ready&&!recoveryRequired&&!busy&&!adding&&!processing&&!sharingPhone&&!backgroundPoll&&!backgroundIntent&&!syncTask&&!pendingSyncRequest&&!conflict&&!localNeedsCloudCheck&&!syncError&&dirty===synced&&unsyncedSourceCount()===0;
+}
 function unfinishedSession() {
   return items.length > 0 && (items.some(i => !i.saved) || !reportInfo || !reportInfo.url);
 }
 
 function requiresUnloadWarning() {
-  return exportingInventory || sharingPhone || adding || processing || busy && ready ||
-    !!syncTask || dirty !== synced || unfinishedSession();
+  return items.length > 0 || rev > 0 || dirty > 0 || exportingInventory || sharingPhone || adding || processing || !!syncTask || !!pendingSyncRequest || dirty !== synced || !!backgroundIntent || localNeedsCloudCheck || conflict || !!syncError || backgroundPending();
 }
 
 function warnBeforeUnload(e) {
   e.preventDefault();
-  e.returnValue = true;
+  e.returnValue = '';
 }
 
 function updateNavigationGuard() {
@@ -354,9 +537,9 @@ function updateNavigationGuard() {
     if (active) window.addEventListener('beforeunload', warnBeforeUnload);
     else window.removeEventListener('beforeunload', warnBeforeUnload);
   }
-  const exporting = exportingInventory || sharingPhone;
+  $('reloadWarning').hidden = !active;
+  const exporting = (exportingInventory&&!backgroundJob) || sharingPhone || !!backgroundIntent;
   $('exportWarning').hidden = !exporting;
-  
 }
 
 function cloudStatus() {
@@ -366,28 +549,34 @@ function cloudStatus() {
   const text = recoveryProgress
     ? 'Loading session photos: ' + recoveryProgress.done + ' / ' + recoveryProgress.total
     : conflict
-    ? 'Session conflict — reopen to recover saved version'
+    ? 'Session conflict - back up local inventory before recovery'
     : syncError
-      ? 'Not synced — ' + syncError
+      ? 'Not synced - ' + syncError
       : !ready
         ? 'Connecting to Drive...'
         : syncTask || dirty !== synced
           ? 'Saving draft to Drive...'
           : rev === 0
-            ? 'New session · auto-save starts with your first input'
+            ? 'New session - auto-save starts with your first input'
             : 'Draft saved to Drive';
   $('cloudStatus').textContent = text;
   $('cloud').classList.toggle('error', !!syncError || conflict);
   $('retryDraft').hidden = !syncError && !conflict;
-  $('retryDraft').textContent = conflict ? 'Reopen session' : 'Retry sync';
+  $('retryDraft').textContent = conflict ? 'Recover session' : 'Retry sync';
   updateNavigationGuard();
+  renderBackgroundStatus();
+  renderLiveProgress();
+  updateWakeLock();
 }
 
 function load(url) {
   return new Promise((ok, no) => {
     const im = new Image();
-    im.onload = () => ok(im);
-    im.onerror = () => no(new Error('Cannot read photo'));
+    let settled=false;
+    const finish=(err)=>{if(settled)return;settled=true;clearTimeout(timer);im.onload=im.onerror=null;if(err){im.removeAttribute('src');no(err);}else ok(im);};
+    const timer=setTimeout(()=>finish(new Error('Photo decode timed out. Try a smaller JPEG or PNG.')),30000);
+    im.onload=()=>finish(im.naturalWidth&&im.naturalHeight?null:new Error('Photo has no readable dimensions.'));
+    im.onerror=()=>finish(new Error('Cannot read photo in this browser. Convert HEIC/RAW to JPEG or PNG and retry.'));
     im.src = url;
   });
 }
@@ -404,8 +593,14 @@ function jpeg(im, max, box) {
   const c = document.createElement('canvas');
   c.width = Math.max(1, Math.round(w * scale));
   c.height = Math.max(1, Math.round(h * scale));
-  c.getContext('2d').drawImage(im, x, y, w, h, 0, 0, c.width, c.height);
-  return { data: c.toDataURL('image/jpeg', .85), w: c.width, h: c.height };
+  try {
+    const ctx=c.getContext('2d');
+    if(!ctx)throw new Error('Photo memory unavailable. Close unused tabs and retry.');
+    ctx.drawImage(im, x, y, w, h, 0, 0, c.width, c.height);
+    const data=c.toDataURL('image/jpeg', .85);
+    if(!data.startsWith('data:image/jpeg;base64,'))throw new Error('JPEG compression failed. Try a smaller photo.');
+    return {data,w:c.width,h:c.height};
+  } finally { c.width=0;c.height=0; } // release backing store even after failed encoding
 }
 
 function setCrop(item, crop) {
@@ -420,21 +615,135 @@ function pendingCount() {
   return items.filter(x => x.state === 'queued' || x.state === 'processing').length;
 }
 
+// Count unique captured originals that have not been acknowledged by Drive.
+function unsyncedSourceCount() {
+  return new Set(items.map(i => i.sourcePhotoId || i.id).filter(id => !uploadedSources.has(id))).size;
+}
+
+// An AI result is counted only after the existing result response has been
+// integrated into local inventory. One source may yield many inventory entries.
+function processingCounts(entries, confirmed, selection, importing){
+  const sources=new Map();
+  for(const i of entries){
+    const id=i.sourcePhotoId||i.id;
+    const state=i.state==='queued'||i.state==='processing'?2:i.state==='ready'?0:1;
+    sources.set(id,Math.max(sources.get(id)||0,state));
+  }
+  let uploaded=0,analyzed=0,failed=0,pending=0;
+  for(const [id,state] of sources){
+    if(confirmed.has(id))uploaded++;
+    if(state===2)pending++;else if(state===1)failed++;else if(confirmed.has(id))analyzed++;
+    else pending++;
+  }
+  const ids=selection?selection.ids:sources.keys();
+  let selectionUploaded=0;for(const id of ids)if(confirmed.has(id))selectionUploaded++;
+  const total=selection?selection.total:sources.size;
+  const accepted=selection?selection.ids.size:sources.size;
+  return {photos:sources.size,uploaded,analyzed,failed,pending,total,accepted,
+    selectionUploaded,notImported:selection&&!importing?Math.max(0,total-accepted):0};
+}
+function progressPercent(done,total){return total>0?Math.min(100,Math.floor(100*done/total)):0;}
+function progressText(id,text){const el=$(id);if(el.textContent!==text)el.textContent=text;}
+function progressValue(id,pct,complete){
+  const el=$(id);
+  if(pct===null){if(el.hasAttribute('value'))el.removeAttribute('value');}
+  else if(!el.hasAttribute('value')||el.value!==pct)el.value=pct;
+  const state=String(!!complete);if(el.dataset.complete!==state)el.dataset.complete=state;
+}
+function renderLiveProgress(){
+  const c=processingCounts(items,uploadedSources,uploadSelection,adding);
+  const panel=$('liveProcessing');panel.hidden=!(adding||c.total||c.photos);
+  $('cancelUpload').hidden=!adding;$('cancelUpload').disabled=!!(uploadSelection&&uploadSelection.cancelled);$('cancelUpload').textContent=uploadSelection&&uploadSelection.cancelled?'Stopping after current save...':'Cancel remaining uploads';
+  if(panel.hidden)return;
+  const uploadPct=progressPercent(c.selectionUploaded,c.total),aiPct=progressPercent(c.analyzed,c.photos);
+  progressText('uploadProgressTitle',uploadSelection?'Photo upload - latest selection':'Photo upload - session');
+  progressText('uploadProgressPct',uploadPct+'%');
+  progressValue('uploadProgress',uploadPct,c.total>0&&c.selectionUploaded===c.total&&!adding);
+  progressText('uploadProgressDetail',c.selectionUploaded+' / '+c.total+' photos confirmed in Drive'+(adding?' - preparing and uploading':c.accepted>c.selectionUploaded?' - awaiting backup':''));
+  const notice=uploadSelection&&uploadSelection.cancelled?(adding?'Cancel requested. Finishing any started save.':c.notImported+' photo(s) cancelled; '+c.accepted+' imported photo(s) retained.'):c.notImported?c.notImported+' selected photo(s) were not imported. Verify the list and select the remaining photos again.':'';
+  $('uploadNotice').hidden=!notice;progressText('uploadNotice',notice);
+  progressValue('aiProgress',aiPct,c.photos>0&&c.analyzed===c.photos);
+  progressText('aiProgressPct',c.photos?aiPct+'%':'Waiting');
+  progressText('aiProgressDetail',c.photos?c.analyzed+' / '+c.photos+' session photos with results received - '+c.pending+' pending'+(c.failed?' - '+c.failed+' need review or Retry AI':'')+' - '+items.filter(i=>i.state==='ready').length+' AI-processed entries; '+items.filter(i=>i.saved||!entryIssues_(i).length).length+' validated entries; '+items.filter(i=>!i.saved&&i.state!=='queued'&&i.state!=='processing'&&entryIssues_(i).length).length+' entries need attention':'Waiting for the first imported photo.');
+  const blocked=conflict||!!syncError||localNeedsCloudCheck||recoveryRequired||!!recoveryProgress||!ready;
+  const clean=!blocked&&!syncTask&&!pendingSyncRequest&&dirty===synced&&c.uploaded===c.photos&&rev>0;
+  progressText('draftProgressLabel',clean?'Synced':blocked?'Attention':syncTask||dirty!==synced?'Saving':'Waiting');
+  progressValue('draftProgress',clean?100:blocked?0:syncTask||dirty!==synced?null:0,clean);
+  progressText('draftProgressDetail',clean?'Latest draft checkpoint confirmed in Drive.':conflict?'Session conflict. Keep this browser open and use recovery options.':syncError?'Connection or sync interrupted. Keep this browser open.':blocked?'Cloud confirmation pending. Keep this browser open.':'Awaiting confirmation of the latest draft.');
+}
+
+function captureBlockReason() {
+  if (!ready) return 'Connecting to Drive...';
+  if(recoveryRequired)return 'Choose Recover Session or Start New Inventory before capturing.';
+  if (localNeedsCloudCheck) return 'Capture paused - verify recovered cloud revision first.';
+  if (conflict || (syncError && (!transientSyncError(syncError) || !localHealthy || localJob))) return 'Capture paused - resolve cloud sync before adding photos.';
+  if (busy || sharingPhone || backgroundPending()) return 'Finish the current operation first.';
+  if (adding) return 'Preparing selected photos...';
+  if (!$('agentName').value.trim()) return items.length ? 'Legacy session has no recorded agent. Finalize it or start a new named session.' : 'Enter agent name before capturing photos.';
+  if (items.length >= MAX_SESSION_ITEMS) return 'Session is full. Finalize or start a new session.';
+  if (unsyncedSourceCount() >= MAX_UNSYNCED_SOURCES) return 'Capture paused - waiting for photo backup. Keep this page open.';
+  if (pendingCount() >= MAX_PENDING_AI) return 'Capture paused - waiting for AI queue to clear.';
+  return '';
+}
+
+function renderCaptureControls() {
+  const reason = captureBlockReason();
+  ['capture', 'pick'].forEach(id => $(id).disabled = !!reason);
+  const waiting = unsyncedSourceCount(), pending = pendingCount();
+  $('captureQueueStatus').textContent = reason || (items.length>=900?'Approaching session limit: '+items.length+' / '+MAX_SESSION_ITEMS+' entries. ':'') + (syncError ? 'Device queue only - Drive unavailable. ' : '') + ('Ready for next photo - ' + waiting + ' awaiting Drive backup - ' + pending + ' awaiting AI.');
+}
+
 function invalidateReport() {
-  reportInfo = null;
+  reportStarted=reportFinished=0;
+  if(!backgroundPending())backgroundJob=null;
+  reportInfo = null; reportParts=[];
   showLinks();
 }
 
-function showLinks() {
-  $('sheet').hidden = !sheetUrl;
-  if (sheetUrl) $('sheet').href = sheetUrl;
-  $('reportLink').hidden = !reportInfo;
-  if (reportInfo) {
-    $('reportLink').href = reportInfo.url;
-    $('reportLink').textContent = 'Open PDF · ' + reportInfo.count + ' entries';
+function safeDocumentUrl(value, kind) {
+  if (typeof value !== 'string' || !value) return '';
+  try {
+    const u = new URL(value);
+    if (u.protocol !== 'https:' || u.username || u.password || u.port) return '';
+    if (kind === 'sheet' && u.hostname === 'docs.google.com' && /^\/spreadsheets\/d\/[A-Za-z0-9_-]+\/edit\/?$/.test(u.pathname)) return u.href;
+    if (kind === 'photos' && u.hostname === 'drive.google.com' && /^\/drive\/folders\/[A-Za-z0-9_-]+\/?$/.test(u.pathname)) return u.href;
+    if (kind === 'pdf' && u.hostname === 'drive.google.com' && (/^\/file\/d\/[A-Za-z0-9_-]+\/view\/?$/.test(u.pathname) || (u.pathname === '/open' && /^[A-Za-z0-9_-]+$/.test(u.searchParams.get('id') || '')))) return u.href;
+  } catch (e) {}
+  return '';
+}
+// A completed session must be confirmed, fully committed, and have a complete PDF.
+function completedDocumentLinks() {
+  if (!ready || busy || exportingInventory || backgroundPending() || conflict || syncError || localNeedsCloudCheck || dirty !== synced ||
+      adding || processing || pendingCount() || !items.length || items.some(i => !i.saved) || !reportInfo || Number(reportInfo.count) !== items.length) return null;
+  const parts = reportParts.length ? reportParts : (Array.isArray(reportInfo.parts) ? reportInfo.parts : []);
+  let pdf = '', volumes = [];
+  if (parts.length > 1) {
+    volumes = parts.map(p => ({url:safeDocumentUrl(p.url,'pdf'),count:Number(p.count)}));
+    if (volumes.some(p => !p.url || !Number.isInteger(p.count) || p.count <= 0) || volumes.reduce((n,p)=>n+p.count,0) !== items.length) return null;
   } else {
-    $('reportLink').removeAttribute('href');
+    pdf = safeDocumentUrl(reportInfo.url,'pdf');
+    if (!pdf) return null;
   }
+  return {pdf,volumes,sheet:safeDocumentUrl(sheetUrl,'sheet'),photos:safeDocumentUrl(projectFolderUrl,'photos') || safeDocumentUrl(documentLinks.photosUrl,'photos')};
+}
+function showLinks() {
+  const project=$('projectFolderLink'),projectUrl=safeDocumentUrl(projectFolderUrl,'photos');project.hidden=!projectUrl;if(projectUrl)project.href=projectUrl;else project.removeAttribute('href');
+  const live=$('liveSheetLink');const url=safeDocumentUrl(sheetUrl,'sheet');live.hidden=!url;if(url)live.href=url;else live.removeAttribute('href');
+  const links = completedDocumentLinks();
+  $('documentPanel').hidden = !links;
+  const entries = [['reportLink',links && links.pdf],['docSheet',links && links.sheet],['docPhotos',links && links.photos]];
+  for (const [id,url] of entries) {
+    const a=$(id);a.hidden=!url;
+    if(url) a.href=url; else a.removeAttribute('href');
+  }
+  const volumes=$('volumeLinks');volumes.replaceChildren();
+  volumes.hidden = !links || !links.volumes.length;
+  if (links) {
+    $('completedSummary').textContent=items.length+' entries saved. '+(reportInfo.masterPhotos==='items-only-v1'?'Item photos included. Original source photos remain in storage.':'Open your inventory documents below.');
+    links.volumes.forEach((p,i)=>{const a=document.createElement('a');a.className='report-link';a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open PDF Report - Part '+(i+1)+' ('+p.count+' entries)';volumes.append(a);});
+  } else $('completedSummary').textContent='';
+  // Current-format completed reports need no second finalize button. Older reports can be regenerated.
+  $('report').hidden=!!links && reportInfo.version==='1.7.0' && reportInfo.masterPhotos==='items-only-v1';
 }
 
 function updateHistory(entry) {
@@ -452,17 +761,20 @@ function updateHistory(entry) {
   history.forEach(x => {
     const o = document.createElement('option');
     o.value = x.id;
-    o.textContent = (x.property || 'Untitled') + ' / ' + (x.room || 'No room') + ' · ' + x.date + ' · ' + x.saved + '/' + x.count + ' saved';
+    o.textContent = (x.property || 'Untitled') + ' / ' + (x.room || 'No room') + ' - ' + x.date + ' - ' + x.saved + '/' + x.count + ' saved';
     h.append(o);
   });
   h.value = sessionId;
 }
 
 function applySummary(s) {
+  if(!workStarted&&s.createdAt)workStarted=Date.parse(s.createdAt)||0;
   rev = s.rev;
   locked = !!s.locked;
-  sheetUrl = s.sheetUrl || '';
+  sheetUrl = s.sheetUrl || '';projectFolderUrl=s.projectFolderUrl||'';
   reportInfo = s.report || null;
+  reportParts=s.reportParts||[];
+  if(Array.isArray(s.savedIds)){const ids=new Set(s.savedIds);items.forEach(i=>{i.saved=ids.has(i.id);});}
   updateHistory(s);
   showLinks();
 }
@@ -471,6 +783,8 @@ function snapshot() {
   const sentInThisBatch = new Set();
   return {
     property: $('property').value.trim(),
+    agentName: $('agentName').value.trim(),
+    captureArea: currentArea(),
     room: $('room').value.trim(),
     date: $('date').value || todayDate(),
     items: items.map(i => {
@@ -479,11 +793,13 @@ function snapshot() {
       const o = {
         id: i.id,
         sourcePhotoId: srcId,
+        area: areaOf(i),
         description: i.description,
         category: categoryOf(i.category),
         quantity: i.quantity,
         unit: i.unit,
         state: i.state,
+        aiToken: i.aiToken || i.id,
         review: i.review,
         reason: i.reason,
         width: i.width || 160,
@@ -502,8 +818,121 @@ function snapshot() {
   };
 }
 
+// Device journal. IndexedDB is best effort, partitioned by browser/iframe origin.
+// Do not claim a backup is saved until the transaction completes.
+let localKey = '', localDbPromise = null, localJob = null, localNext = null;
+let localMessage = 'Checking device backup...', localOptions = [], localHealthy=false, localNeedsCloudCheck=false, localFinalizePending=false;
+function openLocalDb() {
+  if (localDbPromise) return localDbPromise;
+  localDbPromise = new Promise((resolve,reject)=>{
+    let request, expired=false;
+    const timer=setTimeout(()=>{expired=true;reject(new Error('Device storage unavailable or blocked'));},3000);
+    try { request=indexedDB.open('visualtory-inventory-device-v1-'+VT_SCOPE,1); }
+    catch(e){clearTimeout(timer);reject(e);return;}
+    request.onupgradeneeded=()=>{const db=request.result;db.createObjectStore('drafts',{keyPath:'key'});db.createObjectStore('index',{keyPath:'key'});};
+    request.onsuccess=()=>{clearTimeout(timer);if(expired){request.result.close();return;}const db=request.result;db.onversionchange=()=>{db.close();localDbPromise=null;};resolve(db);};
+    request.onerror=()=>{clearTimeout(timer);reject(request.error||new Error('Device storage failed'));};
+  }).catch(e=>{localDbPromise=null;throw e;});
+  return localDbPromise;
+}
+async function localTransaction(stores,mode,work) {
+  const db=await openLocalDb();
+  return new Promise((resolve,reject)=>{
+    let tx,result;
+    try{tx=db.transaction(stores,mode);}catch(e){reject(e);return;}
+    const timer=setTimeout(()=>{try{tx.abort();}catch(e){}reject(new Error('Device backup timed out'));},15000);
+    tx.oncomplete=()=>{clearTimeout(timer);resolve(result);};
+    tx.onabort=tx.onerror=()=>{clearTimeout(timer);reject(tx.error||new Error('Device backup failed'));};
+    try{work(tx,value=>{result=value;});}catch(e){clearTimeout(timer);try{tx.abort();}catch(_){}reject(e);}
+  });
+}
+function makeLocalRecord() {
+  // Copy metadata now; JPEG strings and the immutable pending request payload are reused.
+  return {format:1,workStarted,reportStarted,reportFinished,key:localKey,sessionId,rev,dirty,synced,locked,conflict,syncError,
+    property:$('property').value,agentName:$('agentName').value.trim(),room:$('room').value,date:$('date').value,currentArea:currentArea(),customAreas:[...customAreas],
+    items:items.map(i=>({...i})),acknowledged:[...acknowledged].map(([k,v])=>[k,{...v}]),uploadedSources:[...uploadedSources],
+    reportInfo:reportInfo?JSON.parse(JSON.stringify(reportInfo)):null,reportParts:JSON.parse(JSON.stringify(reportParts)),sheetUrl,projectFolderUrl,localNeedsCloudCheck,localFinalizePending,
+    pending:pendingSyncRequest?{...pendingSyncRequest}:null,backgroundIntent:backgroundIntent?{...backgroundIntent}:null,backgroundJob:backgroundJob?{...backgroundJob}:null,updatedAt:Date.now()};
+}
+function localRecordMeta(r){return {key:r.key,sessionId:r.sessionId,property:r.property,agentName:r.agentName||'',count:r.items.length,updatedAt:r.updatedAt,unsynced:r.dirty!==r.synced||r.conflict||!!r.backgroundIntent||!!r.pending||!!r.localNeedsCloudCheck,unfinished:r.items.some(i=>!i.saved)||!r.reportInfo||!!(r.backgroundJob&&r.backgroundJob.state==='queued')};}
+function writeLocalRecord(r){return localTransaction(['drafts','index'],'readwrite',tx=>{tx.objectStore('drafts').put(r);tx.objectStore('index').put(localRecordMeta(r));});}
+function readLocalRecord(key){return localTransaction(['drafts'],'readonly',(tx,set)=>{const req=tx.objectStore('drafts').get(key);req.onsuccess=()=>set(req.result);});}
+function removeLocalRecord(key){return localTransaction(['drafts','index'],'readwrite',tx=>{tx.objectStore('drafts').delete(key);tx.objectStore('index').delete(key);});}
+function listLocalRecords(){return localTransaction(['index'],'readonly',(tx,set)=>{const req=tx.objectStore('index').getAll();req.onsuccess=()=>set(req.result||[]);});}
+function localStatusText(){ $('localStatus').textContent=localMessage; }
+function persistLocal() {
+  if (!localKey || !sessionId || (!items.length && !dirty && !rev)) return Promise.resolve(false);
+  rememberActiveSession();
+  localNext=makeLocalRecord();localMessage='Saving device backup...';localStatusText();
+  if(!localJob) localJob=(async()=>{
+    let ok=false;
+    while(localNext){const r=localNext;localNext=null;
+      try{await writeLocalRecord(r);ok=true;localHealthy=true;localMessage=r.items.some(i=>i.lazyCloud&&(!i.original||!i.photo))?'Device checkpoint saved - unloaded photos remain in Drive.':'Device backup saved - keep Drive sync up to date.';}
+      catch(e){ok=false;localHealthy=false;localMessage='Device backup unavailable - keep page open and use recovery options.';}
+      localStatusText();
+    }return ok;
+  })().finally(()=>{localJob=null;renderCaptureControls();});
+  return localJob;
+}
+async function refreshLocalList(){
+  try{
+    localOptions=(await listLocalRecords()).filter(r=>r.key!==localKey&&(r.unsynced||r.unfinished||typeof r.unfinished==='undefined')).sort((a,b)=>b.updatedAt-a.updatedAt);
+    const sel=$('localDrafts');sel.replaceChildren();for(const r of localOptions){const o=document.createElement('option');o.value=r.key;o.textContent=(r.property||'Untitled property')+(r.agentName?' - Agent: '+r.agentName:'')+' - '+r.count+' entries - '+new Date(r.updatedAt).toLocaleString()+(r.unsynced?' - unsynced':'');sel.append(o);}
+    $('localRecovery').hidden=recoveryRequired||!localOptions.length;
+    if(!localKey||(!items.length&&!dirty))localMessage=localOptions.length?'Device draft found - recover it below.':'Device backup starts with your first edit.';
+  }catch(e){localHealthy=false;localMessage='Device backup unavailable in this browser - use recovery options.';}
+  localStatusText();
+}
+function validateLocalRecord(r){
+  if(!r||r.format!==1||typeof r.key!=='string'||typeof r.sessionId!=='string'||!r.sessionId||!Number.isInteger(r.rev)||r.rev<0||!Number.isInteger(r.dirty)||!Number.isInteger(r.synced)||r.synced<0||r.synced>r.dirty||!Array.isArray(r.items)||r.items.length>MAX_SESSION_ITEMS||!Array.isArray(r.acknowledged)||!Array.isArray(r.uploadedSources)||!Array.isArray(r.customAreas))throw new Error('Invalid device draft.');
+  const ack=new Map(r.acknowledged),sources=new Set(r.uploadedSources);
+  if(r.items.some(i=>{
+    if(!i||typeof i.id!=='string')return true;
+    const jpeg=v=>typeof v==='string'&&v.startsWith('data:image/jpeg;base64,');
+    if(jpeg(i.original)&&jpeg(i.photo))return false;
+    const a=ack.get(i.id),ref=/^[a-f0-9-]{36}-(original|crop-[a-f0-9-]{36})\.jpg$/i;
+    return !(i.lazyCloud===true&&r.rev>0&&a&&sources.has(i.sourcePhotoId||i.id)&&ref.test(i.originalRef||'')&&(!i.cropRef||ref.test(i.cropRef))&&(a.cropVersion||null)===(i.cropVersion||null)&&(!i.cropVersion||!!i.cropRef)&&(!i.original||jpeg(i.original))&&(!i.photo||jpeg(i.photo)));
+  }))throw new Error('Incomplete device photo backup.');
+  if(r.acknowledged.some(a=>!Array.isArray(a)||a.length!==2||typeof a[0]!=='string'||!a[1])||r.uploadedSources.some(a=>typeof a!=='string')||r.customAreas.some(a=>typeof a!=='string')||new Set(r.items.map(i=>i.id)).size!==r.items.length)throw new Error('Invalid device draft metadata.');
+  if(r.pending&&(r.pending.id!==r.sessionId||r.pending.rev!==r.rev||typeof r.pending.token!=='string'||!r.pending.data||!Array.isArray(r.pending.data.items)||!Number.isInteger(r.pending.target)||r.pending.target<=r.synced||r.pending.target>r.dirty))throw new Error('Invalid pending checkpoint.');
+  return r;
+}
+function restoreLocalState(r){
+  clearTimeout(syncTimer);clearView();sessionId=r.sessionId;localKey=uuid();rev=r.rev;dirty=r.dirty;synced=r.synced;locked=!!r.locked;conflict=!!r.conflict;syncError=r.syncError||'';
+  $('property').value=r.property;$('agentName').value=r.agentName||'';$('room').value=r.room;$('date').value=r.date;
+  items=r.items.map(i=>({...i}));customAreas=[...r.customAreas];fillAreas();$('currentArea').value=r.currentArea||'Living Room';
+  acknowledged=new Map(r.acknowledged);uploadedSources=new Set(r.uploadedSources);pendingSyncRequest=r.pending||null;
+  workStarted=r.workStarted||0;reportStarted=r.reportStarted||0;reportFinished=r.reportFinished||0;reportInfo=r.reportInfo||null;reportParts=r.reportParts||[];sheetUrl=r.sheetUrl||'';projectFolderUrl=r.projectFolderUrl||'';localNeedsCloudCheck=!!r.localNeedsCloudCheck;localFinalizePending=!!r.localFinalizePending;backgroundIntent=r.backgroundIntent||null;backgroundJob=r.backgroundJob||null;
+  let resumed=false;for(const i of items)if(i.state==='processing'&&!i.saved){i.state='queued';resumed=true;}
+  if(resumed)dirty++;
+}
+async function recoverDeviceDraft(){return recoverLocalKey($('localDrafts').value,false);}
+async function recoverLocalKey(key,fromStartup){
+  if(busy||adding||processing||sharingPhone||syncTask||items.length||dirty!==synced)return;
+  if(!key||(!fromStartup&&!confirm('Recover this device draft? Close other Visualtory tabs first. The cloud version will never be overwritten on conflict.')))return false;
+  let recovered=false;busy=true;render();
+  try{
+    const r=validateLocalRecord(await readLocalRecord(key));restoreLocalState(r);recoveryRequired=false;recovered=true;
+    // A clean local checkpoint must not be used for AI or finalization if cloud advanced.
+    if(!conflict&&rev>0&&!pendingSyncRequest&&!backgroundPending())localNeedsCloudCheck=true;
+    if(pendingSyncRequest)pendingSyncRequest.uncertain=true;
+    if(!conflict)syncError=ready?'':'Cloud connection unavailable - device copy only';
+    const ok=await persistLocal();
+    // Original journal stays intact until the replacement has been durably written.
+    if(ok)try{await removeLocalRecord(key);}catch(e){}
+    status(conflict?'Device draft recovered; cloud verification required. Use recovery options before resolving conflict.':ready?'Device draft recovered - resuming queued work.':'Device draft recovered for backup. Retry cloud connection before editing.');
+  }catch(e){status('Device recovery failed: '+e.message);}
+  finally{busy=false;render();await refreshLocalList();}
+  if(recovered&&ready&&!conflict){try{if(backgroundPending())await pollBackground();else {await flushDraft();processQueue();}}catch(e){status(e.message);}}
+  return recovered;
+}
+$('recoverLocal').onclick=recoverDeviceDraft;
+$('deleteLocal').onclick=async()=>{const key=$('localDrafts').value;if(!key||busy||!confirm('Permanently delete this device copy? This does not delete Drive data. Verify your backup first.'))return;try{await removeLocalRecord(key);await refreshLocalList();}catch(e){status(e.message);}};
+
 function markDirty(delay = 350) {
   dirty++;
+  persistLocal();
+  showLinks();
   cloudStatus();
   clearTimeout(syncTimer);
   syncTimer = setTimeout(() => flushDraft().catch(() => {}), delay);
@@ -511,13 +940,14 @@ function markDirty(delay = 350) {
 
 async function flushDraft() {
   clearTimeout(syncTimer);
-  if (conflict) throw new Error('Session conflict. Reopen the session.');
+  if (conflict) throw new Error('Session conflict. Recover the session.');
+  if(backgroundPending() && dirty!==synced)throw new Error('BACKGROUND_ACTIVE: resolve cloud report before editing.');
   if (syncTask) {
     await syncTask;
-    if (dirty !== synced) return flushDraft();
+    if (dirty !== synced || localNeedsCloudCheck) return flushDraft();
     return;
   }
-  if (dirty === synced) {
+  if (dirty === synced && !localNeedsCloudCheck) {
     syncError = '';
     cloudStatus();
     renderControls();
@@ -525,20 +955,36 @@ async function flushDraft() {
   }
   syncError = '';
   syncTask = (async () => {
+    if(localNeedsCloudCheck){
+      try{if(localFinalizePending){await reconcileCurrentSession();}else{const m=await rpc('reconcileDraftState',sessionId);if(m.rev!==rev){conflict=true;throw new Error('SESSION_CONFLICT: Cloud revision differs from device copy. Back up before opening cloud version.');}localNeedsCloudCheck=false;syncError='';persistLocal();}}
+      catch(e){syncError=e.message;if(/SESSION_CONFLICT|Local and cloud/i.test(e.message))conflict=true;persistLocal();throw e;}
+    }
     while (dirty !== synced) {
-      const target = dirty, data = snapshot(), id = sessionId;
+      // Retry the original request first, even when newer edits arrived while it was in flight.
+      const req = pendingSyncRequest || (pendingSyncRequest = {target:dirty, data:snapshot(), id:sessionId, rev:rev, token:uuid(), uncertain:false});
+      const {target,data,id} = req;
+      // Persist the exact token and payload BEFORE a potentially uncertain RPC.
+      await persistLocal();
       try {
-        const s = await rpc('saveDraftSession', id, rev, data);
+        const s = await sendDraftRequest(req);
         if (id !== sessionId) throw new Error('Session changed during sync.');
         data.items.forEach(i => {
           acknowledged.set(i.id, { cropVersion: i.cropVersion });
           if (i.sourcePhotoId) uploadedSources.add(i.sourcePhotoId);
         });
         synced = target;
+        pendingSyncRequest = null;
+        syncError = '';
         applySummary(s);
+        persistLocal();
+        renderCaptureControls(); // Release backpressure as each checkpoint is acknowledged.
+        renderLiveProgress(); // Reuse confirmed response; no new RPC.
       } catch (e) {
         syncError = e.message;
         conflict = e.message.includes('SESSION_CONFLICT');
+        // Definitive validation errors can be corrected. Uncertain writes keep their original token.
+        if (!req.uncertain && !conflict) pendingSyncRequest = null;
+        persistLocal();
         throw e;
       }
     }
@@ -553,69 +999,75 @@ async function flushDraft() {
   }
 }
 
+function elapsedLabel(ms){const sec=Math.max(0,Math.floor(ms/1000));return Math.floor(sec/3600)+'h '+Math.floor(sec%3600/60)+'m '+sec%60+'s';}
+function renderElapsed(){const el=$('workElapsed');if(!el)return;const end=reportFinished||Date.now();el.textContent=workStarted?'Total work: '+elapsedLabel(end-workStarted)+(reportStarted?' | Report: '+elapsedLabel(end-reportStarted):'')+(reportFinished?' (completed)':''):'';}
+setInterval(renderElapsed,1000);
 function renderControls() {
-  const blocked = !ready || conflict || busy;
+  renderElapsed();
+  const blocked = !ready || conflict || busy || localNeedsCloudCheck || backgroundPending() || recoveryRequired;
+  $('recoverLocal').disabled = recoveryRequired || busy || adding || processing || sharingPhone || !!syncTask || !!items.length || dirty!==synced;
+  $('deleteLocal').disabled = busy || adding || processing || sharingPhone;
   $('count').textContent = items.length + ' entries';
   $('savedCount').textContent = items.filter(x => x.saved).length + ' saved';
   $('queueCount').textContent = pendingCount() + ' pending';
   $('empty').hidden = !!items.length;
-  ['capture', 'pick'].forEach(id => $(id).disabled = blocked || adding || items.length >= 50 || !!syncError);
+  fillAreas();
+  renderCaptureControls();
+  renderPhotoMove();
+  ['currentArea','customArea','addArea'].forEach(id=>$(id).disabled=blocked||adding||sharingPhone);
   ['property', 'room', 'date'].forEach(id => $(id).disabled = blocked || locked || items.some(x => x.saved));
-  $('newSession').disabled = blocked || adding || processing || sharingPhone;
+  $('agentName').disabled=blocked||adding||processing||locked||items.length>0;
+  $('agentHint').textContent=items.length?($('agentName').value.trim()?'Agent recorded for this session. Start a new inventory to change agent.':'Legacy inventory - agent not recorded.'): 'Required before capture. Use your own name.';
+  $('newSession').disabled = !canStartNewSession();
   $('confirmNewSession').disabled = $('newSession').disabled;
   if ($('newSession').disabled) $('newSessionWarning').hidden = true;
   $('history').disabled = busy || adding || processing || sharingPhone || !ready;
   $('openSession').disabled = busy || adding || processing || sharingPhone || !ready;
-  $('loadHistory').disabled = busy || adding || processing || sharingPhone || !ready;
+  renderCloudRecoveryControls();
   $('report').disabled = blocked || adding || processing || sharingPhone || pendingCount() > 0 || !items.length || !!syncError;
 
   const unsaved = items.filter(x => !x.saved).length;
-  $('report').textContent = exportingInventory ? 'Exporting…' : busy ? 'Working…' : !items.length || unsaved ? 'Finalize Inventory & Create PDF' : reportInfo && reportInfo.url ? 'Show PDF Report Link' : 'Create PDF Report';
+  $('report').textContent = backgroundPending() ? 'Cloud processing...' : reportImagePreparing ? 'Preparing report photos...' : exportingInventory ? 'Submitting...' : busy ? 'Working...' : !items.length || unsaved ? 'Finalize Inventory & Create PDF' : 'Create PDF Report';
   $('actionHint').textContent = !ready
-    ? 'Connecting to Drive…'
+    ? 'Connecting to Drive...'
     : conflict
       ? 'Reopen session to reconcile saved items.'
       : syncError
         ? 'Retry cloud sync before saving.'
         : busy
-          ? 'Working…'
+          ? 'Working...'
           : adding || processing || pendingCount()
             ? 'Wait for all photo analysis to finish.'
             : !items.length
               ? 'Capture an item first.'
               : unsaved
                 ? unsaved + ' entries to finalize. Review descriptions, quantities and categories. Finalize saves to the spreadsheet and creates your PDF.'
-                : 'All entries saved. Create or reopen the PDF report.';
+                : completedDocumentLinks() && reportInfo.masterPhotos==='items-only-v1' ? 'Inventory completed.' : 'All entries saved. Create the compact item PDF report.';
 
-  $('summary').textContent = items.length + ' entries · ' + items.filter(x => !x.saved && (x.review || x.state === 'failed')).length + ' need review · ' + items.filter(x => x.saved).length + ' committed';
-  $('sessionInfo').textContent = sessionId ? 'Session ' + sessionId.slice(0, 8) + ' · max 50 entries · cloud draft' : 'Drafts stay in your Google Drive.';
+  $('summary').textContent = items.length + ' entries - ' + attentionRows().length + ' need review - ' + items.filter(x => x.saved).length + ' committed';
+  $('sessionInfo').textContent = sessionId ? 'Session ' + sessionId.slice(0, 8) + ' - max 1000 entries - cloud draft' : 'Drafts stay in your Google Drive.';
   cloudStatus();
   renderRoomSummary();
   renderPhoneControls();
+  showLinks();
+  renderAreaExport();
 }
 
+let previewReturnFocus=null;
 function previewPhoto(src) {
+  previewReturnFocus=document.activeElement;
   $('previewImage').src = src;
   $('previewPhoneStatus').textContent = '';
   $('preview').hidden = false;
+  $('closePreview').focus();
 }
 $('closePreview').onclick = () => {
   $('preview').hidden = true;
   $('previewImage').removeAttribute('src');
+  if(previewReturnFocus&&previewReturnFocus.isConnected)previewReturnFocus.focus({preventScroll:true});
+  previewReturnFocus=null;
 };
-
-function postHeight() { /* No external iframe communication in private Alpha. */ }
-
-function touchLayout() {
-  setTimeout(postHeight, 0);
-  setTimeout(postHeight, 250);
-  setTimeout(postHeight, 800);
-}
-window.addEventListener('load', touchLayout);
-window.addEventListener('resize', touchLayout);
-if (window.ResizeObserver) {
-  new ResizeObserver(() => postHeight()).observe(document.body);
-}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('preview').hidden){e.preventDefault();$('closePreview').click();}});
 
 function splitAnalysisIntoItems(source, analysis) {
   const groups = Array.isArray(analysis && analysis.items) ? analysis.items : [];
@@ -643,21 +1095,22 @@ function splitAnalysisIntoItems(source, analysis) {
 
 function photoGroup(item) {
   const source = item.sourcePhotoId || item.id;
-  return items.filter(x => (x.sourcePhotoId || x.id) === source || (!!item.original && x.original === item.original));
+  return items.filter(x => (x.sourcePhotoId || x.id) === source);
 }
 async function rescanPhoto(item) {
-  if (busy || processing || adding || conflict || syncError || !ready) return;
+  if (busy || backgroundPending() || processing || adding || conflict || syncError || localNeedsCloudCheck || !ready) return;
   const group = photoGroup(item);
-  if (!group.length || group.some(x => x.saved || x.state==='queued' || x.state==='processing')) { status('Cannot rescan a photo with committed or pending entries.'); return; }
+  if (!group.length || new Set(group.map(areaOf)).size>1 || group.some(x => x.saved || x.state==='queued' || x.state==='processing')) { status('Cannot rescan a photo with committed or pending entries.'); return; }
   busy = true; render();
   try {
     await flushDraft();
-    status('Rescanning original photo. Existing entries are retained until AI succeeds…');
-    const result = await rpc('analyzeSceneV165',item.original);
+    status('Rescanning original photo. Existing entries are retained until AI succeeds...');
+    await ensureItemPhoto(item);
+    const result = await rpc('analyzeSceneV165',item.original,areaOf(item));
     if (!result || result.version !== EXPECTED_VERSION) throw new Error('Backend version mismatch.');
     const replacement = await splitAnalysisIntoItems(item,result);
-    if (replacement.length < group.length) throw new Error('Rescan found fewer groups; previous entries retained.');
-    if (items.length-group.length+replacement.length > 50) throw new Error('Session limit of 50 entries. Previous entries retained.');
+    if (replacement.length < group.length && !confirm('Rescan found fewer groups. Matching items may now be combined into one quantity. Replace previous unsaved entries and review the new counts?')) throw new Error('Rescan canceled; previous entries retained.');
+    if (items.length-group.length+replacement.length > MAX_SESSION_ITEMS) throw new Error('Session limit of 1000 entries. Previous entries retained.');
     const oldSet=new Set(group), first=items.findIndex(x=>oldSet.has(x));
     items=items.filter(x=>!oldSet.has(x)); items.splice(first,0,...replacement);
     invalidateReport();markDirty(0); await flushDraft();
@@ -665,6 +1118,190 @@ async function rescanPhoto(item) {
   } catch(e) { status('Rescan: '+e.message); }
   finally {busy=false;render();}
 }
+const moveIds=new Set();
+function canMoveItem(i){return !isCapacityOverflow_(i)&&ready&&!busy&&!adding&&!processing&&!sharingPhone&&!conflict&&!syncError&&!localNeedsCloudCheck&&!backgroundPending()&&!i.saved&&['ready','failed'].includes(i.state);}
+function renderMoveControls(){
+  const eligible=items.filter(i=>moveIds.has(i.id)&&canMoveItem(i));
+  for(const id of [...moveIds])if(!eligible.some(i=>i.id===id))moveIds.delete(id);
+  $('movePanel').hidden=!eligible.length;$('moveCount').textContent=eligible.length+' selected unsaved entries';
+  const target=$('moveTarget'),prev=target.value,areas=availableAreas();if([...target.options].map(o=>o.value).join('\n')!==areas.join('\n')){target.replaceChildren();areas.forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;target.append(o);});target.value=areas.includes(prev)?prev:currentArea();}
+}
+$('clearMove').onclick=()=>{moveIds.clear();render();};
+$('moveSelected').onclick=()=>{const selected=items.filter(i=>moveIds.has(i.id)&&canMoveItem(i)),area=$('moveTarget').value;if(!selected.length||!availableAreas().includes(area)||!confirm('Move '+selected.length+' selected entries to '+area+'?'))return;selected.forEach(i=>i.area=area);moveIds.clear();invalidateReport();markDirty(0);render();};
+
+const photoMoveIds=new Set();let photoMoveOpen=false,photoMovePage=0,photoMoveUndo=null;
+function photoMoveGroups(){
+  const groups=new Map();for(const i of items){const id=i.sourcePhotoId||i.id;if(!groups.has(id))groups.set(id,[]);groups.get(id).push(i);}
+  return [...groups].map(([id,entries])=>({id,entries,areas:[...new Set(entries.map(areaOf))],eligible:entries.every(i=>!i.saved&&!isCapacityOverflow_(i)&&['ready','failed','queued'].includes(i.state))}));
+}
+function photoMoveAllowed(){return ready&&!busy&&!adding&&!processing&&!sharingPhone&&!conflict&&!syncError&&!localNeedsCloudCheck&&!recoveryRequired&&!backgroundPending();}
+function photoMoveOptions(el,areas,preferred){if([...el.options].map(o=>o.value).join('\n')!==areas.join('\n')){el.replaceChildren();for(const a of areas){const o=document.createElement('option');o.value=a;o.textContent=a;el.append(o);}}el.value=areas.includes(preferred)?preferred:areas[0]||'';}
+function renderPhotoMove(){
+  $('photoMovePanel').hidden=!items.length;$('photoMoveBody').hidden=!photoMoveOpen;
+  if(!photoMoveOpen||!items.length)return;
+  const groups=photoMoveGroups(),areas=['All areas',...availableAreas()],from=$('photoMoveFrom'),to=$('photoMoveTarget');
+  photoMoveOptions(from,areas,from.value||currentArea());photoMoveOptions(to,availableAreas(),to.value||currentArea());
+  const filtered=groups.filter(g=>from.value==='All areas'||g.areas.includes(from.value));
+  const valid=new Set(filtered.filter(g=>g.eligible).map(g=>g.id));for(const id of [...photoMoveIds])if(!valid.has(id))photoMoveIds.delete(id);
+  const allowed=photoMoveAllowed(),pages=Math.max(1,Math.ceil(filtered.length/12));photoMovePage=Math.min(photoMovePage,pages-1);
+  const root=$('photoMoveRows');root.replaceChildren();
+  for(const g of filtered.slice(photoMovePage*12,(photoMovePage+1)*12)){
+    const row=document.createElement('div');row.className='actions';const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.style.cssText='width:auto;min-height:0;margin-right:8px';check.checked=photoMoveIds.has(g.id);check.disabled=!g.eligible||!ready||conflict||backgroundPending();
+    check.onchange=()=>{if(check.checked)photoMoveIds.add(g.id);else photoMoveIds.delete(g.id);renderPhotoMove();};
+    label.append(check,document.createTextNode('Photo '+(groups.indexOf(g)+1)+' - '+g.areas.join(' / ')+' - '+g.entries.length+' entries'+(g.eligible?'':' (protected)')));row.append(label);
+    const view=document.createElement('button');view.type='button';view.className='secondary';view.textContent='View master';view.disabled=!allowed;view.onclick=async()=>{const item=g.entries[0],id=sessionId;view.disabled=true;try{if(dirty!==synced||syncTask)await flushDraft();await ensureItemPhoto(item);if(id===sessionId&&items.includes(item))previewPhoto(item.original);releaseReviewedPixels(item);}catch(e){status('Photo preview: '+e.message);}finally{view.disabled=false;}};row.append(view);root.append(row);
+  }
+  const selected=filtered.filter(g=>g.eligible&&photoMoveIds.has(g.id));$('photoMoveCount').textContent=selected.length+' photos / '+selected.reduce((n,g)=>n+g.entries.length,0)+' entries selected'+(!allowed?' - wait for current operation.':'');
+  $('photoMovePage').textContent=(photoMovePage+1)+' / '+pages;$('photoMovePrev').disabled=photoMovePage===0;$('photoMoveNext').disabled=photoMovePage>=pages-1;
+  $('photoMoveAll').disabled=!ready||conflict||backgroundPending()||!valid.size;$('photoMoveApply').disabled=!allowed||!selected.length||!to.value;$('photoMoveUndo').disabled=!allowed||!photoMoveUndo;
+}
+function planPhotoMove(ids,target){
+  if(!availableAreas().includes(target))throw new Error('Invalid destination area.');
+  const groups=photoMoveGroups(),selected=[...ids].map(id=>groups.find(g=>g.id===id));
+  if(!selected.length||selected.some(g=>!g||!g.eligible))throw new Error('Selection changed or contains protected entries. Select again.');
+  return selected.flatMap(g=>g.entries.filter(i=>areaOf(i)!==target).map(i=>({id:i.id,source:g.id,from:areaOf(i),to:target})));
+}
+async function applyPhotoMove(undo=false){
+  if(!photoMoveAllowed())return;
+  try{
+    let plan;
+    if(undo){
+      if(!photoMoveUndo||photoMoveUndo.session!==sessionId)throw new Error('No move to undo.');
+      const old=photoMoveUndo.plan,groups=photoMoveGroups();
+      for(const expected of photoMoveUndo.groups){const group=groups.find(g=>g.id===expected.id);if(!group||!group.eligible||group.entries.length!==expected.entries.length||expected.entries.some(e=>!group.entries.some(i=>i.id===e.id&&areaOf(i)===e.area)))throw new Error('Entries changed since move. Select photos and move again.');}
+      plan=old.map(p=>({...p,from:p.to,to:p.from}));
+    }
+    else plan=planPhotoMove(photoMoveIds,$('photoMoveTarget').value);
+    if(!plan.length){status('Selected photos already in destination area.');return;}
+    if(!confirm((undo?'Undo move of ':'Move ')+plan.length+' entries across '+new Set(plan.map(p=>p.source)).size+' photos? No new AI request will be sent.'))return;
+    busy=true;
+    const id=sessionId;for(const p of plan){const i=items.find(x=>x.id===p.id);i.area=p.to;}
+    photoMoveUndo=undo?null:{session:id,plan,groups:photoMoveGroups().filter(g=>plan.some(p=>p.source===g.id)).map(g=>({id:g.id,entries:g.entries.map(i=>({id:i.id,area:areaOf(i)}))}))};photoMoveIds.clear();moveIds.clear();invalidateReport();markDirty(0);render();
+    await flushDraft();if(id===sessionId)status((undo?'Move undone: ':'Photos moved: ')+plan.length+' entries. Cloud checkpoint confirmed.');
+  }catch(e){status('Photo move: '+e.message+' - keep this session open if sync is pending.');}
+  finally{busy=false;render();scheduleAI();}
+}
+$('photoMoveToggle').onclick=()=>{photoMoveOpen=!photoMoveOpen;renderPhotoMove();};
+$('photoMoveFrom').onchange=()=>{photoMoveIds.clear();photoMovePage=0;renderPhotoMove();};$('photoMoveTarget').onchange=renderPhotoMove;
+$('photoMoveAll').onclick=()=>{if(!ready||conflict||backgroundPending())return;const a=$('photoMoveFrom').value;for(const g of photoMoveGroups())if(g.eligible&&(a==='All areas'||g.areas.includes(a)))photoMoveIds.add(g.id);renderPhotoMove();};
+$('photoMoveClear').onclick=()=>{photoMoveIds.clear();renderPhotoMove();};$('photoMovePrev').onclick=()=>{photoMovePage=Math.max(0,photoMovePage-1);renderPhotoMove();};$('photoMoveNext').onclick=()=>{photoMovePage++;renderPhotoMove();};
+$('photoMoveApply').onclick=()=>applyPhotoMove();$('photoMoveUndo').onclick=()=>applyPhotoMove(true);
+
+let reviewPhotoLoading=false;
+async function loadReviewPhoto(item,img,button){
+  if(reviewPhotoLoading||busy||adding||processing||sharingPhone||backgroundPending())return;
+  const photoSession=sessionId,openedIssue=activeIssueId;
+  reviewPhotoLoading=true;if(button){button.disabled=true;button.textContent='Loading photo...';}
+  try{if(dirty!==synced||syncTask)await flushDraft();if(photoSession!==sessionId||!items.includes(item)||(openedIssue&&activeIssueId!==openedIssue))return false;await ensureItemPhoto(item);if(photoSession!==sessionId||!items.includes(item)||(openedIssue&&activeIssueId!==openedIssue))return;img.src=item.photo;if(button)button.remove();if(activeIssueId===item.id){const card=document.getElementById('entry-'+item.id),master=card&&card.querySelector('[data-issue-master]');if(master)master.disabled=false;$('issuePhotoStatus').textContent='Photo loaded.';}previewPhoto(item.original);return true;}
+  catch(e){status('Photo loading: '+e.message);if(button){button.disabled=false;button.textContent='Retry photo';}}
+  finally{reviewPhotoLoading=false;}
+}
+let attentionOnly=false,activeIssueId='',issueListPage=0;
+const issueAutoPhotoAttempts=new Set();
+function issueCanQueue(){return ready&&!busy&&!backgroundPending()&&!adding&&!processing&&!sharingPhone&&!conflict&&!localNeedsCloudCheck&&!recoveryRequired&&!syncError;}
+function issueDisplayText(item,issues){return isCapacityOverflow_(item)?'Previous AI result was held by the old session limit. Resume the stored result; do not remove or edit this placeholder.':issues.join('; ');}
+function reviewIssueRows(rows,id){return rows.filter(x=>x.item.id===id);}
+function issueQueuePlan(mode,capacity){
+  const groups=new Map();for(const i of items){const k=i.sourcePhotoId||i.id;groups.set(k,(groups.get(k)||0)+1);}
+  return items.filter(i=>!i.saved&&groups.get(i.sourcePhotoId||i.id)===1&&['ready','failed'].includes(i.state)&&(mode==='resume'?i.state==='failed'&&isCapacityOverflow_(i):!isCapacityOverflow_(i)&&(i.state==='failed'||mixedSummary_(i.description)))).slice(0,Math.max(0,capacity));
+}
+function queueIssueItems(candidates,mode){
+  for(const i of candidates){i.state='queued';if(mode!=='resume'){i.aiToken=uuid();i.reason='';}}
+}
+function issueAutoLoad(item){
+  if(!item||previewFor(item)||!item.lazyCloud||!issueCanQueue()||issueAutoPhotoAttempts.has(item.id))return;
+  issueAutoPhotoAttempts.add(item.id);const id=sessionId;
+  $('issuePhotoStatus').textContent='Loading item preview...';
+  (async()=>{if(dirty!==synced||syncTask)await flushDraft();if(id!==sessionId||activeIssueId!==item.id)throw new Error('Review selection changed');return ensurePreviewPhoto(item);})().then(photo=>{
+    if(id!==sessionId||activeIssueId!==item.id)return;
+    const card=document.getElementById('entry-'+item.id),img=card&&card.querySelector('img');if(img)img.src=photo;
+    const button=card&&card.querySelector('[data-issue-load]');if(button)button.hidden=true;
+    const master=card&&card.querySelector('[data-issue-master]');if(master)master.disabled=false;
+    $('issuePhotoStatus').textContent='Preview loaded. View master photo for full context.';
+    prefetchNextIssue(item);
+  }).catch(e=>{if(id===sessionId&&activeIssueId===item.id)$('issuePhotoStatus').textContent='Photo not loaded: '+e.message+'. Use Load photo to retry.';});
+}
+let issuePrefetch=null;
+function prefetchNextIssue(item){
+  if(issuePrefetch||!issueCanQueue()||dirty!==synced||syncTask)return;
+  const rows=attentionRows(),at=rows.findIndex(x=>x.item===item),next=rows[at+1];
+  if(at<0||!next||!next.item.lazyCloud||previewFor(next.item))return;
+  // At most one speculative crop request, no recurring timer and no master prefetch.
+  const task=ensurePreviewPhoto(next.item).catch(()=>{});issuePrefetch=task;task.finally(()=>{if(issuePrefetch===task)issuePrefetch=null;});
+}
+function advanceResolvedIssue(id,priorIndex){
+  const rows=attentionRows();if(activeIssueId!==id)return;
+  if(rows.some(x=>x.item.id===id))return;
+  // Keep focus on the next unresolved entry, or close when none remain.
+  const pos=Number.isInteger(priorIndex)?priorIndex:items.findIndex(x=>x.id===id);const next=rows.find(x=>x.i>=pos)||rows[0];activeIssueId=next?next.item.id:'';if(activeIssueId)issueAutoPhotoAttempts.delete(activeIssueId);
+}
+function duplicateCandidates(item){
+  const canonical=v=>String(v||'').toLowerCase().trim().replace(/\s+/g,' ');
+  const desc=canonical(item.description);if(!desc||item.state!=='ready')return [];
+  return items.filter(i=>i!==item&&i.state==='ready'&&areaOf(i)===areaOf(item)&&(i.sourcePhotoId||i.id)!==(item.sourcePhotoId||item.id)&&canonical(i.description)===desc&&categoryOf(i.category)===categoryOf(item.category)).slice(0,5);
+}
+
+function attentionRows(){return items.map((item,i)=>({item,i,issues:entryIssues_(item)})).filter(x=>x.issues.length&&!['queued','processing'].includes(x.item.state));}
+function orderedReviewRows(){
+  const search=$('search').value.trim().toLowerCase(),filter=$('areaFilter').value;
+  return items.map((item,i)=>({item,i})).filter(({item})=>(!attentionOnly||(!['queued','processing'].includes(item.state)&&entryIssues_(item).length))&&(!filter||areaOf(item)===filter)&&(!search||(areaOf(item)+' '+item.description+' '+categoryOf(item.category)).toLowerCase().includes(search))).sort((a,b)=>areaOf(a.item).localeCompare(areaOf(b.item),'en',{numeric:true}));
+}
+function goToIssue(id){
+  if(!attentionRows().some(x=>x.item.id===id))return;
+  activeIssueId=id;issueAutoPhotoAttempts.delete(id);render();
+  $('issueTitle').focus({preventScroll:true});
+  $('issuePanel').scrollIntoView({block:'nearest'});
+}
+function retryAttentionCandidates(){return issueQueuePlan('retry',MAX_SESSION_ITEMS);}
+function resumeAttentionCandidates(){return issueQueuePlan('resume',MAX_SESSION_ITEMS);}
+function closeIssue(){activeIssueId='';render();}
+function stepIssue(delta){const rows=attentionRows(),at=rows.findIndex(x=>x.item.id===activeIssueId),next=rows[at+delta];if(next)goToIssue(next.item.id);}
+function renderAttention(){
+  const rows=attentionRows(),root=$('attentionList');
+  const currentStatus=$('status').textContent;
+  if(/^(?:AI processing complete\.|\d+ entries need attention\. Open the guided review)/.test(currentStatus||'')){const next=pendingCount()?'AI processing in progress.':rows.length?'AI processing complete. '+rows.length+' entries need attention - open Attention Center.':'AI processing complete. Inventory validation passed.';if(next!==currentStatus)status(next);}
+  if(!rows.length)attentionOnly=false;
+  if(activeIssueId&&!rows.some(x=>x.item.id===activeIssueId))activeIssueId='';
+  const focused=rows.find(x=>x.item.id===activeIssueId),at=rows.indexOf(focused);
+  $('attentionCenter').hidden=!rows.length;
+  $('attentionSummary').textContent=rows.length+' entries in '+new Set(rows.map(x=>x.item.sourcePhotoId||x.item.id)).size+' photos need attention. '+items.filter(i=>i.saved||!entryIssues_(i).length).length+' entries validated.';
+  const resume=resumeAttentionCandidates().length,retry=retryAttentionCandidates().length,blocked=!issueCanQueue()||pendingCount()>=MAX_PENDING_AI;
+  $('resumeAttention').disabled=blocked||!resume||items.length>=MAX_SESSION_ITEMS;
+  $('resumeAttention').textContent='Resume All Stored AI Results ('+resume+')';
+  $('retryAttention').disabled=blocked||!retry;
+  $('retryAttention').textContent='Auto-Fix Eligible AI Issues ('+retry+')';
+  $('attentionAction').textContent=resume?'Resume '+resume+' capacity-overflow photos first. Existing AI tokens are retained.':retry?'Auto-fix eligible failed or generic single-photo results; other issues require guided review.':'Use guided review for remaining issues. No eligible automatic retry.';
+  if(resume&&items.length>=MAX_SESSION_ITEMS)$('attentionAction').textContent='Configured capacity reached. Keep the stored results; do not delete actual inventory.';
+  $('attentionToggle').textContent=attentionOnly?'Show all inventory':'Review problematic entries ('+rows.length+')';
+  $('issuePanel').hidden=!focused;root.hidden=!!focused;
+  $('issuePrev').disabled=at<=0;$('issueNext').disabled=at<0||at>=rows.length-1;
+  if(focused)$('issueTitle').textContent='Issue '+(at+1)+' of '+rows.length+' - Entry '+(focused.i+1)+' - '+areaOf(focused.item);
+  const pages=Math.max(1,Math.ceil(rows.length/10));issueListPage=Math.min(issueListPage,pages-1);
+  $('issueListPages').hidden=!!focused||pages<=1;$('issueListLabel').textContent=(issueListPage+1)+' / '+pages;
+  $('issueListPrev').disabled=issueListPage<=0;$('issueListNext').disabled=issueListPage>=pages-1;
+  root.replaceChildren();
+  if(!focused)for(const x of rows.slice(issueListPage*10,(issueListPage+1)*10)){
+    const b=document.createElement('button');b.type='button';b.className='secondary';b.style.cssText='text-align:left;white-space:normal;overflow-wrap:anywhere';
+    b.textContent='Entry '+(x.i+1)+' - '+areaOf(x.item)+' - '+(x.item.description||'Source photo')+' | '+issueDisplayText(x.item,x.issues);
+    b.onclick=()=>goToIssue(x.item.id);root.append(b);
+  }
+}
+function submitIssueQueue(mode,onlyId){
+  if(!issueCanQueue())return;
+  if(mode==='resume'&&items.length>=MAX_SESSION_ITEMS){status('Capacity reached. Stored results retained.');return;}
+  const all=issueQueuePlan(mode,MAX_SESSION_ITEMS).filter(i=>!onlyId||i.id===onlyId),candidates=all.slice(0,Math.max(0,MAX_PENDING_AI-pendingCount()));
+  if(!candidates.length)return;
+  if(!confirm((mode==='resume'?'Resume ':'Retry ')+candidates.length+' source photos? Existing data is retained.'))return;
+  queueIssueItems(candidates,mode);activeIssueId='';
+  invalidateReport();markDirty(0);render();processQueue();
+  if(all.length>candidates.length)status('Queued '+candidates.length+' photos. Remaining '+(all.length-candidates.length)+' can be resumed after this batch.');
+}
+$('resumeAttention').onclick=()=>submitIssueQueue('resume');
+$('retryAttention').onclick=()=>submitIssueQueue('retry');
+$('issueClose').onclick=closeIssue;$('issuePrev').onclick=()=>stepIssue(-1);$('issueNext').onclick=()=>stepIssue(1);
+$('issueListPrev').onclick=()=>{issueListPage=Math.max(0,issueListPage-1);renderAttention();};
+$('issueListNext').onclick=()=>{issueListPage++;renderAttention();};
+$('attentionToggle').onclick=()=>{activeIssueId='';attentionOnly=!attentionOnly;$('search').value='';$('areaFilter').value='';reviewPage=0;render();};
 function render() {
   const active = document.activeElement;
   const focusKey = active && active.dataset && active.dataset.focusKey;
@@ -674,42 +1311,53 @@ function render() {
   } catch (e) {}
 
   renderControls();
-  showLinks();
-  const root = $('results');
-  root.replaceChildren();
+  renderMoveControls();
+  const normalRoot=$('results'),detailRoot=$('issueDetail');
+  normalRoot.replaceChildren();detailRoot.replaceChildren();
   let restore = null;
-  const search = $('search').value.trim().toLowerCase();
-
-  items.forEach((item, i) => {
-    if (search && !(item.description + ' ' + categoryOf(item.category)).toLowerCase().includes(search)) return;
+  renderAttention();const focused=!!activeIssueId,root=focused?detailRoot:normalRoot;
+  normalRoot.hidden=focused;
+  const filtered=focused?reviewIssueRows(attentionRows(),activeIssueId):orderedReviewRows();
+  const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));if(!focused)reviewPage=Math.min(reviewPage,pages-1);
+  for(const suffix of ['', 'Bottom']){$('pageControls'+suffix).hidden=focused||pages<=1;$('pageLabel'+suffix).textContent=(reviewPage+1)+' / '+pages;$('prevPage'+suffix).disabled=reviewPage===0;$('nextPage'+suffix).disabled=reviewPage>=pages-1;}
+  if(reviewOpenSession!==sessionId){reviewOpen.clear();reviewOpenSession=sessionId;}
+  $('reviewExpandControls').hidden=focused||!filtered.length;
+  let lastArea='';
+  (focused?filtered:filtered.slice(reviewPage*PAGE_SIZE,(reviewPage+1)*PAGE_SIZE)).forEach(({item,i}) => {
+    if(areaOf(item)!==lastArea){lastArea=areaOf(item);const heading=document.createElement('h2');heading.textContent=lastArea;heading.style.cssText='margin:16px 0 8px;color:#d7c5a1';root.append(heading);}
     const card = document.createElement('div');
-    card.className = 'item';
+    card.className = 'item';card.id='entry-'+item.id;
+    if(focused)card.style.cssText='grid-template-columns:minmax(0,1fr);margin-bottom:0';
 
     const img = document.createElement('img');
-    img.src = item.photo;
+    img.loading=focused?'eager':'lazy';img.decoding='async';
+    const displayPhoto=previewFor(item);if(focused&&displayPhoto)img.src=displayPhoto;
     img.alt = 'Inventory item ' + (i + 1);
-    img.onclick = () => previewPhoto(item.original || item.photo);
+    if(focused)img.style.cssText='width:100%;height:auto;min-height:120px;max-height:340px;object-fit:contain';
+    img.onclick = () => {if(hasItemPhoto(item))previewPhoto(item.original||item.photo);else loadReviewPhoto(item,img);};
 
     const col = document.createElement('div');
     const caption = document.createElement('div');
     const state = item.saved
       ? 'Saved'
       : item.state === 'processing'
-        ? 'Analyzing automatically...'
+        ? 'Analyzing in cloud...'
         : item.state === 'queued'
           ? 'Queued for AI'
           : item.state === 'failed'
             ? item.reason || 'Analysis failed'
             : item.reason || 'Ready for review';
     caption.className = 'item-status ' + (item.saved ? 'saved' : item.state === 'processing' ? 'processing' : item.state === 'failed' || item.review ? 'warn' : 'ready');
-    caption.textContent = (i + 1) + '. ' + state;
+    caption.textContent = (i + 1) + '. ' + (item.review&&item.state==='ready'&&/mixed item summary/i.test(item.reason||'')?'Review item types':item.review&&item.state==='ready'&&/quantity|count|occlud|partially|overlap/i.test(item.reason||'')?'Review quantity':state);
+    caption.title=item.reason||'';
 
     const desc = document.createElement('input');
     desc.placeholder = 'Item description';
     desc.maxLength = 500;
     desc.setAttribute('aria-label', 'Item description ' + (i + 1));
     desc.value = item.description;
-    desc.oninput = () => { item.description = desc.value; invalidateReport(); markDirty(); };
+    desc.oninput = () => { item.description = desc.value; invalidateReport(); markDirty(); if(!focused)renderAttention(); };
+
 
     const qty = document.createElement('input');
     qty.type = 'number';
@@ -718,7 +1366,8 @@ function render() {
     qty.value = item.quantity || '';
     qty.placeholder = 'Qty';
     qty.setAttribute('aria-label', 'Quantity ' + (i + 1));
-    qty.oninput = () => { item.quantity = Number(qty.value); invalidateReport(); markDirty(); renderRoomSummary(); };
+    qty.oninput = () => { item.quantity = Number(qty.value); invalidateReport(); markDirty(); renderRoomSummary(); if(!focused)renderAttention(); };
+
 
     const unit = document.createElement('select');
     unit.setAttribute('aria-label', 'Unit ' + (i + 1));
@@ -745,27 +1394,46 @@ function render() {
       category.append(opt);
     });
     category.value = categoryOf(item.category);
-    category.onchange = () => { item.category = category.value; invalidateReport(); markDirty(0); renderRoomSummary(); };
+    category.onchange = () => { item.category = category.value; invalidateReport(); markDirty(0); renderRoomSummary(); if(focused)render();else renderAttention(); };
 
+    const areaSelect=document.createElement('select');areaSelect.className='category-select';areaSelect.setAttribute('aria-label','Area '+(i+1));availableAreas().forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;areaSelect.append(o);});areaSelect.value=areaOf(item);areaSelect.onchange=()=>{item.area=areaSelect.value;invalidateReport();markDirty(0);render();};
     const remove = document.createElement('button');
     remove.className = 'remove';
     remove.textContent = 'Remove';
     remove.onclick = () => {
       if (!confirm('Remove this unsaved item from the session?')) return;
       items = items.filter(x => x !== item);
+      advanceResolvedIssue(item.id,i);
       invalidateReport();
       markDirty(0);
       render();
     };
 
-    const blocked = busy || !ready || conflict || item.saved || item.state === 'processing' || item.state === 'queued';
-    [desc, qty, unit, remove, category].forEach((el, j) => {
-      el.disabled = blocked;
+    const blocked = busy || backgroundPending() || !ready || conflict || localNeedsCloudCheck || item.saved || item.state === 'processing' || item.state === 'queued';
+    const overflowPlaceholder=isCapacityOverflow_(item);
+    [desc, qty, unit, remove, category, areaSelect].forEach((el, j) => {
+      el.disabled = blocked || overflowPlaceholder;
       el.dataset.focusKey = item.id + '-' + j;
       if (el.dataset.focusKey === focusKey && !el.disabled) restore = el;
     });
 
-    col.append(caption, desc, q, category, remove);
+    if(!focused&&!overflowPlaceholder&&canMoveItem(item)){const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.style.cssText='width:auto;min-height:0;margin-right:8px';check.checked=moveIds.has(item.id);check.onchange=()=>{if(check.checked)moveIds.add(item.id);else moveIds.delete(item.id);renderMoveControls();};label.append(check,document.createTextNode('Select to move'));col.append(label);}
+    col.append(caption);
+    if(item.review&&item.state==='ready'&&/quantity|count|occlud|partially|overlap/i.test(item.reason||'')){const detail=document.createElement('details'),summary=document.createElement('summary'),note=document.createElement('div');summary.textContent='Review details';note.textContent=item.reason;detail.className='phone-note';detail.append(summary,note);col.append(detail);}
+    col.append(desc, q, category, areaSelect, remove);
+    const issues=entryIssues_(item);
+    if(issues.length&&!['queued','processing'].includes(item.state)){
+      const note=document.createElement('div');note.className='phone-note';note.textContent=issueDisplayText(item,issues);col.append(note);
+      const verify=document.createElement('button');verify.type='button';verify.className='secondary';verify.textContent='Confirm reviewed item';verify.disabled=blocked||isCapacityOverflow_(item);
+      verify.onclick=async()=>{
+        if(blocked||isCapacityOverflow_(item))return;
+        const candidate={...item,review:false,state:'ready'};const errors=entryIssues_(candidate);
+        if(errors.length){status('Entry '+(i+1)+': '+errors.join('; '));return;}
+        if(!hasItemPhoto(item)){const shown=await loadReviewPhoto(item,img);if(shown)status('Inspect the master photo, then confirm the reviewed item.');return;}
+        if(!confirm('Confirm that this item type, visible quantity, category and photo are correct?'))return;
+        item.review=false;item.state='ready';item.reason='Agent confirmed item after review.';invalidateReport();advanceResolvedIssue(item.id);releaseReviewedPixels(item);markDirty(0);status(attentionRows().length?'AI processing complete. '+attentionRows().length+' entries need attention - open Attention Center.':'AI processing complete. Inventory validation passed.');render();
+      };col.append(verify);
+    }
 
     const phone = document.createElement('button');
     phone.type = 'button';
@@ -774,13 +1442,15 @@ function render() {
     phone.disabled = !item.original;
     phone.onclick = () => previewPhoto(item.original);
     col.append(phone);
+    if(focused){const master=document.createElement('button');master.type='button';master.className='secondary';master.textContent='View master photo';master.dataset.issueMaster='1';master.disabled=busy||adding||processing||sharingPhone||backgroundPending();master.onclick=()=>hasItemPhoto(item)?previewPhoto(item.original):loadReviewPhoto(item,img);col.append(master);}
+    if(!hasItemPhoto(item)&&item.lazyCloud){const loadBtn=document.createElement('button');loadBtn.type='button';loadBtn.className='secondary phone-single';loadBtn.textContent='Load photo';loadBtn.dataset.issueLoad='1';loadBtn.disabled=busy||adding||processing||sharingPhone||backgroundPending();loadBtn.onclick=()=>loadReviewPhoto(item,img,loadBtn);col.append(loadBtn);}
 
     if (item.state === 'failed' && !item.saved) {
       const retry = document.createElement('button');
       retry.className = 'secondary retry';
-      retry.textContent = 'Retry AI';
-      retry.disabled = busy || processing || adding || conflict || !!syncError || photoGroup(item).some(x=>x.saved);
-      retry.onclick = () => { item.state = 'queued'; item.reason = ''; markDirty(0); render(); processQueue(); };
+      const overflow=isCapacityOverflow_(item);retry.textContent = overflow?'Resume stored AI result':'Retry AI';
+      retry.disabled = !issueCanQueue() || pendingCount()>=MAX_PENDING_AI || (overflow&&items.length>=MAX_SESSION_ITEMS) || photoGroup(item).length!==1;
+      retry.onclick = () => submitIssueQueue(overflow?'resume':'retry',item.id);
       col.append(retry);
     }
 
@@ -789,14 +1459,45 @@ function render() {
       rescan.className = 'secondary retry';
       rescan.textContent = 'Rescan photo';
       const group = photoGroup(item);
-      rescan.disabled = busy || processing || adding || conflict || !!syncError || group.some(x => x.saved || x.state==='queued' || x.state==='processing');
+      rescan.disabled = !ready || busy || backgroundPending() || processing || adding || conflict || localNeedsCloudCheck || !!syncError || (new Set(group.map(areaOf)).size>1 || group.some(x => x.saved || x.state==='queued' || x.state==='processing'));
+      if(new Set(group.map(areaOf)).size>1)rescan.title='Photo has entries in multiple areas; review them individually.';
       if (group.some(x => x.saved)) rescan.title='Photo already contains saved entries; rescan is disabled to prevent duplicates.';
       rescan.onclick = () => rescanPhoto(item);
       col.append(rescan);
     }
 
     card.append(img, col);
-    root.append(card);
+    if(focused){root.append(card);}else{
+      const wrapper=document.createElement('details');wrapper.className='review-card';wrapper.dataset.entryId=item.id;
+      const head=document.createElement('summary');head.className='review-head';
+      const thumbnail = document.createElement('span');
+      thumbnail.className = 'review-thumbnail';
+      if (displayPhoto) {
+        const thumb = document.createElement('img');
+        thumb.alt = '';
+        thumb.loading = 'lazy';
+        thumb.decoding = 'async';
+        thumb.src = displayPhoto;
+        thumbnail.append(thumb);
+      }
+      const label=document.createElement('span');label.className='review-label';
+      const updateLabel=()=>{label.textContent=(i+1)+'. '+(item.description||state)+' | Qty: '+(item.quantity||'—')+' | '+categoryOf(item.category)+' | '+state;};updateLabel();
+      for(const el of [desc,qty,category])el.addEventListener('input',updateLabel);
+      head.append(thumbnail,label);wrapper.append(head,card);
+      const initiallyOpen=reviewOpen.has(item.id)?reviewOpen.get(item.id):!!(item.review&&item.state==='ready');
+      wrapper.open=initiallyOpen||!!(focusKey&&focusKey.startsWith(item.id+'-'));
+      const updateOpen = () => {
+        if (!wrapper.isConnected) return;
+        reviewOpen.set(item.id, wrapper.open);
+        if (wrapper.open && displayPhoto && !img.hasAttribute('src')) img.src = displayPhoto;
+        if (!wrapper.open) img.removeAttribute('src');
+      };
+      wrapper.addEventListener('toggle', updateOpen);
+      root.append(wrapper);
+      if (wrapper.open) updateOpen();
+    }
+    if(focused){const candidates=duplicateCandidates(item);if(candidates.length){const note=document.createElement('div');note.className='phone-note';note.textContent='Possible same-description items from other photos in this area (not confirmed duplicates): '+candidates.map(x=>'Entry '+(items.indexOf(x)+1)).join(', ')+'. Compare before confirming; no automatic removal.';col.append(note);}}
+    if(focused){$('issuePhotoStatus').textContent=previewFor(item)?'Preview loaded. View master photo for full context.':issueAutoPhotoAttempts.has(item.id)?'Source photo requested. Use Load photo if it is not displayed.':'Source photo available on demand.';if(displayPhoto)prefetchNextIssue(item);else issueAutoLoad(item);}
   });
 
   if (restore) {
@@ -805,29 +1506,47 @@ function render() {
       if (selection) restore.setSelectionRange(...selection);
     } catch (e) {}
   }
-  touchLayout();
+
 }
 
-async function add(files) {
-  if (!files.length || busy || adding || conflict || syncError || !ready) return;
+function requestCancelUpload(){
+  if(!adding||!uploadSelection||uploadSelection.cancelled)return;
+  if(!confirm('Cancel remaining uploads? Photos already imported and any current save will be retained.'))return;
+  uploadSelection.cancelled=true;renderLiveProgress();
+}
+$('cancelUpload').onclick=requestCancelUpload;
+async function add(files, selectedArea) {
+  if (!files.length) return;
+  const blocked = captureBlockReason();
+  if (blocked) { if(!adding){uploadSelection={total:files.length,ids:new Set()};renderLiveProgress();renderBackgroundStatus();} status(blocked + ' Selected photos were not imported; please select them again.'); return; }
+  const singleCapture = files.length === 1;
+  const captureArea=selectedArea||currentArea();
+  uploadSelection={total:files.length,ids:new Set()};
+  if(!workStarted)workStarted=Date.now();
   adding = true;
   invalidateReport();
   render();
   let errors = [];
   try {
     for (const f of files) {
-      if (items.length >= 50) {
-        errors.push('Maximum 50 inventory entries per session. Start a new session for more.');
+      if(uploadSelection.cancelled)break;
+      if(conflict||localNeedsCloudCheck||(syncError&&(!transientSyncError(syncError)||!localHealthy))||unsyncedSourceCount()>=MAX_UNSYNCED_SOURCES||pendingCount()>=MAX_PENDING_AI){errors.push('Capture paused. Verify the list before selecting remaining photos again.');break;}
+      if (items.length >= MAX_SESSION_ITEMS) {
+        errors.push('Maximum 1000 inventory entries per session. Start a new session for more.');
         break;
       }
       const url = URL.createObjectURL(f);
       try {
         const im = await load(url);
+        if(uploadSelection.cancelled)break;
         const photo = jpeg(im, 1400).data;
+        if (!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(photo) || photo.length > 2500000) throw new Error('Photo too large or invalid after compression. Select a smaller JPEG.');
         const newId = uuid();
         items.unshift({
           id: newId,
           sourcePhotoId: newId,
+          aiToken:newId,
+          area: captureArea,
           original: photo,
           photo: photo,
           description: '',
@@ -839,13 +1558,24 @@ async function add(files) {
           reason: '',
           saved: false
         });
+        uploadSelection.ids.add(newId);
         markDirty(0);
+        const localOk=await persistLocal();
         render();
-        await flushDraft();
-        processQueue();
+        if(!localOk&&syncError){errors.push('Device backup failed. Keep this page open and use emergency recovery options.');break;}
+        // Single capture returns immediately after local compression/enqueue.
+        // processQueue awaits the serialized cloud checkpoint BEFORE AI.
+        // Multi-file imports retain sequential backup to avoid huge RPC payloads.
+        if (!singleCapture) {
+          await flushDraft();
+          processQueue();
+        }
       } catch (e) {
         errors.push(e.message);
-        if (syncError || conflict) break;
+        if (syncError || conflict) {
+          errors.push('Some selected photos may not have been imported. Verify the list before selecting the remaining photos again.');
+          break;
+        }
       } finally {
         URL.revokeObjectURL(url);
       }
@@ -854,75 +1584,99 @@ async function add(files) {
     adding = false;
     render();
     if (errors.length) status(errors.join('\n'));
+    else if(uploadSelection.cancelled)status('Remaining uploads cancelled. Imported photos retained; AI may continue.');
     processQueue();
   }
 }
 
+function retryableAiFailure(i){return !i.saved&&i.state==='failed'&&/Gemini HTTP (?:429|500|502|503|504)\b|networkerror|failed to fetch|connection failure|timed? out|timeout|kegagalan sambungan|invalid scene JSON|unexpected format|missing location classification|missing or invalid visibility classification|incomplete item response|Gemini returned empty text|Invalid Gemini response/i.test(String(i.reason||''));}
+let aiStatusFailures=0,reportStatusFailures=0;
+function connectionRetryDelay(failures,base){return Math.min(60000,base*Math.pow(2,Math.min(4,Math.max(0,failures))));}
+function scheduleAI(){clearTimeout(aiTimer);if(!conflict&&document.visibilityState!=='hidden'&&items.some(i=>i.state==='queued'&&!i.saved))aiTimer=setTimeout(async()=>{if(syncError&&transientSyncError(syncError)&&!conflict){await resumeForeground();if(syncError&&transientSyncError(syncError)&&!conflict){aiStatusFailures=Math.min(4,aiStatusFailures+1);scheduleAI();}}else await processQueue();},connectionRetryDelay(aiStatusFailures,5000));}
+function kickWorker(){if(workerKick||Date.now()-lastWorkerKick<30000)return;lastWorkerKick=Date.now();workerKick=rpc('visualtoryBackgroundWorker').catch(()=>{}).finally(()=>{workerKick=null;});}
 async function processQueue() {
-  if (processing || busy || !ready || conflict || syncError || !items.some(x => x.state === 'queued')) return;
-  processing = true;
+  if (processing || busy || backgroundPending() || !ready || conflict || syncError || localNeedsCloudCheck || document.visibilityState==='hidden' || !items.some(x => (x.state === 'queued'&&!x.saved)||retryableAiFailure(x))) return;
+  processing=true;
+  const recover=items.filter(retryableAiFailure);if(recover.length){queueIssueItems(recover,'retry');markDirty(0);}
   render();
-  try {
-    let item;
-    while (!syncError && !conflict && (item = items.slice().reverse().find(x => x.state === 'queued' && !x.saved))) {
-      await flushDraft();
-      item.state = 'processing';
-      status('Analyzing automatically · ' + pendingCount() + ' pending');
-      render();
-      try {
-        if (photoGroup(item).some(x=>x.saved)) throw new Error('This source photo already has saved entries. Enter only a missing item manually.');
-        const r = await rpc('analyzeSceneV165', item.original);
-        if (!r || r.version !== EXPECTED_VERSION) {
-          throw new Error('Backend version mismatch. Update Code.gs to V' + EXPECTED_VERSION + ' and redeploy.');
-        }
-        const expanded = await splitAnalysisIntoItems(item, r);
-        const idx = items.findIndex(x => x.id === item.id);
-        if (items.length - 1 + expanded.length > 50) {
-          throw new Error('Session limit: remove unused entries or start a new session and retry this photo.');
-        }
-        if (expanded.length === 1) {
-          expanded[0].reason = (expanded[0].reason ? expanded[0].reason + ' · ' : '') + '1 group detected; tap Rescan photo if more objects exist.';
-        }
-        if (idx >= 0) items.splice(idx, 1, ...expanded);
-      } catch (e) {
-        item.state = 'failed';
-        item.review = true;
-        item.reason = e.message;
-      }
-      markDirty(0);
-      render();
-      await flushDraft();
+  try{
+    await flushDraft();
+    const id=sessionId;const waiting=new Set();
+    while(!syncError&&!conflict&&document.visibilityState!=='hidden'){
+      const item=items.slice().reverse().find(x=>x.state==='queued'&&!x.saved&&!waiting.has(x.id));if(!item)break;
+      const result=await rpc('bgPhotoStatus',id,item.id,item.aiToken||item.id);
+      if(id!==sessionId)throw new Error('Session changed.');
+      aiStatusFailures=0;
+      if(result.state==='queued'){status(result.retry&&result.retry.attempts?'AI service temporarily busy. Automatic retry '+result.retry.attempts+'; next eligible '+new Date(result.retry.next).toLocaleTimeString()+'. Photos retained.':'Photos saved to Drive. AI is processing in the cloud.');kickWorker();waiting.add(item.id);continue;}
+      if(result.state==='done'&&result.analysis&&Array.isArray(result.analysis.items)&&items.length-1+result.analysis.items.length<=MAX_SESSION_ITEMS)await ensureItemPhoto(item); // Leave queued on photo transport failure.
+      try{
+        if(result.state==='failed')throw new Error(result.error||'AI failed.');
+        const r=result.analysis;
+        if(result.state!=='done'||!r||![EXPECTED_VERSION,'1.7.0-rc.14.16','1.7.0-rc.14.15','1.7.0-rc.14.14','1.7.0-rc.14.13','1.7.0-rc.14.12','1.7.0-rc.14.11','1.7.0-rc.14.10','1.7.0-rc.14.9','1.7.0-rc.14.8','1.7.0-rc.14.7','1.7.0-rc.14.6','1.7.0-rc.14.5','1.7.0-rc.14.4','1.7.0-rc.14.3','1.7.0-rc.14.2','1.7.0-rc.14.1','1.7.0-rc.14','1.7.0-rc.13.6','1.7.0-rc.13.5','1.7.0-rc.13.4','1.7.0-rc.13.3','1.7.0-rc.13.2','1.7.0-rc.13.1','1.7.0-rc.13','1.7.0-rc.12'].includes(r.version))throw new Error('Invalid cloud AI result. Retry AI.');
+        if(photoGroup(item).some(x=>x.saved))throw new Error('This source photo already has saved entries.');
+        if(!Array.isArray(r.items)||!r.items.length)throw new Error('Invalid cloud AI result.');
+        if(items.length-1+r.items.length>MAX_SESSION_ITEMS)throw new Error('CAPACITY_OVERFLOW: '+r.items.length+' groups retained in cloud result. Free capacity, then use Resume stored AI result.');
+        const expanded=await splitAnalysisIntoItems(item,r),idx=items.findIndex(x=>x.id===item.id);
+        if(items.length-1+expanded.length>MAX_SESSION_ITEMS)throw new Error('CAPACITY_OVERFLOW: '+expanded.length+' groups retained in cloud result. Free capacity, then resume.');
+        if(result.area&&result.area!==areaOf(item))for(const entry of expanded){entry.review=true;entry.reason=(entry.reason?entry.reason+' - ':'')+'Photo moved after AI request; confirm area context.';}
+        if(expanded.length===1)expanded[0].reason=(expanded[0].reason?expanded[0].reason+' - ':'')+'1 group detected; tap Rescan photo if more objects exist.';
+        if(idx>=0)items.splice(idx,1,...expanded);
+      }catch(e){item.state='failed';item.review=true;item.reason=e.message;if(retryableAiFailure(item)){queueIssueItems([item],'retry');markDirty(0);render();await flushDraft();break;}}
+      markDirty(0);render();await flushDraft();
     }
-    if (!syncError && !conflict) {
-      const failures = items.filter(x => x.state === 'failed' && !x.saved).length;
-      status(failures ? failures + ' photo(s) need attention. Retry AI or enter details manually.' : 'AI analysis complete. Review items before saving.');
-    }
-  } catch (e) {
-    status('Draft sync paused: ' + e.message);
-  } finally {
-    processing = false;
-    render();
-  }
+    if(!pendingCount())status(attentionRows().length?'AI processing complete. '+attentionRows().length+' entries need attention - open Attention Center.':'AI processing complete. Inventory validation passed.');
+  }catch(e){if(/SESSION_CONFLICT/.test(e.message)){conflict=true;syncError=e.message;}if(transientSyncError(e)){aiStatusFailures=Math.min(4,aiStatusFailures+1);status('Reconnecting to cloud AI - last confirmed progress retained. Retrying automatically.');}else status('Cloud AI status: '+e.message);}
+  finally{processing=false;render();scheduleAI();}
 }
 
-$('capture').onclick = () => $('camera').click();
-$('pick').onclick = () => $('files').click();
+let pickerArea='',pickerId='';
+function openAreaPicker(id){
+  if(captureBlockReason())return;
+  pickerId=id;$('areaConfirmTitle').textContent='Confirm area: '+currentArea();$('areaConfirm').hidden=false;
+  $('areaConfirmGo').focus();
+}
+$('areaConfirmCancel').onclick=()=>{pickerId='';$('areaConfirm').hidden=true;};
+$('areaConfirmGo').onclick=()=>{
+  if(!pickerId||captureBlockReason())return;
+  const id=pickerId;pickerId='';pickerArea=currentArea();$('areaConfirm').hidden=true;$(id).click();
+};
+
+
+$('capture').onclick = () => openAreaPicker('camera');
+$('pick').onclick = () => openAreaPicker('files');
 ['camera', 'files'].forEach(id => $(id).onchange = async e => {
   const files = Array.from(e.target.files);
   e.target.value = '';
-  await add(files);
+  const area=pickerArea||currentArea();pickerArea='';
+  await add(files,area);
 });
 ['property', 'room', 'date'].forEach(id => $(id).oninput = () => {
   invalidateReport();
   markDirty();
   renderRoomSummary();
 });
-$('search').oninput = render;
+$('agentName').oninput=()=>{invalidateReport();markDirty();renderCaptureControls();};
+$('search').oninput = ()=>{activeIssueId='';reviewPage=0;render();};
+$('expandReview').onclick=()=>{for(const d of $('results').querySelectorAll('details.review-card')){d.open=true;reviewOpen.set(d.dataset.entryId,true);}};
+$('collapseReview').onclick=()=>{for(const d of $('results').querySelectorAll('details.review-card')){d.open=false;reviewOpen.set(d.dataset.entryId,false);}};
+$('prevPage').onclick=()=>{reviewPage=Math.max(0,reviewPage-1);render();};
+$('nextPage').onclick=()=>{reviewPage++;render();};
+$('prevPageBottom').onclick=()=>{reviewPage=Math.max(0,reviewPage-1);render();$('pageControls').scrollIntoView({block:'start'});};
+$('nextPageBottom').onclick=()=>{reviewPage++;render();$('pageControls').scrollIntoView({block:'start'});};
 
 function clearView() {
-  items = [];
+  workStarted=reportStarted=reportFinished=0;
+  moveIds.clear();photoMoveIds.clear();photoMoveOpen=false;photoMovePage=0;photoMoveUndo=null;pickerArea='';pickerId='';$('areaConfirm').hidden=true;
+  clearTimeout(backgroundTimer);clearTimeout(aiTimer);aiStatusFailures=0;reportStatusFailures=0;backgroundIntent=null;backgroundJob=null;recoveryRequired=false;
+  areaExportKey='';areaExportResults=[];
+  resetPreviewCache();items = []; reviewPage=0; reportParts=[];activeIssueId='';attentionOnly=false;issueListPage=0;issueAutoPhotoAttempts.clear();
+  pendingSyncRequest = null;
+  localNeedsCloudCheck=false;
+  localFinalizePending=false;
+  localHealthy=false;
   acknowledged = new Map();
   uploadedSources = new Set();
+  uploadSelection=null;
   rev = 0;
   dirty = 0;
   synced = 0;
@@ -930,11 +1684,13 @@ function clearView() {
   syncError = '';
   conflict = false;
   reportInfo = null;
-  sheetUrl = '';
+  sheetUrl = '';projectFolderUrl='';
   $('newSessionWarning').hidden = true;
   $('search').value = '';
   $('property').value = '';
-  $('room').value = '';
+  $('agentName').value = '';
+  $('room').value = 'All Areas';
+  customAreas=[]; $('customArea').value=''; $('currentArea').value='Living Room'; $('areaFilter').value='';
   $('date').value = todayDate();
   status('');
 }
@@ -943,80 +1699,88 @@ async function freshSession() {
   clearTimeout(syncTimer);
   clearView();
   sessionId = uuid();
+  localKey = uuid();
+  rememberActiveSession();
   // Allocate locally. First edit or capture creates the cloud draft.
   // No empty session is written on page load or New session.
   updateHistory();
   render();
 }
 
-async function restoreSession(id) {
-  const m = await rpc('openDraftSession', id);
-  const recovered = [];
-  const photoCache = new Map();
-  recoveryProgress = { done: 0, total: m.items.length };
-  cloudStatus();
-  touchLayout();
-  try {
-    for (let offset = 0; offset < m.items.length; offset += 3) {
-      const chunk = m.items.slice(offset, offset + 3);
-      const batch = await rpc('getDraftPhotoBatch', id, m.rev, chunk.map(i => i.id), [...photoCache.keys()]);
-      if (!batch || batch.rev !== m.rev || !Array.isArray(batch.entries) || batch.entries.length !== chunk.length || !batch.assets) {
-        throw new Error('Invalid photo recovery response. Reopen session.');
-      }
-      Object.entries(batch.assets).forEach(([ref, data]) => {
-        if (typeof data !== 'string' || !data.startsWith('data:image/jpeg;base64,')) throw new Error('Invalid recovered photo: ' + ref);
-        photoCache.set(ref, data);
-      });
-      for (let j = 0; j < chunk.length; j++) {
-        const item = chunk[j], ref = batch.entries[j];
-        if (ref.id !== item.id || ref.originalRef !== item.originalRef || ref.photoRef !== (item.cropRef || item.originalRef) || !photoCache.has(ref.originalRef) || !photoCache.has(ref.photoRef)) {
-          throw new Error('Photo recovery mismatch. Reopen session.');
-        }
-        recovered.push({
-          ...item,
-          original: photoCache.get(ref.originalRef),
-          photo: photoCache.get(ref.photoRef),
-          sourcePhotoId: item.sourcePhotoId || item.id,
-          category: categoryOf(item.category),
-          state: item.state === 'processing' ? 'queued' : item.state
-        });
-      }
-      recoveryProgress.done = recovered.length;
-      cloudStatus();
-      touchLayout();
-    }
-  } finally {
-    recoveryProgress = null;
-    cloudStatus();
+async function restoreSession(id,initialManifest) {
+  // Reconcile partial commits using the established server reader; never download all photos.
+  let m,bg;
+  for(let attempt=0;attempt<3;attempt++){
+    m=attempt===0&&initialManifest?initialManifest:await rpc('openDraftSession',id);bg=await rpc('bgReportStatus',id);
+    if(bg&&bg.summary&&bg.summary.id===id&&bg.summary.rev===m.rev&&(!bg.job||bg.job.state!=='queued'||bg.matches!==false))break;
+    if(initialManifest&&attempt===0&&bg&&(!bg.job||bg.job.state!=='queued'))throw new Error('SESSION_CONFLICT: Cloud checkpoint changed after recovery handoff. Refresh the list.');
+    m=null;
   }
-  clearTimeout(syncTimer);
-  clearView();
-  sessionId = id;
-  rev = m.rev;
-  locked = !!m.locked;
-  sheetUrl = m.sheetUrl || '';
-  reportInfo = m.report || null;
-  $('property').value = m.property;
-  $('room').value = m.room;
-  $('date').value = m.date;
-  items = recovered;
-  items.forEach(i => {
-    acknowledged.set(i.id, { cropVersion: i.cropVersion || null });
-    if (i.sourcePhotoId) uploadedSources.add(i.sourcePhotoId);
-  });
-  updateHistory({ ...m, count: items.length, saved: items.filter(x => x.saved).length });
-  status('Session recovered · ' + items.length + ' entries.');
-  render();
+  if(!m||m.id!==id||!Array.isArray(m.items)||m.items.length>MAX_SESSION_ITEMS)throw new Error('Cloud checkpoint changing. Retry recovery.');
+  const recovered=m.items.map(i=>({...i,original:'',photo:'',lazyCloud:true,sourcePhotoId:i.sourcePhotoId||i.id,category:categoryOf(i.category),state:i.state==='processing'?'queued':i.state}));
+  clearTimeout(syncTimer);clearView();sessionId=id;localKey=uuid();rev=m.rev;locked=!!m.locked;
+  sheetUrl=m.sheetUrl||'';projectFolderUrl=m.projectFolderUrl||'';reportInfo=m.report||null;reportParts=m.reportParts||[];
+  $('property').value=m.property;$('agentName').value=m.agentName||'';$('room').value=m.room||'All Areas';$('date').value=m.date;
+  items=recovered;items.forEach(i=>{i.area=normalizeArea(i.area||m.room)||'Other';});
+  customAreas=[...new Set(items.map(areaOf))];fillAreas();if(m.room&&m.room!=='All Areas')$('currentArea').value=m.room;
+  items.forEach(i=>{acknowledged.set(i.id,{cropVersion:i.cropVersion||null});uploadedSources.add(i.sourcePhotoId);});
+  if(bg.job&&bg.matches!==false){backgroundJob=bg.job;if(bg.job.kind==='finalize'){reportStarted=bg.job.started||0;reportFinished=bg.job.state==='done'?bg.job.updated:0;}areaExportResults=bg.results||[];}
+  applySummary(bg.summary);rememberActiveSession();await persistLocal();
+  status('Session recovered - '+items.length+' entries. Photos load on demand.');render();
+}
+
+const photoLoads=new Map(), previewAssets=new Map();
+const PREVIEW_CACHE_BYTES=12*1024*1024, PREVIEW_CACHE_ASSETS=24;
+let previewCacheSize=0;
+function isPhotoData(v){return typeof v==='string'&&v.startsWith('data:image/jpeg;base64,');}
+function hasItemPhoto(i){return isPhotoData(i.original)&&isPhotoData(i.photo);}
+function cacheKey(id,ref){return id+':'+ref;}
+function cacheRead(id,ref){const k=cacheKey(id,ref),v=previewAssets.get(k);if(v){previewAssets.delete(k);previewAssets.set(k,v);}return v||'';}
+function cachePut(id,ref,v){if(!isPhotoData(v)||v.length*2>PREVIEW_CACHE_BYTES)return;const k=cacheKey(id,ref),prior=previewAssets.get(k);if(prior){previewCacheSize-=prior.length*2;previewAssets.delete(k);}previewAssets.set(k,v);previewCacheSize+=v.length*2;while(previewCacheSize>PREVIEW_CACHE_BYTES||previewAssets.size>PREVIEW_CACHE_ASSETS){const first=previewAssets.keys().next().value;previewCacheSize-=previewAssets.get(first).length*2;previewAssets.delete(first);}}
+function previewFor(item){return isPhotoData(item.photo)?item.photo:cacheRead(sessionId,item.cropRef||item.originalRef);}
+function releaseReviewedPixels(item){const ack=acknowledged.get(item.id);if(item.lazyCloud&&ack&&ack.cropVersion===(item.cropVersion||null)&&uploadedSources.has(item.sourcePhotoId||item.id)&&item.originalRef){item.original='';item.photo='';}}
+function resetPreviewCache(){previewAssets.clear();previewCacheSize=0;photoLoads.clear();}
+async function fetchReviewAssets(item,previewOnly){
+  if(!item.lazyCloud||!acknowledged.has(item.id))throw new Error('Photo not available in device backup.');
+  const id=sessionId,baseRev=rev,originalRef=item.originalRef,photoRef=item.cropRef||originalRef;
+  const refs=previewOnly?[photoRef]:[...new Set([originalRef,photoRef])];
+  // Capture actual cached values before RPC, so eviction while in flight cannot lose a requested reference.
+  const known={}; for(const ref of refs){const value=cacheRead(id,ref);if(value)known[ref]=value;}
+  if(refs.every(ref=>known[ref]))return known;
+  const key=JSON.stringify([id,item.id,baseRev,originalRef,photoRef,previewOnly]);
+  if(photoLoads.has(key))return photoLoads.get(key);
+  const task=(async()=>{
+    const token=backgroundJob&&backgroundJob.state==='queued'?backgroundJob.token:null;
+    const batch=await rpc('getDraftPhotoBatch',id,baseRev,[item.id],Object.keys(known),token,previewOnly===true);
+    if(id!==sessionId||!items.includes(item)||(!token&&rev!==baseRev)||!batch||!Array.isArray(batch.entries)||batch.entries.length!==1||!batch.assets)throw new Error('Session changed while loading photo. Retry.');
+    const r=batch.entries[0];if(r.id!==item.id||r.originalRef!==originalRef||r.photoRef!==photoRef||item.originalRef!==originalRef||(item.cropRef||item.originalRef)!==photoRef)throw new Error('Photo reference changed. Recover latest session.');
+    const result={};for(const ref of refs){const v=known[ref]||batch.assets[ref];if(!isPhotoData(v))throw new Error('Invalid recovered JPEG.');result[ref]=v;}
+    for(const ref of refs)cachePut(id,ref,result[ref]);return result;
+  })();photoLoads.set(key,task);
+  try{return await task;}finally{if(photoLoads.get(key)===task)photoLoads.delete(key);}
+}
+async function ensurePreviewPhoto(item){const prior=previewFor(item);if(prior)return prior;const data=await fetchReviewAssets(item,true);return data[item.cropRef||item.originalRef];}
+async function ensureItemPhoto(item){
+  if(hasItemPhoto(item))return;
+  const id=sessionId,original=item.originalRef,crop=item.cropRef||original;const data=await fetchReviewAssets(item,false);
+  if(id!==sessionId||!items.includes(item)||original!==item.originalRef||crop!==(item.cropRef||item.originalRef))throw new Error('Session changed while loading photo. Retry.');
+  item.original=data[original];item.photo=data[crop];
 }
 
 async function navigate(id, discard = false) {
-  if (busy || adding || processing || sharingPhone) return;
+  if (recoveryRequired || busy || backgroundPending() || adding || processing || sharingPhone) return;
   busy = true;
   render();
   try {
     if (!discard) await flushDraft();
+    const oldKey=localKey;
+    if(discard){const ok=await persistLocal();if(!ok&&!confirm('Device backup could not be saved. Continue ONLY if you have verified the downloaded inventory ZIP. Reopen cloud version anyway?'))throw new Error('Recovery cancelled - local inventory kept.');}
+    if(localJob)await localJob;
     if (id) await restoreSession(id);
-    else await freshSession();
+    else {if(rev>0)await rpc('bgClearRecent',sessionId);await freshSession();}
+    // Only delete a clean previous copy after successful navigation; preserve conflict copies.
+    if(!discard&&oldKey)try{await removeLocalRecord(oldKey);}catch(e){}
+    await refreshLocalList();
   } catch (e) {
     status('Cannot open session: ' + e.message);
   } finally {
@@ -1031,26 +1795,35 @@ $('openSession').onclick = () => {
   if (id && id !== sessionId) navigate(id);
 };
 function requestNewSession() {
-  if (!ready || busy || adding || processing || sharingPhone || conflict) return;
-  const unfinished = unfinishedSession();
-  $('newSessionWarningText').textContent = unfinished
-    ? 'This session has inventory that is not finalized or has no PDF. Starting a new session clears the current screen. Your draft will be saved to Drive first; you can reopen it using Load history in this app. Finalize first if you need a report now.'
-    : 'Start with an empty inventory? Previous sessions and reports already saved to Drive will remain there.';
+  if (!canStartNewSession()) return;
+  $('newSessionWarningText').textContent = unfinishedSession() || backgroundPending()
+    ? 'Start a fresh inventory? The previous cloud draft and any accepted server job will remain in Drive. Unfinished review is not finalized automatically.'
+    : 'Start with an empty inventory? Previous cloud files and reports remain in Drive.';
   $('newSessionWarning').hidden = false;
-  touchLayout();
+
 }
 $('newSession').onclick = requestNewSession;
-$('cancelNewSession').onclick = () => { $('newSessionWarning').hidden = true; touchLayout(); };
+$('cancelNewSession').onclick = () => { $('newSessionWarning').hidden = true; };
 $('confirmNewSession').onclick = async () => {
-  if ($('newSessionWarning').hidden || !ready || busy || adding || processing || sharingPhone || conflict) return;
+  if ($('newSessionWarning').hidden || !canStartNewSession()) return;
   $('newSessionWarning').hidden = true;
-  await navigate(''); // navigate flushes the existing draft before resetting; on failure the old session stays.
+  busy=true;clearTimeout(syncTimer);clearTimeout(aiTimer);clearTimeout(backgroundTimer);render();
+  try{
+    if(localJob)await localJob;
+    // No deletion, no global RECENT mutation and no cancellation of server jobs.
+    await freshSession();$('cloudRecoveryPanel').hidden=true;await refreshLocalList();
+    status('New inventory session ready.');
+  }catch(e){status('Cannot start new session: '+e.message);}
+  finally{busy=false;render();processQueue();}
 };
 $('retryDraft').onclick = async () => {
-  if (conflict) {
-    if (confirm('Reopen the cloud version? Changes that have not synced may be lost.')) {
-      await navigate(sessionId, true);
-    }
+  if(backgroundPending()){await pollBackground();return;}
+  if (conflict && ready) {
+    if(busy)return;busy=true;render();let reopen=false;
+    try {await reconcileCurrentSession();status('Session reconciled. Retry finalization.');}
+    catch(e){status(e.message+' - Back up inventory before reopening.');reopen=confirm('Reopen cloud version? Back up inventory first; unsynced changes may be lost.');}
+    finally{busy=false;render();}
+    if(reopen)await navigate(sessionId,true);
     return;
   }
   if (!ready) {
@@ -1066,129 +1839,375 @@ $('retryDraft').onclick = async () => {
   }
 };
 
-async function finalizeInventory() {
-  if (!ready || busy || adding || processing || sharingPhone || pendingCount() || conflict || syncError || !items.length) {
-    status($('actionHint').textContent);
-    return;
-  }
-  const pending = items.filter(x => !x.saved);
-  const p = $('property').value.trim(), r = $('room').value.trim(), date = $('date').value;
-  if (!p || !r || !date) {
-    status('Enter property, room and inventory date.');
-    return;
-  }
-  const invalid = pending.find(i => !i.description.trim() || !Number.isInteger(i.quantity) || i.quantity < 1 || i.quantity > 10000);
-  if (invalid) {
-    status('Check entry ' + (items.indexOf(invalid) + 1) + ': enter a description and a quantity from 1 to 10000.');
-    return;
-  }
-  busy = true;
-  exportingInventory = true;
-  render();
-  let stage = 'draft', count = 0;
-  try {
-    for (const i of pending) {
-      if (!i.cropVersion) {
-        setCrop(i, jpeg(await load(i.original), 600));
-        markDirty(0);
-      }
-    }
-    await flushDraft();
-    stage = 'commit';
-    for (const i of pending) {
-      status('Saving ' + (count + 1) + ' / ' + pending.length + ' entries…');
-      const s = await rpc('commitDraftItem', sessionId, rev, i.id);
-      applySummary(s);
-      if (s.error) throw new Error(s.error);
-      i.saved = true;
-      count++;
-      render();
-    }
-    if (items.some(i => !i.saved)) throw new Error('Some entries have not been committed.');
-    stage = 'report';
-    status('Creating PDF report with item photos…');
-    const s = await rpc('createDraftReport', sessionId, rev);
-    applySummary(s);
-    if (!s.report || !s.report.url) throw new Error('No PDF link returned.');
-    status('PDF report saved in Drive / Reports. Tap "Open / download PDF report" above.');
-  } catch (e) {
-    const message = String(e.message || e);
-    if (stage === 'commit') {
-      status('Save interrupted after ' + count + ' / ' + pending.length + ': ' + message + ' · Refreshing session state…');
-      try {
-        await restoreSession(sessionId);
-        status('Save interrupted after '+count+' / '+pending.length+': '+message+' · Session reconciled. Correct the cause and retry.');
-      } catch (re) {
-        conflict = true;
-        syncError = 'Reopen session to verify committed items.';
-        status('Save failed: '+message+' · Recovery failed: '+re.message);
-      }
-    } else {
-      if (message.includes('SESSION_CONFLICT')) {
-        conflict = true;
-        syncError = message;
-      }
-      status((stage === 'report' ? 'Report failed: ' : 'Draft preparation failed: ') + message);
-    }
-  } finally {
-    exportingInventory = false;
-    busy = false;
-    render();
-  }
+async function reconcileCurrentSession(){
+  const m=await rpc('reconcileDraftState',sessionId);
+  if(dirty!==synced || m.items.length!==items.length || m.property!==$('property').value.trim() || m.room!==$('room').value.trim() || m.date!==$('date').value) throw new Error('Local and cloud metadata differ. Back up before reopening.');
+  const byId=new Map(m.items.map(i=>[i.id,i]));
+  for(const i of items){const c=byId.get(i.id);if(!c||c.description!==i.description.trim().slice(0,500)||c.quantity!==i.quantity||c.unit!==i.unit||c.category!==categoryOf(i.category)||normalizeArea(c.area||m.room)!==areaOf(i)||c.cropVersion!==(i.cropVersion||null)||(c.sourcePhotoId||c.id)!==(i.sourcePhotoId||i.id)||c.state!==(i.state==='processing'?'queued':i.state)||!!c.review!==!!i.review||String(c.reason||'')!==String(i.reason||'').trim().slice(0,500))throw new Error('Local and cloud entries differ. Back up before reopening.');}
+  applySummary(m);conflict=false;localNeedsCloudCheck=false;localFinalizePending=false;syncError='';persistLocal();render();
 }
 
+function renderBackgroundStatus(){
+  const el=$('backgroundStatus'),job=backgroundJob;
+  const unsafe=!ready||adding||!!syncTask||!!pendingSyncRequest||dirty!==synced||conflict||!!syncError||localNeedsCloudCheck||recoveryRequired||!!backgroundIntent||unsyncedSourceCount()>0||recoveryProgress|| (busy&&!backgroundPending());
+  let text='',safe=false;
+  if(reportImagePreparing)text='Preparing compatible full-frame report photos - keep this browser open.';
+  else if(unsafe)text='Keep this browser open - securing your data. Do not lock your device yet.';
+  else if(job&&job.state==='failed')text='Cloud job paused - review and retry. Your last confirmed checkpoint is retained.';
+  else if(job&&job.state==='queued'){safe=true;text='Safe to leave - cloud report processing continues. Recover the session when you return.';}
+  else if(uploadSelection&&!uploadSelection.cancelled&&uploadSelection.ids.size<uploadSelection.total){text='Selection incomplete - imported data secured. Select remaining photos again.';}
+  else if(rev>0&&items.length){safe=true;text=pendingCount()?'Safe to leave - imported photos secured. Cloud AI continues. Return to apply results and create crops.':'Safe to leave - draft saved to Drive. Recover the session when you return.';}
+  el.hidden=!text;el.textContent=text;el.style.color=safe?'#81c995':'#d7b77e';el.style.borderColor=safe?'#477456':'#65563d';
+  const progress=job&&job.progress,active=reportImagePreparing||!!backgroundIntent||!!(job&&['queued','done','failed'].includes(job.state));
+  $('liveExport').hidden=!active;
+  const split=!!(active&&progress&&progress.entries>0);$('exportBreakdown').hidden=!split;
+  if(split){const total=progress.entries,saved=progress.saved,rendered=progress.rendered; $('exportSheetLabel').textContent='Spreadsheet: '+saved+' / '+total+' entries saved';$('exportSheetProgress').value=Math.floor(100*saved/total);$('exportPdfLabel').textContent='PDF: '+rendered+' / '+total+' entries prepared'+(rendered===total&&job.state!=='done'?' - publishing':'');$('exportPdfProgress').value=job.state==='done'?100:Math.min(99,Math.floor(100*rendered/total));}
+  if(active){
+    const done=job&&job.state==='done'&&progress&&progress.total>0&&progress.completed===progress.total;const failed=job&&job.state==='failed';
+    const pct=done?100:progress&&progress.total>0?Math.min(99,Math.floor(100*progress.completed/progress.total)):0;
+    if(reportImagePreparing)$('exportPercent').removeAttribute('value');else if(backgroundIntent&&!progress)$('exportPercent').removeAttribute('value');else $('exportPercent').value=pct;
+    $('exportStage').textContent=reportImagePreparing?'Preparing report photos':done?'Export completed':failed?'Export paused':backgroundIntent?'Submitting cloud job':progress?progress.stage:'Waiting for server status';
+    $('exportProgressText').textContent=reportImagePreparing?reportImageProgress:(backgroundIntent&&!progress?'Awaiting confirmation':pct+'%')+' - '+(progress&&progress.entries!==undefined?progress.saved+' / '+progress.entries+' entries saved; '+progress.rendered+' / '+progress.entries+' report entries prepared':progress&&progress.reports!==undefined?progress.reports+' / '+progress.reportTotal+' reports ready':'Checkpoint progress')+(job&&job.error&&!done?' - '+(failed?'Paused: ':'Retry '+(job.attempts||0)+': ')+job.error:'');
+  }
+}
+async function updateWakeLock(){
+  const wanted=document.visibilityState!=='hidden'&&(adding||processing||!!syncTask||dirty!==synced||!!backgroundIntent||reportImagePreparing)&&!conflict;
+  if(!wanted){if(wakeSentinel){const old=wakeSentinel;wakeSentinel=null;try{await old.release();}catch(e){}}$('wakeStatus').textContent='';return;}
+  if(wakeSentinel||wakeRequest||Date.now()-wakeAttempt<10000)return;
+  if(!navigator.wakeLock){$('wakeStatus').textContent='Keep screen awake during upload.';return;}
+  wakeAttempt=Date.now();wakeRequest=navigator.wakeLock.request('screen');
+  try{const lock=await wakeRequest;if(document.visibilityState==='hidden'||(!adding&&!processing&&!syncTask&&dirty===synced&&!backgroundIntent&&!reportImagePreparing)){await lock.release();return;}wakeSentinel=lock;$('wakeStatus').textContent='Screen awake during upload.';lock.addEventListener('release',()=>{if(wakeSentinel===lock)wakeSentinel=null;$('wakeStatus').textContent='';});}
+  catch(e){$('wakeStatus').textContent='Screen wake lock unavailable - keep screen awake during upload.';}finally{wakeRequest=null;}
+}
+function scheduleBackground(){clearTimeout(backgroundTimer);if(backgroundPending()&&document.visibilityState!=='hidden')backgroundTimer=setTimeout(pollBackground,connectionRetryDelay(reportStatusFailures,10000));}
+async function applyBackgroundResponse(r){
+  if(!r||!r.job||!r.summary||r.summary.id!==sessionId)throw new Error('Invalid cloud job status.');
+  const expected=backgroundIntent?backgroundIntent.token:backgroundJob&&backgroundJob.token;
+  if(expected&&r.job.token!==expected)throw new Error('SESSION_CONFLICT: a different report job is active.');
+  if(dirty!==synced||r.summary.count!==items.length||r.matches===false)throw new Error('SESSION_CONFLICT: local draft and report differ.');
+  backgroundJob=r.job;if(r.job.kind==='finalize'){reportStarted=reportStarted||r.job.started||0;if(r.job.state==='done')reportFinished=r.job.updated||Date.now();}backgroundIntent=null;localNeedsCloudCheck=false;localFinalizePending=false;
+  applySummary(r.summary);syncError='';
+  if(r.job.state==='queued'){status(r.job.error?'Cloud retry '+(r.job.attempts||0)+': '+r.job.error+' | Next attempt '+(r.job.next?new Date(r.job.next).toLocaleTimeString():'pending'):'Cloud report processing - confirmed checkpoint retained.');}
+  if(r.job.state!=='queued'){
+    if(r.job.state==='done')status('Cloud reports saved to Drive / Reports.');
+    else status('Cloud job paused: '+r.job.error+'. Review and retry.');
+    if(r.results&&r.results.length){areaExportResults=r.results;$('areaExportStatus').textContent=r.results.length+' PDF report(s) ready.';}
+  }
+  await persistLocal();render();
+}
+async function pollBackground(){
+  if(backgroundPoll||!ready||!backgroundPending()||document.visibilityState==='hidden')return;
+  backgroundPoll=(async()=>{
+    try{
+      const r=backgroundIntent?await rpc('bgEnqueueReport',sessionId,backgroundIntent.rev,backgroundIntent.token,backgroundIntent.kind,backgroundIntent.plan):await rpc('bgReportStatus',sessionId);
+      await applyBackgroundResponse(r);reportStatusFailures=0;
+      if(backgroundPending())kickWorker();
+    }catch(e){
+      if(transientSyncError(e)){reportStatusFailures=Math.min(4,reportStatusFailures+1);status('Reconnecting to cloud report - last confirmed progress retained. Retrying automatically.');}else status('Cloud job status: '+e.message);
+      if(/SESSION_CONFLICT|BACKGROUND_ACTIVE/.test(e.message)){conflict=true;syncError=e.message;localNeedsCloudCheck=true;backgroundIntent=null;backgroundJob=null;await persistLocal();}
+      else if(backgroundIntent&&/Background worker not installed|Complete review|Invalid job type|Finalize before|Select 1 to 25|Invalid report area|Duplicate report selection|Background plan too large/i.test(e.message)){backgroundIntent=null;localFinalizePending=false;await persistLocal();}
+      render();
+    }
+  })();
+  try{await backgroundPoll;}finally{backgroundPoll=null;renderControls();if(!conflict)scheduleBackground();}
+}
+// Decimal KB, not base64 character count. Strict cap leaves 20 KB headroom.
+function reportJpegBytes(data){
+  if(!isPhotoData(data))return Infinity;
+  const raw=data.slice('data:image/jpeg;base64,'.length);
+  if(!raw.length||raw.length%4!==0||!/^[A-Za-z0-9+/]+={0,2}$/.test(raw))return Infinity;
+  return raw.length/4*3-(raw.endsWith('==')?2:raw.endsWith('=')?1:0);
+}
+async function encodeReportFrame(data){
+  const im=await load(data),w=im.naturalWidth,h=im.naturalHeight;
+  if(!(w>0&&h>0))throw new Error('Invalid source photo dimensions.');
+  let scale=Math.min(1,1200/Math.max(w,h),Math.sqrt(900000/(w*h)));
+  const c=document.createElement('canvas');
+  try{
+    for(let pass=0;pass<6;pass++){
+      c.width=Math.max(1,Math.floor(w*scale));c.height=Math.max(1,Math.floor(h*scale));
+      const ctx=c.getContext('2d');if(!ctx)throw new Error('Photo memory unavailable.');
+      ctx.drawImage(im,0,0,w,h,0,0,c.width,c.height);
+      for(const quality of [.86,.78,.70,.62]){const out=c.toDataURL('image/jpeg',quality);if(reportJpegBytes(out)<=350000)return out;if(quality===.62&&reportJpegBytes(out)<=480000)return out;}
+      scale*=.8;
+    }
+    throw new Error('Could not encode a compatible full-frame JPEG below 500 KB.');
+  }finally{c.width=0;c.height=0;}
+}
+async function prepareReportImages(){
+  const id=sessionId,baseRev=rev;let offset=0,total=null;
+  reportImagePreparing=true;reportImageProgress='Checking source photos...';renderControls();updateWakeLock();
+  try{
+    do{
+      reportImageProgress='Preparing full-frame report photos: '+offset+(total===null?'':' / '+total)+' - keep this page open.';status(reportImageProgress);renderBackgroundStatus();
+      const batch=await rpc('getReportImagePreflight',id,baseRev,offset);
+      if(id!==sessionId||baseRev!==rev||!batch||batch.offset!==offset||!Number.isInteger(batch.total)||!Number.isInteger(batch.next)||batch.next<offset||batch.next>batch.total||(batch.next===offset&&offset<batch.total)||!Array.isArray(batch.missing)||batch.missing.length>3||(total!==null&&total!==batch.total))throw new Error('Report photo checkpoint changed. Recover and retry.');
+      total=batch.total;const assets=[];
+      for(const a of batch.missing){try{assets.push({ref:a.ref,data:await encodeReportFrame(a.data)});}catch(e){throw new Error(a.ref+' - '+e.message);}}
+      if(id!==sessionId||baseRev!==rev)throw new Error('Report photo checkpoint changed. Recover and retry.');
+      if(assets.length){const ack=await rpc('saveReportImageBatch',id,baseRev,assets);if(id!==sessionId||baseRev!==rev||!ack||ack.saved!==assets.length)throw new Error('Report photo preparation not confirmed. Retry.');}
+      offset=batch.next;
+    }while(offset<total);
+    status('Report photos ready. Submitting cloud job...');
+  }finally{reportImagePreparing=false;reportImageProgress='';updateWakeLock();}
+}
+async function submitBackgroundReport(kind,plan){
+  await flushDraft();
+  // No master-image preflight. Persist a durable request immediately after draft sync.
+  status('Submitting compact cloud report...');
+  backgroundIntent={token:uuid(),rev,kind,plan};localFinalizePending=true;await persistLocal();
+  await pollBackground();
+}
+function mixedSummary_(description){
+  const s=String(description||'').trim().replace(/\b(?:assorted|various|mixed) (?:colors?|colours?|patterns?)\b/gi,'');
+  return /\b(?:assorted|miscellaneous|various|multiple different|mixed types of|collection of|selection of)\b/i.test(s) ||
+    /\bmultiple\s+(?:[\w-]+\s+){0,5}(?:plants?|objects?|items?|fabrics?|decorations?|accessories?)\b/i.test(s) && !/\b(?:identical|matching)\b/i.test(s) ||
+    /\bmultiple\b.*\b(?:scattered|laid out|spread across|throughout)\b/i.test(s) && !/\b(?:identical|matching)\b/i.test(s) ||
+    /\b(?:fabrics?\s+and\s+towels?|towels?\s+and\s+fabrics?|towels?\s+and\s+(?:sheets?|linens?|pillowcases?)|forks?\s+and\s+spoons?|spoons?\s+and\s+forks?|(?:spoons?|forks?)\s+and\s+knives|knives\s+and\s+(?:spoons?|forks?)|plates?\s+and\s+bowls?|bowls?\s+and\s+plates?)\b/i.test(s);
+}
+
+function isCapacityOverflow_(i){return /^(?:CAPACITY_OVERFLOW:|Session limit: remove unused entries or retry in a new session\.)/.test(String(i.reason||''));}
+function hangerCategoryIssue_(i){return /\b(?:clothes|clothing|coat|garment)\s+hangers?\b/i.test(String(i.description||''))&&String(i.category||'').toLowerCase()==='linen';}
+function entryIssues_(i){
+  if(i.saved)return [];
+  const out=[];
+  if(i.state==='queued'||i.state==='processing')return ['AI processing pending'];
+  if(i.state==='failed')out.push(isCapacityOverflow_(i)?'Capacity overflow - reuse stored AI result':'AI analysis failed - retry or verify manually');
+  else if(i.state!=='ready')out.push('Unexpected processing state');
+  if(!String(i.description||'').trim())out.push('Description required');
+  else if(mixedSummary_(i.description))out.push('Identify a specific item type, not a mixed scene');
+  if(!Number.isInteger(i.quantity)||i.quantity<1||i.quantity>10000)out.push('Quantity must be a whole number from 1 to 10000');
+  if(!['unit','pcs','pair','set'].includes(i.unit))out.push('Select a valid unit');
+  if(hangerCategoryIssue_(i))out.push('Clothes hangers are not Linen; choose Other or an appropriate category');
+  if(i.review)out.push('Confirm AI review: '+(i.reason||'Check item and visible quantity'));
+  return out;
+}
+
+async function finalizeInventory() {
+  if (!ready || busy || backgroundPending() || adding || processing || sharingPhone || pendingCount() || conflict || syncError || localNeedsCloudCheck || !items.length) {status($('actionHint').textContent);return;}
+  const pending=items.filter(x=>!x.saved),p=$('property').value.trim(),r=$('room').value.trim(),date=$('date').value;
+  if(!p||!r||!date){status('Enter property, room and inventory date.');return;}
+  const invalid=pending.filter(i=>entryIssues_(i).length);
+  if(invalid.length){status(invalid.length+' entries need attention. Open the guided review or resume stored AI results before finalizing.');goToIssue(invalid[0].id);return;}
+  reportStarted=Date.now();reportFinished=0;
+  busy=true;exportingInventory=true;render();
+  try{for(const i of pending){if(!i.cropVersion){await ensureItemPhoto(i);setCrop(i,jpeg(await load(i.original),600));markDirty(0);}}await submitBackgroundReport('finalize',[]);}
+  catch(e){status('Could not submit report: '+e.message);}finally{busy=false;exportingInventory=false;render();scheduleBackground();}
+}
+
+// Report selection uses actual committed areas, never the capture dropdown.
+let areaExportKey='',areaExportSelection=new Set(),areaExportResults=[];
+function reportAreaNames(){return [...new Set(items.map(areaOf))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true,sensitivity:'base'}));}
+function reportFilenamePart(value,max){return String(value||'').replace(/[\x00-\x1f\x7f<>:"/\\|?*]/g,'-').replace(/\s+/g,' ').trim().replace(/[. ]+$/g,'').slice(0,max).trim()||'Untitled';}
+function reportExportPlan(areas,chosen,mode){const selected=areas.filter(a=>chosen.has(a));return mode==='all'?[areas]:mode==='combined'?(selected.length?[selected]:[]):selected.map(a=>[a]);}
+function renderAreaExport(){
+  if(!completedDocumentLinks())return;
+  const areas=reportAreaNames(),key=JSON.stringify([sessionId,reportInfo.fileId||reportInfo.url,areas]);
+  const mode=$('areaExportMode').value;
+  if(key!==areaExportKey){areaExportKey=key;areaExportSelection=new Set(areas);$('areaExportStatus').textContent='';$('areaExportPanel').open=false;}
+  const root=$('areaExportChoices');root.replaceChildren();
+  for(const area of areas){const label=document.createElement('label');label.style.cssText='display:flex;align-items:center;gap:10px;min-height:44px;margin:0;overflow-wrap:anywhere';const cb=document.createElement('input');cb.type='checkbox';cb.style.cssText='width:22px;height:22px;flex:none;accent-color:#b49b6a';cb.checked=mode==='all'||areaExportSelection.has(area);cb.disabled=mode==='all';cb.onchange=()=>{if(cb.checked)areaExportSelection.add(area);else areaExportSelection.delete(area);updateAreaExportPreview();};label.append(cb,document.createTextNode(area));root.append(label);}
+  updateAreaExportPreview();
+  const out=$('areaExportResults');out.replaceChildren();for(const r of areaExportResults){const url=safeDocumentUrl(r.url,'pdf');if(!url)continue;const a=document.createElement('a');a.className='report-link';a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=r.name+' ('+r.count+' entries)';out.append(a);}
+}
+function updateAreaExportPreview(){
+  const areas=reportAreaNames(),plan=reportExportPlan(areas,areaExportSelection,$('areaExportMode').value);
+  $('areaExportPreview').textContent=plan.length?plan.map(group=>reportFilenamePart($('property').value,80)+' - '+reportFilenamePart(group.length===1?group[0]:group.length===areas.length?'Full Inventory':group.join(' + '),110)+'.pdf').join('\n')+'\nExisting names may receive a date/number suffix.':'Select at least one area.';
+  $('areaExportStart').disabled=!plan.length||!completedDocumentLinks()||sharingPhone;
+
+}
+$('areaExportMode').onchange=renderAreaExport;
+$('areaExportStart').onclick=async()=>{
+  if(!completedDocumentLinks()||sharingPhone||backgroundPending())return;
+  const plan=reportExportPlan(reportAreaNames(),areaExportSelection,$('areaExportMode').value);if(!plan.length)return;
+  if(plan.length>25){status('Select up to 25 reports per batch.');return;}
+  reportStarted=Date.now();reportFinished=0;
+  busy=true;exportingInventory=true;render();
+  try{await submitBackgroundReport('areas',plan);}catch(e){status('Could not submit export: '+e.message);}finally{busy=false;exportingInventory=false;render();scheduleBackground();}
+};
 $('report').onclick = finalizeInventory;
 
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden' && ready && !busy && !sharingPhone && !conflict && dirty !== synced) {
-    flushDraft().catch(() => {}); // Best effort only; mobile browsers can suspend requests.
-  }
+// Foreground recovery is coalesced across online, focus and bfcache events.
+let resumeTimer=null,resumeTask=null;
+function resumeWhenVisible(){
+  clearTimeout(resumeTimer);
+  resumeTimer=setTimeout(()=>resumeForeground(),250);
+}
+async function resumeForeground(){
+  if(document.visibilityState==='hidden'||busy||adding||sharingPhone||conflict||resumeTask||recoveryRequired)return;
+  if(syncError&&!transientSyncError(syncError)&&!(!ready&&syncError==='Cloud connection unavailable - device copy only'))return;
+  resumeTask=(async()=>{
+    if(!ready){await boot();return;}
+    if(backgroundPending()){await pollBackground();return;}
+    try{
+      if(dirty!==synced||localNeedsCloudCheck||syncError)await flushDraft();
+      // A clean draft can still contain queued photos after suspension.
+      await processQueue();
+    }catch(e){status(e.message);}
+  })();
+  try{await resumeTask;}finally{resumeTask=null;renderCloudRecoveryControls();}
+}
+function checkpointOnHide(){
+  if(dirty!==synced||localFinalizePending||pendingSyncRequest||backgroundPending())persistLocal();
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden'){checkpointOnHide();clearTimeout(backgroundTimer);clearTimeout(aiTimer);}
+  else {resumeWhenVisible();scheduleBackground();scheduleAI();}
+  updateWakeLock();
 });
-window.addEventListener('online', () => {
-  if (ready && !conflict) {
-    flushDraft().then(processQueue).catch(() => {});
-  }
-});
+window.addEventListener('pagehide',checkpointOnHide);
+window.addEventListener('pageshow',resumeWhenVisible);
+window.addEventListener('focus',resumeWhenVisible);
+window.addEventListener('online',resumeWhenVisible);
 
+// Manual cloud recovery is deliberately opt-in, with no boot-time enumeration or polling.
+let cloudRecoveryRows=new Map(),cloudRecoveryCursor='',cloudRecoveryLoading=false,cloudRecoverySkipped=0;
+function canRecoverCloud(){
+  return canStartNewSession()&&!backgroundPending()&&!resumeTask&&!exportingInventory&&!reportImagePreparing;
+}
+function renderCloudRecoveryControls(){
+  const blocked=!canRecoverCloud()||cloudRecoveryLoading;
+  $('cloudRecoveryOpen').disabled=blocked;
+  $('cloudRecoveryRefresh').disabled=blocked;
+  $('cloudRecoveryMore').disabled=blocked||!cloudRecoveryCursor;
+  $('cloudRecoveryMore').hidden=!cloudRecoveryCursor;
+  $('cloudRecoverySelect').disabled=blocked;
+  $('cloudRecoveryResume').disabled=blocked||!cloudRecoveryRows.has($('cloudRecoverySelect').value)||$('cloudRecoverySelect').value===sessionId;
+  $('cloudRecoveryClose').disabled=cloudRecoveryLoading||busy;
+}
+function renderCloudRecoveryList(){
+  const sel=$('cloudRecoverySelect'),prior=sel.value;sel.replaceChildren();
+  const hint=document.createElement('option');hint.value='';hint.textContent='Choose a cloud inventory';sel.append(hint);
+  const rows=[...cloudRecoveryRows.values()].sort((a,b)=>String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  for(const r of rows){const o=document.createElement('option');o.value=r.id;o.textContent=(r.property||'Untitled property')+' | '+(r.agentName||'Agent not recorded')+' | '+r.count+' entries ('+r.saved+' saved) | '+r.state+' | '+(r.date||'')+' | '+String(r.updatedAt||'').replace('T',' ').slice(0,16)+' UTC'+(r.id===sessionId?' | Current session':'');sel.append(o);}
+  sel.value=cloudRecoveryRows.has(prior)?prior:'';
+  $('cloudRecoveryStatus').textContent=(rows.length?rows.length+' unfinished sessions found.':'No unfinished sessions found on the scanned pages.')+(cloudRecoveryCursor?' Load more to scan additional folders.':' Scan complete.')+(cloudRecoverySkipped?' '+cloudRecoverySkipped+' checkpoint(s) could not be read; refresh or ask the administrator.':'');
+  renderCloudRecoveryControls();
+}
+async function loadCloudRecoveryList(more){
+  if(!canRecoverCloud()||cloudRecoveryLoading||(more&&!cloudRecoveryCursor))return;
+  $('cloudRecoveryPanel').hidden=false;cloudRecoveryLoading=true;busy=true;
+  if(!more){cloudRecoveryRows.clear();cloudRecoveryCursor='';cloudRecoverySkipped=0;renderCloudRecoveryList();}
+  $('cloudRecoveryStatus').textContent='Reading cloud session metadata...';render();
+  try{
+    const page=await rpc('listRecoverySessions',more?cloudRecoveryCursor:'');
+    if(!page||!Array.isArray(page.rows)||typeof page.next!=='string')throw new Error('Invalid recovery list response.');
+    for(const r of page.rows)if(r&&typeof r.id==='string'&&Number.isInteger(r.rev))cloudRecoveryRows.set(r.id,r);
+    cloudRecoveryCursor=page.next;cloudRecoverySkipped+=Number(page.skipped)||0;renderCloudRecoveryList();
+  }catch(e){$('cloudRecoveryStatus').textContent='Recovery list unavailable: '+e.message+' Refresh to retry. No inventory was changed.';}
+  finally{cloudRecoveryLoading=false;busy=false;render();if(backgroundPending())pollBackground();else processQueue();}
+}
+async function recoverSelectedCloud(){
+  if(!canRecoverCloud()||cloudRecoveryLoading)return;
+  const selected=cloudRecoveryRows.get($('cloudRecoverySelect').value);
+  if(!selected||selected.id===sessionId)return;
+  if(!confirm('Recover '+(selected.property||'this inventory')+' ('+(selected.agentName||'agent not recorded')+')? Sync and close the other device first. Any unsynced changes on that device are not included. Your current synced cloud inventory will be retained.'))return;
+  busy=true;render();
+  try{
+    // Never bypass a known unsynced journal on this device. Preserve it for explicit device recovery.
+    let records=[];
+    try{records=await listLocalRecords();}catch(e){if(!confirm('Device backups cannot be checked. Recover the confirmed cloud checkpoint only? Unsynced device changes will not be included or deleted.'))return;}
+    if(records.some(r=>r.sessionId===selected.id&&r.unsynced))throw new Error('This device has unsynced changes for the selected session. Start a clean session, then use Recover device draft instead.');
+    if(localJob)await localJob;
+    const m=await rpc('recoverCloudSession',selected.id,selected.rev);
+    if(!m||m.id!==selected.id)throw new Error('Recovery returned a different session.');
+    await restoreSession(selected.id,m);
+    startupCandidate=null;recoveryRequired=false;$('startupRecovery').hidden=true;$('cloudRecoveryPanel').hidden=true;
+    await refreshLocalList();
+  }catch(e){$('cloudRecoveryStatus').textContent='Cannot recover: '+e.message+' Refresh the list if the checkpoint changed.';status('Cloud recovery: '+e.message);}
+  finally{busy=false;render();if(!recoveryRequired){if(backgroundPending())pollBackground();else processQueue();}}
+}
+let startupCandidate=null;
+function pickRecoveryLocal(records,pointer){
+  const eligible=records.filter(r=>r.unsynced||r.unfinished||typeof r.unfinished==='undefined').sort((a,b)=>b.updatedAt-a.updatedAt);
+  if(pointer){const own=eligible.find(r=>r.sessionId===pointer.id);if(own)return own;if(pointer.skipOlder||pointer.rev>0||pointer.hasWork)return null;}
+  return eligible[0]||null;
+}
+function cloudUnfinished(r){const s=r&&r.summary,j=r&&r.job;return !!(s&&(j&&['queued','failed'].includes(j.state)||s.count>0&&(s.saved<s.count||!s.report||!s.report.url)));}
+function showStartupChoice(candidate){
+  startupCandidate=candidate;recoveryRequired=true;
+  const s=candidate.cloud&&candidate.cloud.summary,l=candidate.local,j=candidate.cloud&&candidate.cloud.job;
+  $('startupRecoveryDetail').textContent=(s&&s.property||l&&l.property||'Saved inventory')+((s&&s.agentName||l&&l.agentName)?' - Agent: '+(s&&s.agentName||l&&l.agentName):'')+' - '+(s?s.count+' entries':l?l.count+' entries':'checkpoint not verified')+(s&&s.areaCount?' - '+s.areaCount+' areas':'')+(j&&j.state==='queued'?' - cloud processing active':'')+(l&&l.unsynced?' - device changes need recovery':'')+(candidate.error?' - '+candidate.error:'');
+  $('startupRecovery').hidden=false;$('startupRecover').disabled=false;$('startupNew').disabled=false;
+}
+async function startFreshOnLoad(){
+  const pointer=activeSessionPointer();let records=[],localError='';
+  try{records=await listLocalRecords();}catch(e){localError='Device storage unavailable';}
+  const local=pickRecoveryLocal(records,pointer);
+  if(pointer&&pointer.skipOlder&&!pointer.hasWork&&!pointer.rev&&!local){await freshSession();return;}
+  let id=local?local.sessionId:pointer&&(pointer.rev>0||pointer.hasWork)?pointer.id:'';
+  let cloud=null,error='';
+  try{
+    if(id)cloud=await rpc('bgReportStatus',id);
+  }catch(e){error=e.message;}
+  if((local&&local.unsynced)||cloudUnfinished(cloud)||(local&&!cloud)||error){showStartupChoice({id,local,cloud,error:error||localError});return;}
+  await freshSession();
+}
+async function chooseStartupRecovery(){
+  const c=startupCandidate;if(!c||busy)return;
+  if(!ready&&!c.local){await boot();if(!ready){status('Connect to Drive before recovering.');return;}}
+  $('startupRecover').disabled=true;$('startupNew').disabled=true;
+  try{
+    if(c.local&&(c.local.unsynced||!c.cloud)){
+      const ok=await recoverLocalKey(c.local.key,true);if(!ok)throw new Error('Device draft could not be recovered.');
+    }else{
+      busy=true;render();let id=c.id;if(!id)throw new Error('No cloud checkpoint found.');
+      await restoreSession(id);
+    }
+    startupCandidate=null;recoveryRequired=false;$('startupRecovery').hidden=true;
+  }catch(e){recoveryRequired=true;status('Recovery failed: '+e.message);$('startupRecover').disabled=false;$('startupNew').disabled=false;}
+  finally{busy=false;render();if(!recoveryRequired){if(backgroundPending())pollBackground();else processQueue();}}
+}
+async function chooseStartupNew(){
+  if(!startupCandidate||busy||!confirm('Start a new inventory? Saved cloud data and accepted jobs remain. Unsynced changes may not be recoverable.'))return;
+  busy=true;try{await freshSession();startupCandidate=null;$('startupRecovery').hidden=true;status('New inventory session ready.');}
+  catch(e){status(e.message);}finally{busy=false;render();}
+}
 async function boot() {
-  busy = true;
-  render();
-  $('setupRetry').hidden = true;
-  try {
-    const build = await rpc('getWorkspaceStatus');
-    if (!build || build.version !== EXPECTED_VERSION) throw new Error('Backend mismatch: install Code.gs V' + EXPECTED_VERSION + ' and redeploy.');
-    if (!build.configured) {
+  if(busy)return;busy=true;render();
+  try{
+    $('setupRetry').hidden = true;
+    const workspace = await rpc('getWorkspaceStatus');
+    if (!workspace || workspace.version !== EXPECTED_VERSION) throw new Error('Backend mismatch. Install matching Visualtory source files and redeploy.');
+    if (!workspace.configured || !workspace.workerInstalled) {
       $('setupPanel').hidden = false;
+      $('setupForm').hidden = !!workspace.configured;
       $('appContent').hidden = true;
-      $('setupForm').hidden = false;
-      $('setupStatus').textContent = 'First-time setup. Your data remains in your Google account.';
-      $('setupTimezone').value = build.timezone || workspaceTimezone;
-      $('setupModel').value = build.model;
+      $('setupStatus').textContent = workspace.configured
+        ? 'Run installVisualtoryBackgroundWorker in Apps Script as the owner, then retry.'
+        : 'First-time setup. Your files will be created in your Google account.';
+      $('setupRetry').hidden = !workspace.configured;
+      if (!workspace.configured) {
+        $('setupTimezone').value ||= workspace.timezone || workspaceTimezone;
+        $('setupModel').value ||= workspace.model;
+      }
       return;
     }
-    workspaceTimezone = build.timezone || workspaceTimezone;
-    $('workspaceName').textContent = build.company;
-    if (/^https:\/\/drive\.google\.com\//.test(build.reportsUrl || '')) $('reportsFolderLink').href = build.reportsUrl;
+    const build=await rpc('visualtoryBuildInfo');
+    if(!build||build.version!==EXPECTED_VERSION)throw new Error('Backend mismatch: install Code.gs V'+EXPECTED_VERSION+' and redeploy.');
+    if(!build.workerInstalled)throw new Error('Background worker not installed. Run installVisualtoryBackgroundWorker in Apps Script.');
+    documentLinks=build.documents||{spreadsheetUrl:'',photosUrl:''};
+    const reports = safeDocumentUrl(workspace.reportsUrl, 'photos');
+    $('reportsFolderLink').hidden = !reports;
+    if (reports) $('reportsFolderLink').href = reports;
+    workspaceTimezone = workspace.timezone || workspaceTimezone;
     $('setupPanel').hidden = true;
     $('appContent').hidden = false;
-    history = [];
-    await freshSession();
-    ready = true;
-    updateHistory();
-  } catch (e) {
-    syncError = e.message;
-    if (ready) status('Cloud connection failed: ' + e.message);
-    else {
+    history=[];
+    ready=true;if(!sessionId&&!startupCandidate)await startFreshOnLoad();
+    if(!conflict)syncError='';updateHistory();
+    if(!conflict&&!backgroundPending()&&(dirty!==synced||localNeedsCloudCheck))try{await flushDraft();}catch(e){status(e.message);}
+  }catch(e){ready=false;syncError=e.message;status('Cloud connection failed: '+e.message);
+    if ($('appContent').hidden) {
       $('setupPanel').hidden = false;
       $('setupStatus').textContent = 'Connection failed: ' + e.message;
       $('setupRetry').hidden = false;
     }
-  } finally {
-    busy = false;
-    render();
-    processQueue();
+    if(!sessionId&&!startupCandidate){try{const pointer=activeSessionPointer(),local=pickRecoveryLocal(await listLocalRecords(),pointer);if(local)showStartupChoice({id:local.sessionId,local,cloud:null,error:'Cloud unavailable - device checkpoint only'});else if(pointer&&(pointer.rev||pointer.hasWork))showStartupChoice({id:pointer.id,local:null,cloud:null,error:'Cloud unavailable - retry recovery when connected'});}catch(_){} }
   }
+  finally{busy=false;await refreshLocalList();render();if(!recoveryRequired){if(backgroundPending())pollBackground();else processQueue();}}
 }
+
 $('setupRetry').onclick = boot;
 $('setupForm').onsubmit = async e => {
   e.preventDefault();
@@ -1200,22 +2219,13 @@ $('setupForm').onsubmit = async e => {
   const key = $('setupKey').value;
   try {
     const result = await rpc('initializeWorkspace', {company:$('setupCompany').value,timezone:$('setupTimezone').value,model:$('setupModel').value,key});
-    if (!result || !result.configured) throw new Error('Setup incomplete. Retry.');
+    if (!result || !result.configured || !result.workerInstalled) throw new Error('Setup incomplete. Retry.');
     installed = true;
     $('setupKey').value = '';
   } catch (err) {
-    $('setupStatus').textContent = 'Setup failed: ' + String(err.message || err).split(key).join('[REDACTED]');
+    $('setupStatus').textContent = 'Setup failed: ' + (key ? String(err.message || err).split(key).join('[REDACTED]') : String(err.message || err));
   } finally { busy = false; $('setupSubmit').disabled = false; }
   if (installed) await boot();
-};
-$('loadHistory').onclick = async () => {
-  if (!ready || busy || adding || processing || sharingPhone) return;
-  busy = true;
-  $('loadHistory').disabled = true;
-  render();
-  try { history = await rpc('listDraftSessions'); updateHistory(); status(history.length + ' sessions found. Choose a session and Open to load its photos.'); }
-  catch(e) { status('Cannot load history: ' + e.message); }
-  finally { busy = false; $('loadHistory').disabled = false; render(); processQueue(); }
 };
 
 // Phone backup
@@ -1232,10 +2242,9 @@ function phoneMessage(message) {
 }
 
 function renderPhoneControls() {
-  const disabled = busy || sharingPhone || !items.some(i => i.original);
-  $('saveAllPhone').disabled = disabled;
-  $('downloadZip').disabled = disabled;
-  $('savePreviewPhone').disabled = busy || sharingPhone;
+  $('savePreviewPhone').disabled=busy||sharingPhone;
+  $('backupInventory').disabled=busy||sharingPhone||!items.length;
+  $('emergencyBackup').hidden=!(items.length&&(conflict||syncError||!localHealthy||localNeedsCloudCheck));
 }
 
 function jpegBytes(data) {
@@ -1310,7 +2319,7 @@ async function savePhone(photos, forceZip = false) {
   if (busy || sharingPhone || !photos.length) return;
   sharingPhone = true;
   renderControls();
-  touchLayout();
+
   try {
     const parts = photoParts(photos);
     let files = [];
@@ -1329,7 +2338,7 @@ async function savePhone(photos, forceZip = false) {
             return;
           }
           nativeShareBlocked = true;
-          phoneMessage('Share not available in this browser. Tap Save again or use Download ZIP.');
+          phoneMessage('Share not available in iframe. Tap Save again or use emergency recovery options.');
           return;
         }
       }
@@ -1346,17 +2355,38 @@ async function savePhone(photos, forceZip = false) {
   } finally {
     sharingPhone = false;
     renderControls();
-    touchLayout();
+
   }
 }
 
-$('saveAllPhone').onclick = () => savePhone(uniquePhonePhotos(items));
-$('downloadZip').onclick = () => savePhone(uniquePhonePhotos(items), true);
+$('backupInventory').onclick=async()=>{
+  if(busy||sharingPhone||!items.length)return;
+  sharingPhone=true;renderControls();
+  try{
+    const parts=[], originals=new Set(), meta={format:'visualtory-local-backup-1',id:sessionId,rev,build:EXPECTED_VERSION,dirty,synced,conflict,currentArea:currentArea(),customAreas:[...customAreas],agentName:$('agentName').value.trim(),property:$('property').value,room:$('room').value,date:$('date').value,items:[]};
+    for(const i of items){if(!hasItemPhoto(i))await ensureItemPhoto(i);const src=i.sourcePhotoId||i.id, originalFile='original-'+src+'.jpg',cropFile='crop-'+i.id+'.jpg';
+      if(!originals.has(src)){parts.push({name:originalFile,bytes:jpegBytes(i.original)});originals.add(src);}
+      parts.push({name:cropFile,bytes:jpegBytes(i.photo||i.original)});
+      const {original,photo,...rest}=i;meta.items.push({...rest,originalFile,cropFile});
+    }
+    parts.push({name:'inventory.json',bytes:new TextEncoder().encode(JSON.stringify(meta,null,2))});
+    downloadPhone(zipPhotos(parts),backupName()+'-inventory.zip');phoneMessage('Inventory backup requested. Verify ZIP in Files / Downloads.');
+  }catch(e){phoneMessage('Backup failed: '+e.message);}finally{sharingPhone=false;renderControls();}
+};
 $('savePreviewPhone').onclick = () => {
   const src = $('previewImage').getAttribute('src');
   if (src) savePhone([src]);
 };
 
+$('cloudRecoveryOpen').onclick=()=>loadCloudRecoveryList(false);
+$('cloudRecoveryRefresh').onclick=()=>loadCloudRecoveryList(false);
+$('cloudRecoveryMore').onclick=()=>loadCloudRecoveryList(true);
+$('cloudRecoveryClose').onclick=()=>{$('cloudRecoveryPanel').hidden=true;};
+$('cloudRecoverySelect').onchange=renderCloudRecoveryControls;
+$('cloudRecoveryResume').onclick=recoverSelectedCloud;
+
+$('startupRecover').onclick=chooseStartupRecovery;
+$('startupNew').onclick=chooseStartupNew;
 boot();
 </script>
 </body>

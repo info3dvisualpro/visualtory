@@ -11,7 +11,33 @@ PASS Gemini rejection creates no resources and redacts key
 PASS interrupted setup reuses checkpointed resource IDs on retry
 PASS manifest defaults private and execute as accessing user
 PASS no old resource IDs or deployment URL in source
-PASS startup has no session list, photo recovery, or save RPC
+PASS fresh startup requires neither cloud history nor photo or save RPCs
 PASS client references existing element IDs
 PASS retains finalization and warning hooks
-16 checks passed. Apps Script services and Gemini were mocked; no live calls were made.
+PASS separate installations create independent resources and keep setup references
+PASS web response binds device storage to the installation
+PASS clock trigger checks effective owner while public RPCs require active owner
+PASS reflection filter accepts direct reflective objects and excludes reflected and adjacent objects
+PASS transient Gemini status uses bounded retry delays
+PASS spreadsheet cells treat formula-like descriptions as text
+PASS checkpoint recovery reads legacy manifests and rejects a foreign checkpoint
+PASS temporary AI failures persist backoff and reuse the same queued photo
+PASS finalization replay resumes after checkpoint when publishing the job fails
+25 checks passed. Apps Script services and Gemini were mocked; no live calls were made.
+PASS 0 entries render the expected first page
+PASS 20 entries render the expected first page
+PASS 21 entries render the expected first page
+PASS 41 entries render the expected first page
+PASS collapsed cards have compact thumbnails and deferred detail images
+PASS Expand All opens the current page
+PASS Collapse All closes image details
+PASS top and bottom pagination share state
+PASS both previous buttons return to the first page
+PASS area filter repaginates matching entries
+PASS search combines with the area filter
+PASS flagged card opens without downloading cloud photos
+PASS cloud image loads on request
+PASS finalization includes entries outside the active filter and page
+PASS finalize, progress and document results follow the review
+PASS document URLs are restricted to Google
+16 browser checks passed at a 390px viewport with mocked Apps Script.
