@@ -8,7 +8,7 @@ Visualtory turns property photos into reviewable inventory entries, project spre
 
 ## Install and use
 
-1. Follow the [installation guide](docs/INSTALL.md) to create a standalone Apps Script project and deploy the web app for **Only myself**.
+1. Open [Get started](https://info3dvisualpro.github.io/visualtory/#install) to copy the source files, create a standalone Apps Script project, and deploy the web app for **Only myself**. The [installation guide](docs/INSTALL.md) provides the same setup as a reference.
 2. Open your private web app and use the setup wizard to check your Gemini model, create storage, and install the background worker.
 3. Create an inspection, choose a room or area, and take or upload photos. Review AI descriptions, categories, quantities, and crops. Reflection and boundary filtering can make mistakes, so compare results with the scene.
 4. Use the 20-entry review pages, search, and area filter to check the inventory. Finalize below the review to save the whole session and generate its PDF. The progress panel and document links appear below the button.
