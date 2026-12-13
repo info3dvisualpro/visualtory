@@ -193,6 +193,16 @@ footer{margin-top:24px;color:var(--muted);font-size:11px;text-align:center;lette
   <strong>Export in progress</strong>
   Keep this page open. Do not refresh, close this tab or start another session until export finishes.
 </div>
+<section class="panel room-summary">
+  <h2>Room summary</h2>
+  <div class="muted" style="font-size:12px" id="roomSummaryCaption">Current inspection · draft and saved entries</div>
+  <div id="roomSummary"></div>
+</section>
+
+<div class="search"><input type="search" id="search" placeholder="Search description or category..." aria-label="Search inventory"></div>
+<div class="summary" id="summary"></div>
+<div id="empty" class="empty" style="margin-top:12px">Your item photos and AI results will appear here.</div>
+<div id="results" style="margin-top:12px"></div>
 <div class="sync-bar">
   <div class="sync-actions">
     <button id="report" type="button" disabled>Finalize Inventory &amp; Create PDF</button>
@@ -204,16 +214,7 @@ footer{margin-top:24px;color:var(--muted);font-size:11px;text-align:center;lette
 <a id="sheet" hidden target="_blank" rel="noopener">Open inventory spreadsheet</a>
 <div class="report-actions"><a id="reportLink" class="report-link" hidden target="_blank" rel="noopener">Open / download PDF report</a></div>
 
-<section class="panel room-summary">
-  <h2>Room summary</h2>
-  <div class="muted" style="font-size:12px" id="roomSummaryCaption">Current inspection · draft and saved entries</div>
-  <div id="roomSummary"></div>
-</section>
 
-<div class="search"><input type="search" id="search" placeholder="Search description or category..." aria-label="Search inventory"></div>
-<div class="summary" id="summary"></div>
-<div id="empty" class="empty" style="margin-top:12px">Your item photos and AI results will appear here.</div>
-<div id="results" style="margin-top:12px"></div>
 </div>
 <footer>Visualtory · V2.0.0-alpha.1 · Developed by Visual Pro</footer>
 </main>
